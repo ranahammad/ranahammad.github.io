@@ -161,6 +161,6 @@ Notes:
 
 Only commit content meant to be public. Do not commit source documents such as CV/LinkedIn PDF exports or private retrospectives, nor credentials, tokens or `.env` files (`.env*` is git-ignored). Extract only the information intended for the public site into `data/`.
 
-## Before publishing the portfolio
+## Search-engine indexing
 
-The setup page sets `robots: { index: false }` in `app/layout.tsx` to keep the placeholder out of search engines. Remove it when the real portfolio launches.
+Indexing is controlled by `indexable` in `data/site.ts`, which drives both the robots meta tags and `robots.txt`.

@@ -21,7 +21,7 @@ export const site = {
    * Search engines are kept away until the portfolio is approved for launch.
    * Flip to `true` to allow indexing (updates robots meta tags and robots.txt).
    */
-  indexable: false,
+  indexable: true,
 } as const;
 
 export const contact = {
