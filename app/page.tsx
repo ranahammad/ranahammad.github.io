@@ -7,7 +7,7 @@ import { TagList } from "@/components/tag";
 import { caseStudies } from "@/data/case-studies";
 import { certifications, education, experience } from "@/data/experience";
 import { expertise } from "@/data/expertise";
-import { principles, site, stats } from "@/data/site";
+import { principles, site } from "@/data/site";
 
 export default function Home() {
   return (
@@ -19,38 +19,40 @@ export default function Home() {
           aria-hidden="true"
           className="absolute -top-40 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
         />
-        <Container className="relative pt-20 pb-16 sm:pt-28 sm:pb-24">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            {site.role} · {site.location}
-          </p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-            {site.name}
-          </h1>
-          <p className="mt-5 max-w-2xl text-2xl font-medium tracking-tight text-balance sm:text-3xl">
-            <span className="text-gradient">{site.tagline}</span>
-          </p>
-          <div className="mt-6 max-w-2xl space-y-4 text-lg leading-8 text-muted">
-            {site.intro.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+        <Container className="relative grid items-center gap-10 pt-16 pb-20 sm:pt-24 sm:pb-28 md:grid-cols-[1fr_auto]">
+          <div className="md:order-2">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is */}
+            <img
+              src={site.photo}
+              alt={`Portrait of ${site.name}`}
+              width={480}
+              height={480}
+              className="size-28 rounded-2xl border border-border object-cover shadow-2xl shadow-accent/10 sm:size-36 md:size-60"
+            />
           </div>
-          <div className="mt-10">
-            <ContactLinks />
+          <div className="md:order-1">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+              {site.role} · {site.location}
+            </p>
+            <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+              {site.name}
+            </h1>
+            <p className="mt-5 max-w-2xl text-2xl font-medium tracking-tight text-balance sm:text-3xl">
+              <span className="text-gradient">
+                {site.tagline.split("AI-native").flatMap((part, i) =>
+                  i === 0 ? [part] : [<span key={i} className="whitespace-nowrap">AI-native</span>, part],
+                )}
+              </span>
+            </p>
+            <div className="mt-6 max-w-2xl space-y-4 text-lg leading-8 text-muted">
+              {site.intro.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <div className="mt-10">
+              <ContactLinks />
+            </div>
           </div>
-
-          <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="bg-surface p-5 sm:p-6">
-                <dt className="sr-only">{s.label}</dt>
-                <dd>
-                  <span className="block text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                    {s.value}
-                  </span>
-                  <span className="mt-2 block text-sm leading-6 text-muted">{s.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
         </Container>
       </section>
 
@@ -86,16 +88,20 @@ export default function Home() {
                 <span className="text-muted">
                   {e.school} · {e.period}
                 </span>
+                <br />
+                <span className="text-sm text-muted">{e.notes}</span>
               </p>
             ))}
           </div>
           <div className="rounded-2xl border border-border bg-surface p-6">
-            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Certification</h3>
-            {certifications.map((c) => (
-              <p key={c} className="mt-3 font-medium leading-7">
-                {c}
-              </p>
-            ))}
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Certifications</h3>
+            <ul className="mt-3 space-y-1.5">
+              {certifications.map((c) => (
+                <li key={c} className="leading-7">
+                  {c}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Section>

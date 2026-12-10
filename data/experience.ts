@@ -7,20 +7,25 @@ export type Role = {
   period: string;
 };
 
+export type Stat = { value: string; label: string };
+
 export type Position = {
   company: string;
+  /** Employer of record, when work was through a consultancy. */
+  via?: string;
   location: string;
   period: string;
   roles: Role[];
   summary: string;
   highlights: string[];
   tags: string[];
+  stats?: Stat[];
 };
 
 export const experience: Position[] = [
   {
     company: "Mindvalley",
-    location: "Kuala Lumpur, Malaysia",
+    location: "Kuala Lumpur · Remote",
     period: "2024 – Present",
     roles: [
       { title: "Technical Engineering Manager", period: "Jun 2025 – Present" },
@@ -35,14 +40,21 @@ export const experience: Position[] = [
       "Moved teams to an AI-native, agent-first way of building",
     ],
     tags: ["AI products", "Elixir / Phoenix", "Mobile", "Agents", "MCP"],
+    stats: [
+      { value: "100K+", label: "users on EVE, the AI guide my team scaled" },
+      { value: "12+", label: "product launches in 28 months" },
+      { value: "430+", label: "pull requests authored, 850+ reviewed" },
+      { value: "3", label: "engineers on my teams named Employee of the Quarter" },
+    ],
   },
   {
     company: "Danica Pension",
+    via: "Inscale Asia",
     location: "Kuala Lumpur, Malaysia",
     period: "2018 – 2024",
     roles: [
       { title: "Development Team Lead", period: "May 2022 – Aug 2024" },
-      { title: "Senior Software Engineer", period: "Jun 2018 – Aug 2024" },
+      { title: "Senior Software Engineer", period: "Jun 2018 – May 2022" },
       { title: "Scrum Master", period: "Jun 2018 – Jan 2020" },
     ],
     summary:
@@ -57,6 +69,7 @@ export const experience: Position[] = [
   },
   {
     company: "SEB Pension",
+    via: "Inscale Asia",
     location: "Kuala Lumpur, Malaysia",
     period: "2012 – 2018",
     roles: [
@@ -109,10 +122,16 @@ export const experience: Position[] = [
 
 export const education = [
   {
-    school: "University of the Punjab, Lahore",
+    school: "University of the Punjab (PUCIT), Lahore",
     degree: "BSc (Hons), Computer Science",
     period: "2001 – 2005",
+    notes: "CGPA 3.85 / 4.0 · Gold Medal, Governor of Punjab · Certificate of Merit",
   },
 ];
 
-export const certifications = ["ICAgile Certified Professional (ICP)"];
+export const certifications = [
+  "Advanced Certified ScrumMaster (A-CSM), Scrum Alliance",
+  "Certified ScrumMaster (CSM), Scrum Alliance",
+  "Certified Scrum Product Owner (CSPO), Scrum Alliance",
+  "ICAgile Certified Professional (ICP)",
+];

@@ -164,3 +164,8 @@ Only commit content meant to be public. Do not commit source documents such as C
 ## Search-engine indexing
 
 Indexing is controlled by `indexable` in `data/site.ts`, which drives both the robots meta tags and `robots.txt`.
+
+## CV and link-preview images
+
+- **CV:** `cv/cv.html` is the source for `public/rana-hammad-hussain-cv.pdf`. To update it, edit the HTML, open it in Chrome, choose **Print → Save as PDF** (A4, margins "Default", background graphics on), and replace the PDF in `public/`.
+- **Link previews:** `public/og/default.png` (home page) and `public/og/<case-study-slug>.png` (one per case study) are 1200×630 images referenced from page metadata. Regenerate them whenever titles or summaries change.

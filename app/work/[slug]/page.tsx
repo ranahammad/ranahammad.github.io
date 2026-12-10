@@ -22,7 +22,19 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
     title: study.title,
     description: study.summary,
     alternates: { canonical: path },
-    openGraph: { type: "article", url: path, title: study.title, description: study.summary },
+    openGraph: {
+      type: "article",
+      url: path,
+      title: study.title,
+      description: study.summary,
+      images: [{ url: `/og/${study.slug}.png`, width: 1200, height: 630, alt: study.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: study.title,
+      description: study.summary,
+      images: [`/og/${study.slug}.png`],
+    },
   };
 }
 

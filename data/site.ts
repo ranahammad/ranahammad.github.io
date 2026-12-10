@@ -10,11 +10,12 @@ export const site = {
   initials: "RH",
   role: "Engineering Leader",
   tagline: "Engineering leader for AI-native products and teams.",
-  location: "Kuala Lumpur, Malaysia",
+  location: "Remote · open to relocation",
+  photo: "/images/rana-hammad-hussain.jpg",
   description:
     "Personal professional portfolio of Rana Hammad Hussain, covering engineering leadership, software architecture, AI engineering and product development.",
   intro: [
-    "I've spent two decades building software: from computer vision and mobile games in Lahore, to pension platforms for Nordic financial services, to AI products at Mindvalley in Kuala Lumpur.",
+    "I've spent two decades building software: from computer vision and mobile games in Lahore, to pension platforms for Nordic financial services, to AI products at Mindvalley.",
     "Today I lead engineering teams that build AI-powered products, and I help them work AI-native: agents, automated quality gates and Claude Code in everyday delivery. I still design systems, review code and ship pull requests myself.",
   ],
   /**
@@ -29,17 +30,8 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/ranahammad",
   github: "https://github.com/ranahammad",
   /** Path to a public CV in /public, or null until one is approved. */
-  cv: null as string | null,
+  cv: "/rana-hammad-hussain-cv.pdf" as string | null,
 } as const;
-
-export type Stat = { value: string; label: string };
-
-export const stats: Stat[] = [
-  { value: "20+", label: "years building software" },
-  { value: "100K+", label: "users on EVE, the AI guide my team scaled" },
-  { value: "12+", label: "product launches in 28 months at Mindvalley" },
-  { value: "430+", label: "pull requests authored as an engineering manager" },
-];
 
 export type Principle = { title: string; body: string };
 

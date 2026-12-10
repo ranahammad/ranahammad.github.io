@@ -33,9 +33,11 @@ export const metadata: Metadata = {
     title: `${site.name} | ${site.role}`,
     description: site.description,
     locale: "en_US",
+    images: [{ url: "/og/default.png", width: 1200, height: 630, alt: `${site.name}, ${site.role}` }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: ["/og/default.png"],
     title: `${site.name} | ${site.role}`,
     description: site.description,
   },
@@ -55,7 +57,7 @@ const personJsonLd = {
   name: site.name,
   url: site.url,
   jobTitle: site.role,
-  address: { "@type": "PostalAddress", addressLocality: "Kuala Lumpur", addressCountry: "MY" },
+  image: `${site.url}${site.photo}`,
   sameAs: [contact.linkedin, contact.github],
 };
 
