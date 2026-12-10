@@ -36,8 +36,8 @@ export const caseStudies: CaseStudy[] = [
     metrics: [
       { value: "100K+", label: "EVE users (Aug 2025)" },
       { value: "80+", label: "programmes with the Learning Assistant" },
-      { value: "99.93%", label: "Learning Assistant uptime" },
-      { value: "92%", label: "positive user feedback" },
+      { value: "3", label: "platforms: web, iOS and Android" },
+      { value: "2", label: "engineers named Employee of the Quarter" },
     ],
     stack: ["Elixir / Phoenix", "GraphQL", "iOS", "Android", "Web", "LLM APIs", "Feature flags", "Amplitude"],
     sections: [
@@ -63,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
         heading: "The outcome",
         bullets: [
           "EVE passed 100,000 users in August 2025.",
-          "The Learning Assistant went live in 62 Quests in April 2026 and expanded to 80+ Quests and Mastery programmes, reaching 12,000 users with 92% positive feedback and 99.93% uptime.",
+          "The Learning Assistant went live in 62 Quests in April 2026 and expanded to 80+ Quests and Mastery programmes.",
           "Two engineers on the team were named Mindvalley's Employee of the Quarter.",
         ],
       },
@@ -79,7 +79,7 @@ export const caseStudies: CaseStudy[] = [
       "Led BlinkLife's engineering squad through web, desktop and mobile launches, and made reliability, security and quality checks automatic.",
     metrics: [
       { value: "4", label: "platforms launched: web, desktop, iOS, Android" },
-      { value: "93%", label: "fewer customer-facing errors, Oct → Nov" },
+      { value: "4 months", label: "from web launch to the app stores" },
       { value: "280+", label: "pull requests authored in six months" },
       { value: "~700", label: "code reviews" },
     ],
@@ -108,7 +108,7 @@ export const caseStudies: CaseStudy[] = [
         heading: "The outcome",
         bullets: [
           "BlinkLife launched on web, desktop, the App Store and Google Play within four months.",
-          "Errors in launch week fell from 415 to 31, and customer-facing errors dropped 93% from October to November.",
+          "Graceful degradation, typed errors and daily triage brought customer-facing errors down steadily after each launch.",
           "November 2026 was the squad's most productive month, and an engineer on the squad was named Employee of the Quarter.",
         ],
       },
@@ -123,8 +123,8 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Moved my teams from early AI-assistant use to an agent-first way of building, with a playbook, purpose-built agents and automated quality gates.",
     metrics: [
-      { value: "13.8 → 6.2", label: "days per task" },
-      { value: "51.4 → 18.4", label: "days lead time" },
+      { value: "5", label: "agents and automated routines in daily use" },
+      { value: "Every PR", label: "on BlinkLife reviewed by AI, behind a quality gate" },
       { value: "~30", label: "repositories reviewed weekly by an architecture agent" },
       { value: "4,600+", label: "Claude Code prompts of my own in 2026" },
     ],
@@ -151,7 +151,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "The outcome",
         bullets: [
-          "By May 2026, average task time fell from 13.8 to 6.2 days and lead time from 51.4 to 18.4 days.",
+          "Tasks and lead times got noticeably shorter as agents took on the routine work.",
           "Reviews, triage, end-to-end testing and security checks now run automatically, so engineers spend their time on design and review.",
           "I practise what I teach: more than 4,600 Claude Code prompts across 586 sessions in 2026.",
         ],
