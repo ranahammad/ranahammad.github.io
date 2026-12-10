@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { contact, site } from "@/data/site";
 import "./globals.css";
-
-const SITE_URL = "https://ranahammad.me";
-const SITE_NAME = "Rana Hammad Hussain";
-const SITE_DESCRIPTION =
-  "Personal professional portfolio of Rana Hammad Hussain, covering engineering leadership, software architecture, AI engineering and product development.";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,42 +16,69 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(site.url),
   title: {
-    default: SITE_NAME,
-    template: `%s | ${SITE_NAME}`,
+    default: `${site.name} | ${site.role}`,
+    template: `%s | ${site.name}`,
   },
-  description: SITE_DESCRIPTION,
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
-    url: SITE_URL,
-    siteName: SITE_NAME,
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
+    url: site.url,
+    siteName: site.name,
+    title: `${site.name} | ${site.role}`,
+    description: site.description,
     locale: "en_US",
   },
-  // Temporary setup page: keep it out of search indexes until the portfolio launches.
-  robots: {
-    index: false,
-    follow: false,
+  twitter: {
+    card: "summary",
+    title: `${site.name} | ${site.role}`,
+    description: site.description,
   },
+  robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#07090d",
+  colorScheme: "dark",
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  jobTitle: site.role,
+  address: { "@type": "PostalAddress", addressLocality: "Kuala Lumpur", addressCountry: "MY" },
+  sameAs: [contact.linkedin, contact.github],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </body>
     </html>
   );
 }
