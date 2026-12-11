@@ -15,6 +15,8 @@ export type Position = {
   via?: string;
   location: string;
   period: string;
+  /** Short title for summaries; defaults to the first role. */
+  headline?: string;
   roles: Role[];
   summary: string;
   highlights: string[];
@@ -70,6 +72,7 @@ export const experience: Position[] = [
   {
     company: "SEB Pension",
     via: "Inscale Asia",
+    headline: "Senior Software Developer & Scrum Master",
     location: "Kuala Lumpur, Malaysia",
     period: "2012 – 2018",
     roles: [
@@ -101,6 +104,7 @@ export const experience: Position[] = [
   },
   {
     company: "Earlier career",
+    headline: "Software engineer at Vahzay, Tricastmedia, Techlogix and Intagleo",
     location: "Lahore, Pakistan",
     period: "2005 – 2010",
     roles: [

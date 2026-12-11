@@ -15,7 +15,7 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
         </Link>
       </h3>
       <p className="mt-3 flex-1 leading-7 text-muted">{study.summary}</p>
-      <div className="mt-6 flex items-end justify-between gap-4 border-t border-border pt-5">
+      <div className="mt-6 flex flex-col items-start gap-4 border-t border-border pt-5">
         <p>
           <span className="block text-2xl font-semibold text-gradient">{lead.value}</span>
           <span className="text-sm text-muted">{lead.label}</span>

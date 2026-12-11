@@ -52,7 +52,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <div aria-hidden="true" className="bg-grid absolute inset-0" />
         <Container className="relative pt-12 pb-14 sm:pt-16 sm:pb-20">
           <Link
-            href="/#work"
+            href="/work/"
             className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
           >
             <ArrowLeftIcon />
