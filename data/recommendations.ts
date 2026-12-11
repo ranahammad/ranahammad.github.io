@@ -9,6 +9,8 @@
  * - `linkedinUrl` is the recommender's profile URL, if you want to add one; the export doesn't include it.
  *
  * To refresh: export again from LinkedIn and regenerate this file.
+ *
+ * Deliberately left out (keep out when refreshing): the 2008 recommendation from Rana Omer Hussain.
  */
 
 export type RecommendationCategory = "leadership" | "technical" | "mentorship" | "collaboration";
@@ -341,20 +343,6 @@ export const recommendations: Recommendation[] = [
     "linkedinUrl": "",
     "categories": [
       "collaboration"
-    ],
-    "featured": false
-  },
-  {
-    "id": "rana-omer-hussain-2008",
-    "name": "Rana Omer Hussain",
-    "designation": "Information Technology Portfolio Manager",
-    "company": "Bahrain Islamic Bank - BisB",
-    "relationship": "",
-    "date": "2008-02-19",
-    "text": "He was a great senior and really helped me a lot. thanks Brother.",
-    "linkedinUrl": "",
-    "categories": [
-      "mentorship"
     ],
     "featured": false
   },

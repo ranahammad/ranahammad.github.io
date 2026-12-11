@@ -80,7 +80,7 @@ Led the mobile engineering team for games including MafiaFarm, Kingdom of Heroes
 *Lahore, Pakistan · 2005 – 2010*
 
 - Senior Software Engineer, Vahzay · 2008 – 2010
-- Senior Software Engineer, Tricastmedia · 2007 – 2008
+- Software Engineer, Tricastmedia · 2007 – 2008
 - Software Engineer, Techlogix · 2006 – 2007
 - Software Engineer, Intagleo Systems · 2005 – 2006
 

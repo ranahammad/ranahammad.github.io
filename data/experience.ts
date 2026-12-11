@@ -109,7 +109,7 @@ export const experience: Position[] = [
     period: "2005 – 2010",
     roles: [
       { title: "Senior Software Engineer, Vahzay", period: "2008 – 2010" },
-      { title: "Senior Software Engineer, Tricastmedia", period: "2007 – 2008" },
+      { title: "Software Engineer, Tricastmedia", period: "2007 – 2008" },
       { title: "Software Engineer, Techlogix", period: "2006 – 2007" },
       { title: "Software Engineer, Intagleo Systems", period: "2005 – 2006" },
     ],

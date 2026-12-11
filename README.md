@@ -167,7 +167,7 @@ All content lives in typed modules in `data/`; pages and components only read fr
 | `data/certifications.ts` | Credentials grouped by type; empty groups (such as "In progress") are hidden |
 | `data/expertise.ts` | Expertise groups on the Experience page |
 
-**Refreshing recommendations:** export your data from LinkedIn (Settings → Data privacy → Get a copy of your data → Recommendations), then regenerate `data/recommendations.ts` from the new CSV. Keep `categories`, `featured` and `relationship` edits by hand.
+**Refreshing recommendations:** export your data from LinkedIn (Settings → Data privacy → Get a copy of your data → Recommendations), then regenerate `data/recommendations.ts` from the new CSV. Keep `categories`, `featured` and `relationship` edits by hand, and leave out the 2008 recommendation from Rana Omer Hussain (hidden on purpose).
 
 ### Assets
 
