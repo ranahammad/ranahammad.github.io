@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { downloads } from "@/data/site";
 import { ChevronDownIcon, DownloadIcon } from "./icons";
+import { useDetailsMenu } from "./use-details-menu";
 
 /**
  * A "Download" button that opens the list of downloadable files (CV as PDF and
@@ -23,39 +24,7 @@ export function DownloadMenu({
 }) {
   const ref = useRef<HTMLDetailsElement>(null);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const close = (focus: boolean) => {
-      if (!el.open) return;
-      el.open = false;
-      if (focus) el.querySelector("summary")?.focus();
-    };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close(true);
-    const onPointer = (e: PointerEvent) => !el.contains(e.target as Node) && close(false);
-    // Keep the list on screen: open towards the other side if it would overflow.
-    const onToggle = () => {
-      const list = el.querySelector("ul");
-      if (!el.open || !list) return;
-      list.style.left = list.style.right = "";
-      const box = list.getBoundingClientRect();
-      if (box.right > window.innerWidth - 8) Object.assign(list.style, { left: "auto", right: "0" });
-      else if (box.left < 8) Object.assign(list.style, { left: "0", right: "auto" });
-    };
-    el.addEventListener("toggle", onToggle);
-    const onFocusOut = (e: FocusEvent) => {
-      if (e.relatedTarget && !el.contains(e.relatedTarget as Node)) close(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
-    el.addEventListener("focusout", onFocusOut);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
-      el.removeEventListener("focusout", onFocusOut);
-      el.removeEventListener("toggle", onToggle);
-    };
-  }, []);
+  useDetailsMenu(ref);
 
   return (
     <details ref={ref} className="group relative">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CaseStudyCard } from "@/components/case-study-card";
 import { ContactLinks } from "@/components/contact-links";
 import { DownloadMenu } from "@/components/download-menu";
+import { ShareMenu } from "@/components/share-menu";
 import { Portrait } from "@/components/portrait";
 import { Container } from "@/components/container";
 import { ArrowRightIcon, LinkedInIcon } from "@/components/icons";
@@ -103,6 +104,11 @@ export default function Home() {
                 </li>
                 <li>
                   <DownloadMenu className={secondary}>Download CV</DownloadMenu>
+                </li>
+                <li>
+                  <ShareMenu label="Share this page" className={`${secondary} !px-3.5`}>
+                    {null}
+                  </ShareMenu>
                 </li>
                 <li>
                   <a href="#contact" className={secondary}>

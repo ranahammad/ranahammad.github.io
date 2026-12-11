@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { downloads } from "@/data/site";
 import { DownloadMenu } from "./download-menu";
+import { ShareButton, ShareMenu } from "./share-menu";
 import { CloseIcon, DownloadIcon, MenuIcon } from "./icons";
 
 export type NavItem = { href: string; label: string };
@@ -70,6 +71,15 @@ export function NavLinks({ items }: { items: NavItem[] }) {
             CV
           </DownloadMenu>
         </li>
+        <li>
+          <ShareMenu
+            align="right"
+            label="Share this page"
+            className="inline-flex min-h-9 items-center rounded-lg border border-border bg-surface px-2.5 text-foreground transition-colors hover:border-accent/60"
+          >
+            {null}
+          </ShareMenu>
+        </li>
       </ul>
 
       <button
@@ -108,6 +118,9 @@ export function NavLinks({ items }: { items: NavItem[] }) {
               </a>
             </li>
           ))}
+          <li>
+            <ShareButton className="flex min-h-12 w-full items-center gap-2 rounded-lg px-3 text-left text-base text-accent hover:bg-surface-2" />
+          </li>
         </ul>
       </div>
     </>

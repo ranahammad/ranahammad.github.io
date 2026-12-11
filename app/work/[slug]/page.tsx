@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
 import { DownloadMenu } from "@/components/download-menu";
+import { ShareMenu } from "@/components/share-menu";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
 import { TagList } from "@/components/tag";
 import { caseStudies, caseStudySections, getCaseStudy } from "@/data/case-studies";
@@ -157,6 +158,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 <DownloadMenu className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent hover:underline">
                   Download CV
                 </DownloadMenu>
+                <ShareMenu className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+                  Share this case study
+                </ShareMenu>
               </div>
             </div>
           </aside>
