@@ -5,6 +5,7 @@ import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { site } from "@/data/site";
 import { ChevronDownIcon, LinkedInIcon, LinkIcon, MailIcon, ShareIcon, WhatsAppIcon, XIcon } from "./icons";
 import { useDetailsMenu } from "./use-details-menu";
+import { trackEvent } from "@/lib/analytics";
 
 /** The canonical address of the current page, without query string or hash. */
 function usePageUrl() {
@@ -64,12 +65,14 @@ export function ShareMenu({
     e.preventDefault();
     try {
       await navigator.share({ title: pageTitle(), url });
+      trackEvent("share-native");
     } catch {
       // Cancelled by the user: nothing to do.
     }
   };
 
   const onCopy = async () => {
+    trackEvent("share-copy-link");
     if (await copy(url)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -112,7 +115,10 @@ export function ShareMenu({
               href={t.href}
               target={t.name === "Email" ? undefined : "_blank"}
               rel="noopener noreferrer"
-              onClick={close}
+              onClick={() => {
+                trackEvent(`share-${t.name.toLowerCase()}`);
+                close();
+              }}
               className={item}
             >
               <t.icon className="size-4 text-muted" />
@@ -140,11 +146,13 @@ export function ShareButton({ className, children = "Share this page" }: { class
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({ title: pageTitle(), url });
+        trackEvent("share-native");
       } catch {
         // Cancelled: nothing to do.
       }
       return;
     }
+    trackEvent("share-copy-link");
     if (await copy(url)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);

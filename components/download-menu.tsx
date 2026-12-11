@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { downloads } from "@/data/site";
 import { ChevronDownIcon, DownloadIcon } from "./icons";
 import { useDetailsMenu } from "./use-details-menu";
+import { downloadEvent, trackEvent } from "@/lib/analytics";
 
 /**
  * A "Download" button that opens the list of downloadable files (CV as PDF and
@@ -43,7 +44,10 @@ export function DownloadMenu({
             <a
               href={d.href}
               download
-              onClick={() => ref.current && (ref.current.open = false)}
+              onClick={() => {
+                trackEvent(downloadEvent(d));
+                if (ref.current) ref.current.open = false;
+              }}
               className="flex min-h-11 items-center justify-between gap-4 rounded-lg px-3 text-sm text-foreground transition-colors hover:bg-surface-2 focus-visible:bg-surface-2"
             >
               <span>{d.label}</span>

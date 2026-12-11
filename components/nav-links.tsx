@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { downloads } from "@/data/site";
 import { DownloadMenu } from "./download-menu";
 import { ShareButton, ShareMenu } from "./share-menu";
+import { downloadEvent, trackEvent } from "@/lib/analytics";
 import { CloseIcon, DownloadIcon, MenuIcon } from "./icons";
 
 export type NavItem = { href: string; label: string };
@@ -110,6 +111,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
               <a
                 href={d.href}
                 download
+                onClick={() => trackEvent(downloadEvent(d))}
                 className="flex min-h-12 items-center gap-2 rounded-lg px-3 text-base text-accent hover:bg-surface-2"
               >
                 <DownloadIcon />
