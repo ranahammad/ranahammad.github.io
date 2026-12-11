@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CaseStudyCard } from "@/components/case-study-card";
 import { ContactLinks } from "@/components/contact-links";
+import { Portrait } from "@/components/portrait";
 import { Container } from "@/components/container";
 import { ArrowRightIcon, DownloadIcon, LinkedInIcon } from "@/components/icons";
 import { RecommendationCard } from "@/components/recommendation-card";
@@ -62,15 +63,7 @@ export default function Home() {
         <Container className="relative pt-14 pb-16 sm:pt-20 sm:pb-20">
           <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
             <div className="md:order-2">
-              {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is */}
-              <img
-                src={site.photo}
-                alt={`Portrait of ${site.name}`}
-                width={480}
-                height={480}
-                fetchPriority="high"
-                className="size-28 rounded-2xl border border-border object-cover shadow-2xl shadow-accent/10 sm:size-36 md:size-60"
-              />
+              <Portrait className="size-28 rounded-2xl border border-border object-cover shadow-2xl shadow-accent/10 sm:size-36 md:size-60" />
             </div>
             <div className="md:order-1">
               <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-sm text-emerald-200">
@@ -81,7 +74,7 @@ export default function Home() {
               <h1 className="mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
                 {site.name}
               </h1>
-              <p className="mt-3 flex flex-col gap-1 font-mono text-xs uppercase tracking-[0.16em] text-accent sm:flex-row sm:flex-wrap sm:gap-x-3 sm:text-sm">
+              <p className="mt-3 flex flex-col gap-1 font-mono text-xs uppercase tracking-[0.14em] text-accent sm:flex-row sm:flex-wrap sm:gap-x-3">
                 {site.positioning.map((item, i) => (
                   <span key={item} className="whitespace-nowrap">
                     {i > 0 ? <span aria-hidden="true" className="mr-3 hidden text-muted sm:inline">·</span> : null}

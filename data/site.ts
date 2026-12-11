@@ -13,7 +13,14 @@ export const site = {
   positioning: ["Engineering Leader", "AI & Agentic Engineering", "Product Delivery"],
   headline: "Engineering leader building AI-powered products and AI-native teams.",
   location: "Remote · open to relocation",
-  photo: "/images/rana-hammad-hussain.jpg",
+  /** Main portrait, used for structured data and link previews. */
+  photo: "/images/portraits/rana-hammad-hussain-1.jpg",
+  /** Home-page portraits: one is picked per browser session (see components/portrait.tsx). */
+  portraits: [
+    "/images/portraits/rana-hammad-hussain-1.jpg",
+    "/images/portraits/rana-hammad-hussain-2.jpg",
+    "/images/portraits/rana-hammad-hussain-3.jpg",
+  ],
   description:
     "Engineering leader with 20+ years in software, building AI-powered products, AI-native teams and agentic workflows, and delivering at scale.",
   intro: [

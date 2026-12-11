@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
+import { portraitScript } from "@/components/portrait";
 import { SiteHeader } from "@/components/site-header";
 import { education } from "@/data/experience";
 import { contact, site } from "@/data/site";
@@ -87,7 +88,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: portraitScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

@@ -1,0 +1,30 @@
+import { site } from "@/data/site";
+
+/**
+ * Shows one portrait per browser session. `portraitScript` (inlined in <head>) picks an index
+ * once per session and sets <html data-portrait>, before first paint, so there is no flicker.
+ * CSS in globals.css shows the matching image; without JavaScript the first one is shown.
+ * Hidden images use display:none + lazy loading, so browsers don't download them.
+ */
+export function Portrait({ className = "" }: { className?: string }) {
+  return (
+    <>
+      {site.portraits.map((src, i) => (
+        // eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is
+        <img
+          key={src}
+          src={src}
+          data-index={i}
+          alt={`Portrait of ${site.name}`}
+          width={720}
+          height={720}
+          loading="lazy"
+          decoding="async"
+          className={`portrait ${className}`}
+        />
+      ))}
+    </>
+  );
+}
+
+export const portraitScript = `try{var k="portrait",n=${site.portraits.length},v=sessionStorage.getItem(k);if(v===null||!(+v<n)){v=String(Math.floor(Math.random()*n));sessionStorage.setItem(k,v)}document.documentElement.setAttribute("data-portrait",v)}catch(e){}`;
