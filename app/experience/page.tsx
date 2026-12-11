@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/container";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { PageHeader } from "@/components/page-header";
@@ -6,7 +7,7 @@ import { TagList } from "@/components/tag";
 import { certifications, education, experience } from "@/data/experience";
 import { expertise } from "@/data/expertise";
 import { contact, principles } from "@/data/site";
-import { DownloadIcon } from "@/components/icons";
+import { ArrowRightIcon, DownloadIcon } from "@/components/icons";
 import { pageMetadata } from "@/lib/metadata";
 
 const title = "Experience";
@@ -62,6 +63,13 @@ export default function ExperiencePage() {
                 </li>
               ))}
             </ul>
+            <Link
+              href="/certifications/"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent hover:underline"
+            >
+              All certifications and honours
+              <ArrowRightIcon />
+            </Link>
           </div>
         </div>
       </Container>
