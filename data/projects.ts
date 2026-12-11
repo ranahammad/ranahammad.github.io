@@ -40,9 +40,9 @@ export const projects: Project[] = [
   {
     slug: "radarclip",
     name: "RadarClip Studio",
-    tagline: "A local-first studio that takes a short-form video channel from idea to published video.",
+    tagline: "A local-first studio that takes short-form video from idea to finished video, with a human approving every step.",
     description:
-      "A personal project that runs the whole workflow for faceless YouTube Shorts in one app: idea, script, voice, captions and a rendered 9:16 video. AI drafts each step; the creator approves it.",
+      "A personal project that runs the whole short-form video workflow in one app: idea, script, voice, captions and a rendered vertical video. AI drafts each step; the creator approves it.",
     highlights: [
       "The creator decides, AI drafts: the creator's opinion is a required input, the model never picks the verdict, and nothing publishes without an explicit action.",
       "Provider-agnostic AI: Anthropic, OpenAI, Gemini, OpenRouter or local Ollama models through the AI SDK, with every model output validated by Zod.",
