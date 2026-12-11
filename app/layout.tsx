@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const defaultTitle = `${site.name} | ${site.role}, AI & Agentic Engineering`;
+const defaultTitle = `${site.name} | ${site.role}, AI & Product Engineering`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -69,6 +69,10 @@ const jsonLd = {
       description: site.description,
       image: `${site.url}${site.photo}`,
       email: `mailto:${contact.email}`,
+      homeLocation: {
+        "@type": "Place",
+        address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
+      },
       knowsAbout: site.knowsAbout,
       alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
       sameAs: [contact.linkedin, contact.github],

@@ -10,9 +10,9 @@ export const site = {
   initials: "RH",
   role: "Engineering Leader",
   /** Positioning line shown above the name and in structured data. */
-  positioning: ["Engineering Leader", "AI & Agentic Engineering", "Product Delivery"],
-  headline: "Engineering leader building AI-powered products and AI-native teams.",
-  location: "Remote · open to relocation",
+  positioning: ["Engineering Leader", "AI & Product Engineering", "Technology Transformation"],
+  headline: "Engineering leader delivering enterprise platforms and AI-powered products.",
+  location: "Lahore, Pakistan",
   /** Main portrait, used for structured data and link previews. */
   photo: "/images/portraits/rana-hammad-hussain-1.jpg",
   /** Home-page portraits: one is picked per browser session (see components/portrait.tsx). Add more here. */
@@ -23,16 +23,16 @@ export const site = {
     "/images/portraits/rana-hammad-hussain-4.jpg",
   ],
   description:
-    "Engineering leader with 20+ years in software, building AI-powered products, AI-native teams and agentic workflows, and delivering at scale.",
+    "Engineering leader with 20+ years in software: leading teams, modernising enterprise platforms and delivering AI-powered products.",
   intro: [
     "I've spent two decades building software, leading engineering teams and delivering products: from Nordic pension and insurance platforms and cross-platform apps to AI products used by more than 100,000 people.",
-    "My focus now is helping engineering organisations become AI-native, through agentic workflows, intelligent automation, better engineering practices and reliable AI-powered products. I lead teams and set direction, and I still design systems, review code and ship pull requests myself.",
+    "I lead engineering teams, own delivery and set technical direction, and I stay close to the code: I still design systems, review code and ship pull requests. Recently that has included moving teams to AI-assisted ways of working without lowering the quality bar.",
   ],
   /** Shown as the availability indicator and in the contact section. */
   availability: {
-    label: "Open to remote opportunities",
+    label: "Open to remote roles and relocation",
     detail:
-      "I'm exploring Engineering Manager, Head of Engineering and AI engineering leadership roles, including hands-on technical leadership. Remote, or with relocation.",
+      "I'm exploring Engineering Manager, Head of Engineering and AI engineering leadership roles, including hands-on technical leadership. Based in Lahore, Pakistan; open to remote work and to relocation across the GCC and internationally.",
   },
   /** Topics for the Person structured data. */
   knowsAbout: [

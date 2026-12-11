@@ -134,8 +134,11 @@ export const education = [
 ];
 
 export const certifications = [
-  "Advanced Certified ScrumMaster (A-CSM), Scrum Alliance · renewal due",
-  "Certified ScrumMaster (CSM), Scrum Alliance · renewal due",
-  "Certified Scrum Product Owner (CSPO), Scrum Alliance · renewal due",
+  "Advanced Certified ScrumMaster (A-CSM), Scrum Alliance · to be renewed",
+  "Certified ScrumMaster (CSM), Scrum Alliance · to be renewed",
+  "Certified Scrum Product Owner (CSPO), Scrum Alliance · to be renewed",
   "ICAgile Certified Professional (ICP)",
 ];
+
+/** Credentials being prepared for: not awarded. Keep in step with the "In progress" group in certifications.ts. */
+export const certificationsInProgress = ["Project Management Professional (PMP), PMI · preparation underway"];

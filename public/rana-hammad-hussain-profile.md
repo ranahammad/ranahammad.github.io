@@ -1,14 +1,14 @@
 # Rana Hammad Hussain
 
-**Engineering Leader · AI & Agentic Engineering · Product Delivery**
+**Engineering Leader · AI & Product Engineering · Technology Transformation**
 
-> Engineering leader building AI-powered products and AI-native teams.
+> Engineering leader delivering enterprise platforms and AI-powered products.
 
 I've spent two decades building software, leading engineering teams and delivering products: from Nordic pension and insurance platforms and cross-platform apps to AI products used by more than 100,000 people.
 
-My focus now is helping engineering organisations become AI-native, through agentic workflows, intelligent automation, better engineering practices and reliable AI-powered products. I lead teams and set direction, and I still design systems, review code and ship pull requests myself.
+I lead engineering teams, own delivery and set technical direction, and I stay close to the code: I still design systems, review code and ship pull requests. Recently that has included moving teams to AI-assisted ways of working without lowering the quality bar.
 
-**Open to remote opportunities.** I'm exploring Engineering Manager, Head of Engineering and AI engineering leadership roles, including hands-on technical leadership. Remote, or with relocation.
+**Open to remote roles and relocation.** I'm exploring Engineering Manager, Head of Engineering and AI engineering leadership roles, including hands-on technical leadership. Based in Lahore, Pakistan; open to remote work and to relocation across the GCC and internationally.
 
 [Website](https://ranahammad.me) · [Email](mailto:rana.hammad@live.com) · [LinkedIn](https://www.linkedin.com/in/ranahammad) · [GitHub](https://github.com/ranahammad)
 

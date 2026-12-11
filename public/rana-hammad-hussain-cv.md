@@ -1,14 +1,14 @@
 # Rana Hammad Hussain
 
-Engineering Leader · AI & Agentic Engineering · Product Delivery
+Engineering Leader · AI & Product Engineering · Technology Transformation
 
-<rana.hammad@live.com> · [ranahammad.me](https://ranahammad.me) · [linkedin.com/in/ranahammad](https://www.linkedin.com/in/ranahammad) · [github.com/ranahammad](https://github.com/ranahammad) · Open to remote roles · Open to relocation
+<rana.hammad@live.com> · [ranahammad.me](https://ranahammad.me) · [linkedin.com/in/ranahammad](https://www.linkedin.com/in/ranahammad) · [github.com/ranahammad](https://github.com/ranahammad) Lahore, Pakistan · Open to remote roles and relocation (GCC and international)
 
 ## Professional summary
 
-Engineering leader with 20+ years in software, specialising in building and scaling AI-powered and backend systems in production. At Mindvalley (2024–present) I led AI product engineering: EVE, an AI guide used by 100K+ people; its LLM-powered Learning Assistant across 80+ programmes; and BlinkLife, launched on web, desktop, iOS and Android.
+Engineering leader with 20+ years in software, leading teams that build and modernise enterprise platforms and AI-powered products. Six years on Danica Pension's platforms, latterly leading ~10 engineers. At Mindvalley (2024–present) I led AI product engineering: EVE, an AI guide used by 100K+ people; its LLM-powered Learning Assistant across 80+ programmes; and BlinkLife, launched on web, desktop, iOS and Android.
 
-Hands-on by habit: I design systems, review code and ship pull requests, and I've moved my teams to AI-native, agent-first workflows with Claude Code, Cursor and MCP. Experienced in remote-first, distributed teams across APAC and EMEA. Open to Engineering Manager, Head of Engineering and AI engineering leadership roles, remote or with relocation.
+I own delivery and technical direction and stay hands-on: I design systems, review code and ship pull requests. I've also moved my teams to AI-assisted workflows (Claude Code, Cursor, MCP) with quality gates kept in place. Experienced in remote-first, distributed teams across APAC and EMEA. Open to Engineering Manager, Head of Engineering and AI engineering leadership roles, remote or with relocation.
 
 ## Core competencies
 
@@ -61,13 +61,10 @@ Danish financial services & pension platform · Enterprise-grade
 **Senior Software Engineer** · Jun 2018 – May 2022
 
 - Core contributor to Danica Digital Next Generation, the flagship portal (.NET, ReactJS, RabbitMQ, Azure).
-- Led the migration to microservices and a React front end, improving scalability for growing customer traffic.
+- Modernised legacy modules and moved the architecture towards microservices and a React front end.
 - Delivered self-service and policy-management features that reduced dependence on manual caseworkers.
 - Monitored API health with Kibana and Grafana and led incident response; integrated payment services, Firebase, SAS, Adobe Analytics and Celebrus from POC to production.
-
-**Scrum Master** · Jun 2018 – Jan 2020
-
-- Facilitated Scrum ceremonies and coached engineers and PMs on Agile delivery and backlog discipline.
+- Also Scrum Master (Jun 2018 – Jan 2020): facilitated Scrum ceremonies and coached engineers and PMs on Agile delivery.
 
 ### SEB PENSION (via Inscale Asia)
 
@@ -81,10 +78,7 @@ Swedish financial services & pension platform · Nordic region
 - **Introflow:** on-the-go client onboarding and pension-plan approval for field sales, with digital agreement signing.
 - **SEB Mobil e-Pension:** cross-platform React Native app (iOS/Android) with real-time pension breakdowns.
 - **ePensionsTjek:** rebuilt a legacy Silverlight app in ReactJS/Node.js as a single-page application.
-
-**Scrum Master** · Dec 2015 – Jun 2018
-
-- Facilitated Agile delivery for distributed teams; removed blockers and improved sprint velocity through coaching.
+- Also Scrum Master (Dec 2015 – Jun 2018): facilitated Agile delivery for distributed teams.
 
 ### EARLIER CAREER
 
@@ -128,5 +122,6 @@ CGPA 3.85 / 4.0 · Gold Medal, Governor of Punjab · Certificate of Merit for Ac
 
 ## Certifications
 
-**Scrum Alliance:** Advanced Certified ScrumMaster (A-CSM), Certified ScrumMaster (CSM), Certified Scrum Product Owner (CSPO)  
-**ICAgile:** ICAgile Certified Professional (ICP)
+**Scrum Alliance (2020, to be renewed):** Advanced Certified ScrumMaster (A-CSM), Certified ScrumMaster (CSM), Certified Scrum Product Owner (CSPO)  
+**ICAgile:** ICAgile Certified Professional (ICP)  
+**In progress:** Project Management Professional (PMP), PMI: preparation underway

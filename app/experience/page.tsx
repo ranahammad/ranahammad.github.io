@@ -4,7 +4,7 @@ import { ExperienceTimeline } from "@/components/experience-timeline";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
 import { TagList } from "@/components/tag";
-import { certifications, education, experience } from "@/data/experience";
+import { certifications, certificationsInProgress, education, experience } from "@/data/experience";
 import { expertise } from "@/data/expertise";
 import { principles } from "@/data/site";
 import { DownloadMenu } from "@/components/download-menu";
@@ -59,6 +59,11 @@ export default function ExperiencePage() {
                 </li>
               ))}
             </ul>
+            {certificationsInProgress.length > 0 ? (
+              <p className="mt-3 text-sm leading-6 text-muted">
+                <span className="font-medium text-foreground">In progress:</span> {certificationsInProgress.join("; ")}
+              </p>
+            ) : null}
             <Link
               href="/certifications/"
               className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent hover:underline"

@@ -70,7 +70,10 @@ export default function Home() {
               <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-sm text-emerald-200">
                 <span aria-hidden="true" className="size-2 rounded-full bg-emerald-400" />
                 <span className="whitespace-nowrap">{site.availability.label}</span>
-                <span className="whitespace-nowrap text-emerald-200/70">and relocation</span>
+                <span className="whitespace-nowrap text-emerald-200/70">
+                  <span className="hidden sm:inline">· </span>
+                  {site.location}
+                </span>
               </p>
               <h1 className="mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
                 {site.name}
