@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/`, lastModified, changeFrequency: "monthly", priority: 1 },
     { url: `${site.url}/work/`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/experience/`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${site.url}/recommendations/`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/ai-engineering/`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/certifications/`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     ...caseStudies.map((c) => ({
       url: `${site.url}/work/${c.slug}/`,

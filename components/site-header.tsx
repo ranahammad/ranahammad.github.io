@@ -1,14 +1,15 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { contact, site } from "@/data/site";
 import { Container } from "./container";
 import { NavLinks, type NavItem } from "./nav-links";
 
-// Add "What people say" here once that page exists.
 const nav: NavItem[] = [
   { href: "/work/", label: "Work" },
   { href: "/experience/", label: "Experience" },
+  { href: "/recommendations/", label: "Recommendations" },
+  { href: "/ai-engineering/", label: "AI Engineering" },
   { href: "/certifications/", label: "Certifications" },
-  { href: "/#contact", label: "Contact", narrow: false },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -19,10 +20,10 @@ export function SiteHeader() {
           <span className="grid size-9 place-items-center rounded-lg border border-border bg-surface font-mono text-sm font-semibold text-accent transition-colors group-hover:border-accent/60">
             {site.initials}
           </span>
-          <span className="hidden text-sm font-medium sm:inline">{site.name}</span>
+          <span className="hidden text-sm font-medium min-[360px]:inline">{site.name}</span>
         </Link>
         <nav aria-label="Main">
-          <NavLinks items={nav} />
+          <NavLinks items={nav} cv={contact.cv} />
         </nav>
       </Container>
     </header>

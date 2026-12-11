@@ -9,14 +9,33 @@ export const site = {
   shortName: "Rana Hammad",
   initials: "RH",
   role: "Engineering Leader",
-  tagline: "Engineering leader for AI-native products and teams.",
+  /** Positioning line shown above the name and in structured data. */
+  positioning: ["Engineering Leader", "AI & Agentic Engineering", "Product Delivery"],
+  headline: "Engineering leader building AI-powered products and AI-native teams.",
   location: "Remote · open to relocation",
   photo: "/images/rana-hammad-hussain.jpg",
   description:
-    "Personal professional portfolio of Rana Hammad Hussain, covering engineering leadership, software architecture, AI engineering and product development.",
+    "Engineering leader with 20+ years in software, building AI-powered products, AI-native teams and agentic workflows, and delivering at scale.",
   intro: [
-    "I've spent two decades building software: from computer vision and mobile games in Lahore, to pension platforms for Nordic financial services, to AI products at Mindvalley.",
-    "Today I lead engineering teams that build AI-powered products, and I help them work AI-native: agents, automated quality gates and Claude Code in everyday delivery. I still design systems, review code and ship pull requests myself.",
+    "I've spent two decades building software, leading engineering teams and delivering products: from Nordic pension and insurance platforms and cross-platform apps to AI products used by more than 100,000 people.",
+    "My focus now is helping engineering organisations become AI-native, through agentic workflows, intelligent automation, better engineering practices and reliable AI-powered products. I lead teams and set direction, and I still design systems, review code and ship pull requests myself.",
+  ],
+  /** Shown as the availability indicator and in the contact section. */
+  availability: {
+    label: "Open to remote opportunities",
+    detail:
+      "I'm exploring Engineering Manager, Head of Engineering and AI engineering leadership roles, including hands-on technical leadership. Remote, or with relocation.",
+  },
+  /** Topics for the Person structured data. */
+  knowsAbout: [
+    "Engineering leadership",
+    "AI-powered product development",
+    "AI-native engineering",
+    "Agentic workflows",
+    "Backend architecture",
+    "Distributed systems",
+    "Cross-platform product delivery",
+    "Agile delivery",
   ],
   /**
    * Search engines are kept away until the portfolio is approved for launch.
@@ -25,9 +44,18 @@ export const site = {
   indexable: true,
 } as const;
 
+/** Headline numbers for the home page. Each one is sourced from data/experience.ts. */
+export const keyMetrics = [
+  { value: "20+", label: "years building software" },
+  { value: "100K+", label: "users on EVE, the AI guide my team scaled" },
+  { value: "12+", label: "product launches in 28 months at Mindvalley" },
+  { value: "~10", label: "engineers led at Danica Pension" },
+] as const;
+
 export const contact = {
   email: "rana.hammad@live.com",
   linkedin: "https://www.linkedin.com/in/ranahammad",
+  linkedinRecommendations: "https://www.linkedin.com/in/ranahammad/details/recommendations/",
   github: "https://github.com/ranahammad",
   /** Path to a public CV in /public, or null until one is approved. */
   cv: "/rana-hammad-hussain-cv.pdf" as string | null,

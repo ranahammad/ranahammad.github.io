@@ -46,9 +46,10 @@ export type CredentialGroup = {
 
 export const credentialGroups: CredentialGroup[] = [
   {
-    id: "agile",
-    title: "Agile & Scrum",
-    summary: "Formal Scrum and agile training from my years as a scrum master and team lead.",
+    id: "certifications",
+    title: "Professional certifications",
+    summary:
+      "Formal agile certifications from my years as a scrum master and team lead. The Scrum Alliance credentials are due for renewal.",
     items: [
       {
         title: "Advanced Certified ScrumMaster (A-CSM)",
@@ -101,8 +102,8 @@ export const credentialGroups: CredentialGroup[] = [
   },
   {
     id: "leadership",
-    title: "Leadership & people",
-    summary: "Programmes and practice in leading people, run by employers and partners.",
+    title: "Leadership development",
+    summary: "Programmes, simulations and workshops on leading people, run by employers and partners.",
     items: [
       {
         title: "Managers Accelerator Programme",
@@ -130,9 +131,9 @@ export const credentialGroups: CredentialGroup[] = [
     ],
   },
   {
-    id: "technology",
-    title: "Technology & AI",
-    summary: "Hands-on technical learning, from web frameworks to AI automation.",
+    id: "training",
+    title: "Technical training",
+    summary: "Completed courses and masterclasses, from web frameworks to AI automation. These are training, not certifications.",
     items: [
       {
         title: "Beyond Simple Agents: Build an AI Automation Pipeline",
@@ -151,8 +152,8 @@ export const credentialGroups: CredentialGroup[] = [
     ],
   },
   {
-    id: "honours",
-    title: "Honours & community",
+    id: "awards",
+    title: "Awards and recognition",
     summary: "Academic honours and giving back to the next generation of engineers.",
     items: [
       {
@@ -195,4 +196,13 @@ export const credentialGroups: CredentialGroup[] = [
       },
     ],
   },
+  {
+    id: "in-progress",
+    title: "In progress",
+    summary: "Certifications and courses I'm working towards now. Listed here until they're complete.",
+    items: [],
+  },
 ];
+
+/** Groups with at least one item, in display order. */
+export const visibleCredentialGroups = credentialGroups.filter((g) => g.items.length > 0);

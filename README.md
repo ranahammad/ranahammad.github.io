@@ -2,7 +2,7 @@
 
 Source for **[ranahammad.me](https://ranahammad.me)**, the professional portfolio of Rana Hammad Hussain. It covers engineering leadership, software architecture, AI engineering and product development.
 
-> **Status:** foundation only. The site currently serves a temporary setup page. The portfolio itself will be built in the next phase.
+> **Status:** live at [ranahammad.me](https://ranahammad.me). Pages: Home, Work (case studies), Experience, Recommendations, AI Engineering and Certifications.
 
 ## Technology stack
 
@@ -23,13 +23,18 @@ Source for **[ranahammad.me](https://ranahammad.me)**, the professional portfoli
 
 - Repository: <https://github.com/ranahammad/ranahammad.github.io>
 - Default branch: `main`
-- Live site: <https://ranahammad.me> (once the custom domain is configured)
+- Live site: <https://ranahammad.me>
 
 ```
 ranahammad.github.io/
 ├── app/                    # App Router: routes, layouts, global styles
 │   ├── layout.tsx          # Root layout + site-wide metadata (canonical domain)
-│   ├── page.tsx            # Home page (temporary setup page for now)
+│   ├── page.tsx            # Home page
+│   ├── work/               # Case study index and /work/[slug]/ pages
+│   ├── experience/         # Career history, expertise and principles
+│   ├── recommendations/    # LinkedIn recommendations
+│   ├── ai-engineering/     # AI engineering work and projects
+│   ├── certifications/     # Certifications, training and awards
 │   └── globals.css         # Tailwind entry point and theme tokens
 ├── components/             # Reusable React components
 ├── data/                   # Typed portfolio content (experience, projects, …)
@@ -148,13 +153,26 @@ Notes:
   - Certificate renewal on GitHub's side can fail while proxied. If GitHub reports a certificate problem, switch the records back to DNS only until it renews.
 - Leaving the proxy off is the simplest and most reliable setup, since GitHub Pages already provides a CDN and HTTPS.
 
-## Organising future content and assets
+## Content
 
-- **`data/`**: portfolio content as typed TypeScript modules (for example `data/experience.ts`, `data/projects.ts`, `data/skills.ts`, `data/site.ts`) exporting plain objects or arrays with explicit types. Pages and components read from here, so content changes don't touch layout code.
-- **`components/`**: reusable presentational components, grouped by purpose (for example `components/layout/`, `components/sections/`, `components/ui/`). Add a component only when it is used.
-- **`app/`**: routes only. Each new page gets its own folder (for example `app/projects/page.tsx`) and its own `metadata` export.
-- **`public/images/`**: photos, project screenshots and Open Graph images. Use web-optimised formats (WebP/AVIF/JPEG) at their display size, because images are served unoptimised.
-- **`public/icons/`**: SVG icons and logos.
+All content lives in typed modules in `data/`; pages and components only read from them.
+
+| File | What it holds |
+| ---- | ------------- |
+| `data/site.ts` | Name, headline, intro, availability, contact links, home-page metrics, principles |
+| `data/experience.ts` | Career history, education and the certifications list on the Experience page |
+| `data/case-studies.ts` | Case studies. Each follows the same nine-part structure (`caseStudySections`); `featuredSlugs` picks the home-page four |
+| `data/recommendations.ts` | LinkedIn recommendations imported from the LinkedIn export (`Recommendations_Received.csv`), visible ones only, text unchanged |
+| `data/projects.ts` | Projects on the AI Engineering page. `repoPublic: false` hides the GitHub link while a repo is private |
+| `data/certifications.ts` | Credentials grouped by type; empty groups (such as "In progress") are hidden |
+| `data/expertise.ts` | Expertise groups on the Experience page |
+
+**Refreshing recommendations:** export your data from LinkedIn (Settings → Data privacy → Get a copy of your data → Recommendations), then regenerate `data/recommendations.ts` from the new CSV. Keep `categories`, `featured` and `relationship` edits by hand.
+
+### Assets
+
+- **`public/images/`**: photos and certificate scans (`public/images/certificates/`). Use web-optimised JPEGs at display size, because images are served unoptimised.
+- **`public/og/`**: 1200×630 link-preview images, one per page type and case study.
 - Reference public assets with root-relative paths, for example `/images/profile.webp`.
 
 ### Privacy
@@ -168,4 +186,4 @@ Indexing is controlled by `indexable` in `data/site.ts`, which drives both the r
 ## CV and link-preview images
 
 - **CV:** `cv/cv.html` is the source for `public/rana-hammad-hussain-cv.pdf`. To update it, edit the HTML, open it in Chrome, choose **Print → Save as PDF** (A4, margins "Default", background graphics on), and replace the PDF in `public/`.
-- **Link previews:** `public/og/default.png` (home page) and `public/og/<case-study-slug>.png` (one per case study) are 1200×630 images referenced from page metadata. Regenerate them whenever titles or summaries change.
+- **Link previews:** `public/og/default.png` (home and pages without their own), `public/og/<case-study-slug>.png` (one per case study) and `public/og/{recommendations,ai-engineering,certifications}.png` are 1200×630 images referenced from page metadata. Regenerate them whenever titles or summaries change.

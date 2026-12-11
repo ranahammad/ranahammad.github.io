@@ -28,9 +28,9 @@ export const experience: Position[] = [
   {
     company: "Mindvalley",
     location: "Kuala Lumpur · Remote",
-    period: "2024 – Present",
+    period: "Aug 2024 – Dec 2026",
     roles: [
-      { title: "Technical Engineering Manager", period: "Jun 2025 – Present" },
+      { title: "Technical Engineering Manager", period: "Jun 2025 – Dec 2026" },
       { title: "Engineering Manager", period: "Aug 2024 – Jun 2025" },
     ],
     summary:
@@ -53,14 +53,14 @@ export const experience: Position[] = [
     company: "Danica Pension",
     via: "Inscale Asia",
     location: "Kuala Lumpur, Malaysia",
-    period: "2018 – 2024",
+    period: "Jun 2018 – Aug 2024",
     roles: [
       { title: "Development Team Lead", period: "May 2022 – Aug 2024" },
       { title: "Senior Software Engineer", period: "Jun 2018 – May 2022" },
       { title: "Scrum Master", period: "Jun 2018 – Jan 2020" },
     ],
     summary:
-      "Led a team of 10 engineers delivering web and mobile solutions for pension, life and insurance customers, as a core contributor to Danica Digital Next Generation.",
+      "Led a team of about 10 engineers delivering web and mobile solutions for pension, life and insurance customers, as a core contributor to Danica Digital Next Generation.",
     highlights: [
       "Modernised legacy modules and moved the architecture towards microservices and a React front end",
       "Delivered self-service and policy-management features for the flagship customer portal",
@@ -74,7 +74,7 @@ export const experience: Position[] = [
     via: "Inscale Asia",
     headline: "Senior Software Developer & Scrum Master",
     location: "Kuala Lumpur, Malaysia",
-    period: "2012 – 2018",
+    period: "Apr 2012 – Jun 2018",
     roles: [
       { title: "Scrum Master", period: "Dec 2015 – Jun 2018" },
       { title: "Senior Software Developer (Mobile/Web)", period: "Apr 2012 – Jun 2018" },
@@ -92,7 +92,7 @@ export const experience: Position[] = [
   {
     company: "Mindstorm Studios",
     location: "Lahore, Pakistan",
-    period: "2010 – 2012",
+    period: "Dec 2010 – Apr 2012",
     roles: [{ title: "Lead Engineer", period: "Dec 2010 – Apr 2012" }],
     summary:
       "Led the mobile engineering team for games including MafiaFarm, Kingdom of Heroes and Whacksy Taxi.",
@@ -134,8 +134,8 @@ export const education = [
 ];
 
 export const certifications = [
-  "Advanced Certified ScrumMaster (A-CSM), Scrum Alliance",
-  "Certified ScrumMaster (CSM), Scrum Alliance",
-  "Certified Scrum Product Owner (CSPO), Scrum Alliance",
+  "Advanced Certified ScrumMaster (A-CSM), Scrum Alliance · renewal due",
+  "Certified ScrumMaster (CSM), Scrum Alliance · renewal due",
+  "Certified Scrum Product Owner (CSPO), Scrum Alliance · renewal due",
   "ICAgile Certified Professional (ICP)",
 ];

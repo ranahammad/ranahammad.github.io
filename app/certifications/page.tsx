@@ -1,13 +1,13 @@
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
-import { credentialGroups, type Credential, type CredentialImage } from "@/data/certifications";
+import { visibleCredentialGroups as credentialGroups, type Credential, type CredentialImage } from "@/data/certifications";
 import { pageMetadata } from "@/lib/metadata";
 
 const title = "Certifications";
 const description =
-  "Certifications, training and honours: Scrum and agile, leadership programmes, technology and AI courses, and academic awards.";
+  "Professional certifications, leadership development, technical training, and awards and recognition for Rana Hammad Hussain.";
 
-export const metadata = pageMetadata({ title, description, path: "/certifications/" });
+export const metadata = pageMetadata({ title, description, path: "/certifications/", image: "/og/certifications.png" });
 
 function CredentialImageView({ image }: { image: CredentialImage }) {
   return (
@@ -80,7 +80,7 @@ export default function CertificationsPage() {
       <PageHeader
         eyebrow="Certifications"
         title="Learning, credentials and honours"
-        intro="Formal training in agile delivery and leadership, ongoing technical learning, and recognition along the way."
+        intro="Professional certifications, leadership development and technical training, plus recognition along the way."
       >
         <nav aria-label="Categories" className="mt-8">
           <ul className="flex flex-wrap gap-2">

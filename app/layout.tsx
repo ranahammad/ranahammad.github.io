@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { education } from "@/data/experience";
 import { contact, site } from "@/data/site";
 import "./globals.css";
 
@@ -15,10 +16,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const defaultTitle = `${site.name} | ${site.role}, AI & Agentic Engineering`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.role}`,
+    default: defaultTitle,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -30,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} | ${site.role}`,
+    title: defaultTitle,
     description: site.description,
     locale: "en_US",
     images: [{ url: "/og/default.png", width: 1200, height: 630, alt: `${site.name}, ${site.role}` }],
@@ -38,7 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     images: ["/og/default.png"],
-    title: `${site.name} | ${site.role}`,
+    title: defaultTitle,
     description: site.description,
   },
   robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
@@ -51,14 +54,35 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-const personJsonLd = {
+const personId = `${site.url}/#person`;
+
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: site.url,
-  jobTitle: site.role,
-  image: `${site.url}${site.photo}`,
-  sameAs: [contact.linkedin, contact.github],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: site.name,
+      url: site.url,
+      jobTitle: site.role,
+      description: site.description,
+      image: `${site.url}${site.photo}`,
+      email: `mailto:${contact.email}`,
+      knowsAbout: site.knowsAbout,
+      alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
+      sameAs: [contact.linkedin, contact.github],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      description: site.description,
+      inLanguage: "en",
+      author: { "@id": personId },
+      publisher: { "@id": personId },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -78,7 +102,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </body>
     </html>

@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
 import { TagList } from "@/components/tag";
-import { caseStudies, getCaseStudy } from "@/data/case-studies";
+import { caseStudies, caseStudySections, getCaseStudy } from "@/data/case-studies";
+import { contact } from "@/data/site";
 
 // Only the slugs listed in data/case-studies.ts exist (required for static export).
 export const dynamicParams = false;
@@ -59,16 +60,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             All case studies
           </Link>
           <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            {study.company} · {study.period}
+            {study.company} · {study.period} · Case study
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
             {study.title}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">{study.summary}</p>
-          <p className="mt-6 text-sm">
-            <span className="text-muted">Role: </span>
-            <span className="font-medium">{study.role}</span>
-          </p>
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-4">
             {study.metrics.map((m) => (
               <div key={m.label} className="bg-surface p-5">
@@ -86,33 +83,85 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       </header>
 
       <Container className="py-16 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1fr_16rem]">
+        <div className="grid gap-12 lg:grid-cols-[1fr_17rem]">
           <div className="max-w-2xl space-y-14">
-            {study.sections.map((section) => (
-              <section key={section.heading}>
-                <h2 className="text-2xl font-semibold tracking-tight">{section.heading}</h2>
-                {section.paragraphs?.map((p) => (
-                  <p key={p} className="mt-4 text-lg leading-8 text-muted">
-                    {p}
-                  </p>
-                ))}
-                {section.bullets ? (
+            {caseStudySections.map((section, i) => (
+              <section key={section.key} aria-labelledby={`${section.key}-title`}>
+                <h2 id={`${section.key}-title`} className="flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
+                  <span aria-hidden="true" className="font-mono text-sm text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {section.heading}
+                </h2>
+                {section.key === "stack" ? (
+                  <div className="mt-5">
+                    <TagList items={study.stack} label="Technology used" />
+                  </div>
+                ) : section.key === "context" ? (
+                  study.context.map((p) => (
+                    <p key={p} className="mt-4 text-lg leading-8 text-muted">
+                      {p}
+                    </p>
+                  ))
+                ) : (
                   <ul className="mt-5 space-y-3">
-                    {section.bullets.map((b) => (
+                    {study[section.key].map((b) => (
                       <li key={b} className="flex gap-3 leading-7">
                         <span aria-hidden="true" className="mt-3 h-px w-3 shrink-0 bg-accent" />
                         <span>{b}</span>
                       </li>
                     ))}
                   </ul>
-                ) : null}
+                )}
               </section>
             ))}
           </div>
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Technology</h2>
-            <div className="mt-4">
-              <TagList items={study.stack} label="Technology used" />
+          <aside aria-labelledby="glance-title" className="lg:sticky lg:top-24 lg:self-start">
+            <div className="rounded-2xl border border-border bg-surface p-6">
+              <h2 id="glance-title" className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                At a glance
+              </h2>
+              <dl className="mt-4 space-y-4 text-sm">
+                <div>
+                  <dt className="text-muted">Company</dt>
+                  <dd className="mt-0.5 font-medium">
+                    {study.company}
+                    {study.via ? <span className="font-normal text-muted"> via {study.via}</span> : null}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Period</dt>
+                  <dd className="mt-0.5 font-medium">{study.period}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Role</dt>
+                  <dd className="mt-0.5 font-medium">{study.role}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Team</dt>
+                  <dd className="mt-0.5 font-medium">{study.team}</dd>
+                </div>
+              </dl>
+              <nav aria-label="On this page" className="mt-6 hidden border-t border-border pt-5 lg:block">
+                <ol className="space-y-1.5 text-sm">
+                  {caseStudySections.map((section) => (
+                    <li key={section.key}>
+                      <a href={`#${section.key}-title`} className="text-muted hover:text-foreground">
+                        {section.heading}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+              {contact.cv ? (
+                <a
+                  href={contact.cv}
+                  download
+                  className="mt-6 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline"
+                >
+                  Download CV (PDF)
+                </a>
+              ) : null}
             </div>
           </aside>
         </div>
