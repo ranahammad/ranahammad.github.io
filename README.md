@@ -186,4 +186,7 @@ Indexing is controlled by `indexable` in `data/site.ts`, which drives both the r
 ## CV and link-preview images
 
 - **CV:** `cv/cv.html` is the source for `public/rana-hammad-hussain-cv.pdf`. To update it, edit the HTML, open it in Chrome, choose **Print → Save as PDF** (A4, margins "Default", background graphics on), and replace the PDF in `public/`.
+- **CV (Markdown):** after changing `cv/cv.html`, run `python3 scripts/cv-to-markdown.py` (needs [pandoc](https://pandoc.org)) to regenerate `public/rana-hammad-hussain-cv.md`, and commit it.
+- **Profile (Markdown):** `public/rana-hammad-hussain-profile.md` is generated from `data/` by `scripts/generate-profile.mjs`, which runs before every build (`npm run profile` runs it on its own). Commit the regenerated file with any content change so the copy on GitHub stays current. Unpublished projects are left out.
+- **Download menu:** the files offered by the Download buttons are listed in `downloads` in `data/site.ts`.
 - **Link previews:** `public/og/default.png` (home and pages without their own), `public/og/<case-study-slug>.png` (one per case study) and `public/og/{recommendations,ai-engineering,certifications}.png` are 1200×630 images referenced from page metadata. Regenerate them whenever titles or summaries change.

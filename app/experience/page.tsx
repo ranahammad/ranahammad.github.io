@@ -6,8 +6,9 @@ import { Section } from "@/components/section";
 import { TagList } from "@/components/tag";
 import { certifications, education, experience } from "@/data/experience";
 import { expertise } from "@/data/expertise";
-import { contact, principles } from "@/data/site";
-import { ArrowRightIcon, DownloadIcon } from "@/components/icons";
+import { principles } from "@/data/site";
+import { DownloadMenu } from "@/components/download-menu";
+import { ArrowRightIcon } from "@/components/icons";
 import { pageMetadata } from "@/lib/metadata";
 
 const title = "Experience";
@@ -24,16 +25,11 @@ export default function ExperiencePage() {
         title="Two decades of building software"
         intro="From computer vision and mobile games to Nordic pension platforms and AI products, moving from engineer to team lead to engineering manager."
       >
-        {contact.cv ? (
-          <a
-            href={contact.cv}
-            download
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-sm font-medium transition-colors hover:border-accent/60"
-          >
-            <DownloadIcon />
-            Download CV (PDF)
-          </a>
-        ) : null}
+        <div className="mt-8">
+          <DownloadMenu className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-sm font-medium transition-colors hover:border-accent/60">
+            Download CV
+          </DownloadMenu>
+        </div>
       </PageHeader>
 
       <Container className="py-16 sm:py-20">

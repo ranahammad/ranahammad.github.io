@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node --no-warnings scripts/generate-profile.mjs",
     "build": "next build",
     "postbuild": "node -e \"require('fs').copyFileSync('CNAME','out/CNAME')\"",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "check": "npm run lint && npm run typecheck",
-    "preview": "npx --yes serve@latest out"
+    "preview": "npx --yes serve@latest out",
+    "profile": "node --no-warnings scripts/generate-profile.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

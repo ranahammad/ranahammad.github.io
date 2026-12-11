@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { downloads } from "@/data/site";
+import { DownloadMenu } from "./download-menu";
 import { CloseIcon, DownloadIcon, MenuIcon } from "./icons";
 
 export type NavItem = { href: string; label: string };
@@ -12,7 +14,7 @@ function isActive(pathname: string, href: string) {
 }
 
 /** Inline links on large screens, a disclosure menu below that. */
-export function NavLinks({ items, cv }: { items: NavItem[]; cv: string | null }) {
+export function NavLinks({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
@@ -47,7 +49,7 @@ export function NavLinks({ items, cv }: { items: NavItem[]; cv: string | null })
           className={
             mobile
               ? `flex min-h-12 items-center rounded-lg px-3 text-base transition-colors hover:bg-surface-2 hover:text-foreground ${active ? "text-foreground" : ""}`
-              : `rounded-md px-2.5 py-2 transition-colors hover:text-foreground ${active ? "text-foreground" : ""}`
+              : `whitespace-nowrap rounded-md px-2.5 py-2 transition-colors hover:text-foreground ${active ? "text-foreground" : ""}`
           }
         >
           {item.label}
@@ -60,18 +62,14 @@ export function NavLinks({ items, cv }: { items: NavItem[]; cv: string | null })
     <>
       <ul className="hidden items-center gap-1 text-sm text-muted lg:flex">
         {items.map((item) => link(item, false))}
-        {cv ? (
-          <li className="ml-2">
-            <a
-              href={cv}
-              download
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-foreground transition-colors hover:border-accent/60"
-            >
-              <DownloadIcon className="size-4" />
-              CV
-            </a>
-          </li>
-        ) : null}
+        <li className="ml-2">
+          <DownloadMenu
+            align="right"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-foreground transition-colors hover:border-accent/60"
+          >
+            CV
+          </DownloadMenu>
+        </li>
       </ul>
 
       <button
@@ -92,18 +90,24 @@ export function NavLinks({ items, cv }: { items: NavItem[]; cv: string | null })
       >
         <ul className="mx-auto max-w-5xl px-2 py-3 text-muted sm:px-5">
           {items.map((item) => link(item, true))}
-          {cv ? (
-            <li>
+        </ul>
+        <p className="mx-auto max-w-5xl border-t border-border px-5 pt-3 font-mono text-xs uppercase tracking-[0.2em] text-muted sm:px-8">
+          Download
+        </p>
+        <ul className="mx-auto max-w-5xl px-2 pb-3 pt-1 sm:px-5">
+          {downloads.map((d) => (
+            <li key={d.href}>
               <a
-                href={cv}
+                href={d.href}
                 download
                 className="flex min-h-12 items-center gap-2 rounded-lg px-3 text-base text-accent hover:bg-surface-2"
               >
                 <DownloadIcon />
-                Download CV
+                {d.label}
+                <span className="font-mono text-xs uppercase tracking-wider text-muted">{d.format}</span>
               </a>
             </li>
-          ) : null}
+          ))}
         </ul>
       </div>
     </>

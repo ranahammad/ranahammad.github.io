@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
+import { DownloadMenu } from "@/components/download-menu";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
 import { TagList } from "@/components/tag";
 import { caseStudies, caseStudySections, getCaseStudy } from "@/data/case-studies";
-import { contact } from "@/data/site";
 
 // Only the slugs listed in data/case-studies.ts exist (required for static export).
 export const dynamicParams = false;
@@ -153,15 +153,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                   ))}
                 </ol>
               </nav>
-              {contact.cv ? (
-                <a
-                  href={contact.cv}
-                  download
-                  className="mt-6 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline"
-                >
-                  Download CV (PDF)
-                </a>
-              ) : null}
+              <div className="mt-6">
+                <DownloadMenu className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+                  Download CV
+                </DownloadMenu>
+              </div>
             </div>
           </aside>
         </div>

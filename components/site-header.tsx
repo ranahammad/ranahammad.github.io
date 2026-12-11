@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contact, site } from "@/data/site";
+import { site } from "@/data/site";
 import { Container } from "./container";
 import { NavLinks, type NavItem } from "./nav-links";
 
@@ -23,7 +23,7 @@ export function SiteHeader() {
           <span className="hidden text-sm font-medium min-[360px]:inline">{site.name}</span>
         </Link>
         <nav aria-label="Main">
-          <NavLinks items={nav} cv={contact.cv} />
+          <NavLinks items={nav} />
         </nav>
       </Container>
     </header>

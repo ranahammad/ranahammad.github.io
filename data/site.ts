@@ -69,6 +69,19 @@ export const contact = {
   cv: "/rana-hammad-hussain-cv.pdf" as string | null,
 } as const;
 
+/**
+ * Files offered by the Download menus. The CV Markdown is converted from cv/cv.html
+ * (scripts/cv-to-markdown.py); the profile is generated from data/ on every build
+ * (scripts/generate-profile.mjs).
+ */
+export const downloads = [
+  ...(contact.cv ? [{ label: "CV", format: "PDF", href: contact.cv }] : []),
+  { label: "CV", format: "Markdown", href: "/rana-hammad-hussain-cv.md" },
+  { label: "Profile", format: "Markdown", href: "/rana-hammad-hussain-profile.md" },
+];
+
+export type Download = (typeof downloads)[number];
+
 export type Principle = { title: string; body: string };
 
 export const principles: Principle[] = [

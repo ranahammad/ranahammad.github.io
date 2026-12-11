@@ -1,5 +1,6 @@
 import { contact } from "@/data/site";
-import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
+import { DownloadMenu } from "./download-menu";
+import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
 const base =
   "inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 text-sm font-medium transition-colors";
@@ -27,14 +28,11 @@ export function ContactLinks({ showEmailLabel = false }: { showEmailLabel?: bool
           GitHub
         </a>
       </li>
-      {contact.cv ? (
-        <li>
-          <a href={contact.cv} className={secondary} download>
-            <DownloadIcon />
-            Download CV
-          </a>
-        </li>
-      ) : null}
+      <li>
+        <DownloadMenu className={secondary} direction="up">
+          Download CV
+        </DownloadMenu>
+      </li>
     </ul>
   );
 }
