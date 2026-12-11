@@ -232,6 +232,17 @@ More recommendations: https://ranahammad.me/recommendations/
 - Gold Medal (University of the Punjab (PUCIT))
 - Certificate of Merit (University of the Punjab (PUCIT) · Nov 2007)
 
+### In progress
+
+- Project Management Professional (PMP) (Project Management Institute (PMI) · Preparation underway)
+
+### Practical professional development
+
+- **Agentic AI engineering:** Designing agents that take real engineering work, from ticket to pull request, with tests and documentation.
+- **AI-assisted software engineering:** Daily use of Claude Code and Cursor in production codebases, and the team practices that keep the quality bar where it was.
+- **Agent orchestration and evaluation:** Automated review and triage routines with quality gates, and human sign-off for sensitive changes such as auth and migrations.
+- **Reliable, production-oriented AI systems:** Staged rollouts, feature flags, load tests and graceful degradation for LLM-powered features used by real customers.
+
 ## Education
 
 **BSc (Hons), Computer Science**, University of the Punjab (PUCIT), Lahore · 2001 – 2005  

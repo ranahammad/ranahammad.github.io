@@ -199,8 +199,48 @@ export const credentialGroups: CredentialGroup[] = [
   {
     id: "in-progress",
     title: "In progress",
-    summary: "Certifications and courses I'm working towards now. Listed here until they're complete.",
-    items: [],
+    summary: "Credentials I'm preparing for. Not yet awarded.",
+    items: [
+      {
+        title: "Project Management Professional (PMP)",
+        issuer: "Project Management Institute (PMI)",
+        kind: "Certification",
+        status: "Preparation underway",
+      },
+    ],
+  },
+];
+
+export type DevelopmentArea = {
+  title: string;
+  body: string;
+  /** Where the practice shows up in real work. */
+  evidence?: { label: string; href: string };
+};
+
+/**
+ * Ongoing, hands-on professional development: practice areas, not credentials.
+ * Shown after the credential groups on /certifications/.
+ */
+export const developmentAreas: DevelopmentArea[] = [
+  {
+    title: "Agentic AI engineering",
+    body: "Designing agents that take real engineering work, from ticket to pull request, with tests and documentation.",
+    evidence: { label: "Making engineering teams AI-native", href: "/work/ai-native-engineering/" },
+  },
+  {
+    title: "AI-assisted software engineering",
+    body: "Daily use of Claude Code and Cursor in production codebases, and the team practices that keep the quality bar where it was.",
+    evidence: { label: "Making engineering teams AI-native", href: "/work/ai-native-engineering/" },
+  },
+  {
+    title: "Agent orchestration and evaluation",
+    body: "Automated review and triage routines with quality gates, and human sign-off for sensitive changes such as auth and migrations.",
+  },
+  {
+    title: "Reliable, production-oriented AI systems",
+    body: "Staged rollouts, feature flags, load tests and graceful degradation for LLM-powered features used by real customers.",
+    evidence: { label: "EVE and the Learning Assistant", href: "/work/eve-learning-assistant/" },
   },
 ];
 

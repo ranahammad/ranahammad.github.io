@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private career materials (resumes for direct sharing): never commit, never publish
+/career-materials/

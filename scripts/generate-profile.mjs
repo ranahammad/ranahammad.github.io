@@ -10,7 +10,7 @@ const { experience, education } = await import("../data/experience.ts");
 const { expertise } = await import("../data/expertise.ts");
 const { caseStudies } = await import("../data/case-studies.ts");
 const { featuredRecommendations } = await import("../data/recommendations.ts");
-const { visibleCredentialGroups } = await import("../data/certifications.ts");
+const { visibleCredentialGroups, developmentAreas } = await import("../data/certifications.ts");
 const { publishedProjects } = await import("../data/projects.ts");
 
 const out = [];
@@ -74,6 +74,10 @@ for (const g of visibleCredentialGroups) {
   }
   add("");
 }
+
+add("### Practical professional development", "");
+for (const d of developmentAreas) add(`- **${d.title}:** ${d.body}`);
+add("");
 
 add("## Education", "");
 for (const e of education) add(`**${e.degree}**, ${e.school} · ${e.period}  `, e.notes, "");

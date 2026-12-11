@@ -1,11 +1,17 @@
+import Link from "next/link";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
-import { visibleCredentialGroups as credentialGroups, type Credential, type CredentialImage } from "@/data/certifications";
+import {
+  developmentAreas,
+  visibleCredentialGroups as credentialGroups,
+  type Credential,
+  type CredentialImage,
+} from "@/data/certifications";
 import { pageMetadata } from "@/lib/metadata";
 
 const title = "Certifications";
 const description =
-  "Professional certifications, leadership development, technical training, and awards and recognition for Rana Hammad Hussain.";
+  "Certifications, leadership development, technical training and awards for Rana Hammad Hussain, plus credentials in progress and ongoing AI engineering practice.";
 
 export const metadata = pageMetadata({ title, description, path: "/certifications/", image: "/og/certifications.png" });
 
@@ -80,7 +86,7 @@ export default function CertificationsPage() {
       <PageHeader
         eyebrow="Certifications"
         title="Learning, credentials and honours"
-        intro="Professional certifications, leadership development and technical training, plus recognition along the way."
+        intro="Completed credentials first, then what I'm working towards. Most of what I know comes from the work itself; this page is the formal record."
       >
         <nav aria-label="Categories" className="mt-8">
           <ul className="flex flex-wrap gap-2">
@@ -95,6 +101,14 @@ export default function CertificationsPage() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="#practice"
+                className="inline-flex min-h-10 items-center rounded-full border border-border bg-surface px-4 text-sm transition-colors hover:border-accent/60"
+              >
+                Practical development
+              </a>
+            </li>
           </ul>
         </nav>
       </PageHeader>
@@ -113,6 +127,31 @@ export default function CertificationsPage() {
             </ul>
           </section>
         ))}
+
+        <section id="practice" aria-labelledby="practice-title" className="scroll-mt-24">
+          <h2 id="practice-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Practical professional development
+          </h2>
+          <p className="mt-2 max-w-2xl leading-7 text-muted">
+            Ongoing, hands-on practice rather than courses: what I&apos;m deepening through day-to-day engineering work.
+          </p>
+          <ul className="mt-8 grid gap-5 md:grid-cols-2">
+            {developmentAreas.map((area) => (
+              <li key={area.title} className="rounded-2xl border border-border bg-surface p-6">
+                <h3 className="text-lg font-semibold tracking-tight">{area.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{area.body}</p>
+                {area.evidence ? (
+                  <Link
+                    href={area.evidence.href}
+                    className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline"
+                  >
+                    See: {area.evidence.label}
+                  </Link>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
       </Container>
     </>
   );
