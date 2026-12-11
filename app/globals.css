@@ -69,18 +69,3 @@ body {
   color: transparent;
 }
 
-/* One portrait per session: see components/portrait.tsx. The first is the no-JavaScript default. */
-.portrait {
-  display: none;
-}
-.portrait[data-index="0"] {
-  display: block;
-}
-html[data-portrait] .portrait[data-index="0"] {
-  display: none;
-}
-html[data-portrait="0"] .portrait[data-index="0"],
-html[data-portrait="1"] .portrait[data-index="1"],
-html[data-portrait="2"] .portrait[data-index="2"] {
-  display: block;
-}
