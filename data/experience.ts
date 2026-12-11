@@ -28,9 +28,9 @@ export const experience: Position[] = [
   {
     company: "Mindvalley",
     location: "Kuala Lumpur · Remote",
-    period: "Aug 2024 – Dec 2026",
+    period: "Aug 2024 – Present",
     roles: [
-      { title: "Technical Engineering Manager", period: "Jun 2025 – Dec 2026" },
+      { title: "Technical Engineering Manager", period: "Jun 2025 – Present" },
       { title: "Engineering Manager", period: "Aug 2024 – Jun 2025" },
     ],
     summary:

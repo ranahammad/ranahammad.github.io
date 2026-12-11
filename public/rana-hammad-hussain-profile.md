@@ -23,9 +23,9 @@ My focus now is helping engineering organisations become AI-native, through agen
 
 ### Mindvalley
 
-*Kuala Lumpur · Remote · Aug 2024 – Dec 2026*
+*Kuala Lumpur · Remote · Aug 2024 – Present*
 
-- Technical Engineering Manager · Jun 2025 – Dec 2026
+- Technical Engineering Manager · Jun 2025 – Present
 - Engineering Manager · Aug 2024 – Jun 2025
 
 Led three teams across B2B, AI & Innovation and BlinkLife, shipping AI-powered learning products on web, iOS, Android and Microsoft 365.

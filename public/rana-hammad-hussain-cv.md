@@ -6,7 +6,7 @@ Engineering Leader · AI & Agentic Engineering · Product Delivery
 
 ## Professional summary
 
-Engineering leader with 20+ years in software, specialising in building and scaling AI-powered and backend systems in production. At Mindvalley (2024–2026) I led AI product engineering: EVE, an AI guide used by 100K+ people; its LLM-powered Learning Assistant across 80+ programmes; and BlinkLife, launched on web, desktop, iOS and Android.
+Engineering leader with 20+ years in software, specialising in building and scaling AI-powered and backend systems in production. At Mindvalley (2024–present) I led AI product engineering: EVE, an AI guide used by 100K+ people; its LLM-powered Learning Assistant across 80+ programmes; and BlinkLife, launched on web, desktop, iOS and Android.
 
 Hands-on by habit: I design systems, review code and ship pull requests, and I've moved my teams to AI-native, agent-first workflows with Claude Code, Cursor and MCP. Experienced in remote-first, distributed teams across APAC and EMEA. Open to Engineering Manager, Head of Engineering and AI engineering leadership roles, remote or with relocation.
 
@@ -29,7 +29,7 @@ Hands-on by habit: I design systems, review code and ship pull requests, and I'v
 
 Global EdTech platform
 
-**Technical Engineering Manager (Full-Time)** · Jun 2025 – Dec 2026
+**Technical Engineering Manager (Full-Time)** · Jun 2025 – Present
 
 - Led engineering for Mindvalley's AI product suite, including EVE, an AI guide that passed 100,000 users, and its LLM-powered Learning Assistant, launched across 62 Quests in April 2026 and expanded to 80+ programmes.
 - From July 2026, engineering manager and tech lead for BlinkLife: shipped the web launch, a desktop app with auto-update, and iOS and Android with in-app purchases within four months; built an MCP server with OAuth 2.1 for one-click connection to Claude.
