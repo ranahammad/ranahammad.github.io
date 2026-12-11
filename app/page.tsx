@@ -8,7 +8,7 @@ import { RecommendationCard } from "@/components/recommendation-card";
 import { Section } from "@/components/section";
 import { caseStudies, featuredSlugs, getCaseStudy } from "@/data/case-studies";
 import { experience } from "@/data/experience";
-import { projects } from "@/data/projects";
+import { publishedProjects as projects } from "@/data/projects";
 import { recommendations } from "@/data/recommendations";
 import { contact, keyMetrics, site } from "@/data/site";
 
@@ -156,7 +156,7 @@ export default function Home() {
         title="Building the future of engineering"
         intro="I move teams to AI-native ways of working: agents take the repetitive work, quality gates keep the bar high, and engineers focus on design and judgement."
       >
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className={`grid gap-5 ${projects.length > 0 ? "md:grid-cols-2" : ""}`}>
           {aiStudy ? (
             <Link
               href={`/work/${aiStudy.slug}/`}
@@ -171,6 +171,7 @@ export default function Home() {
               </span>
             </Link>
           ) : null}
+          {projects.length > 0 ? (
           <div className="rounded-2xl border border-border bg-surface p-6 sm:p-7">
             <p className="font-mono text-xs text-muted">Open source and experiments</p>
             <ul className="mt-3 space-y-5">
@@ -182,6 +183,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
+          ) : null}
         </div>
         <MoreLink href="/ai-engineering/">How I approach AI engineering</MoreLink>
       </Section>

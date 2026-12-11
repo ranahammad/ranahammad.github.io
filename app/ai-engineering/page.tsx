@@ -4,13 +4,13 @@ import { ArrowRightIcon, GitHubIcon } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
 import { TagList } from "@/components/tag";
 import { getCaseStudy } from "@/data/case-studies";
-import { projects } from "@/data/projects";
+import { publishedProjects as projects } from "@/data/projects";
 import { principles } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
 const title = "AI Engineering";
 const description =
-  "How Rana Hammad Hussain makes engineering teams AI-native: agentic workflows, automated quality gates, an AI engineering playbook and hands-on AI projects.";
+  "How Rana Hammad Hussain makes engineering teams AI-native: agentic workflows, purpose-built agents, automated quality gates and the leadership approach behind them.";
 
 export const metadata = pageMetadata({ title, description, path: "/ai-engineering/", image: "/og/ai-engineering.png" });
 
@@ -64,6 +64,7 @@ export default function AiEngineeringPage() {
         </Container>
       ) : null}
 
+      {projects.length > 0 ? (
       <section aria-labelledby="projects-title" className="border-t border-border py-16 sm:py-20">
         <Container>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Open source and experiments</p>
@@ -98,7 +99,7 @@ export default function AiEngineeringPage() {
                   <div className="mt-6 flex-1">
                     <TagList items={p.stack} label={`${p.name} technology`} />
                   </div>
-                  {p.repoPublic ? (
+                  {p.published ? (
                     <a
                       href={p.repoUrl}
                       target="_blank"
@@ -115,6 +116,7 @@ export default function AiEngineeringPage() {
           </ul>
         </Container>
       </section>
+      ) : null}
 
       <section aria-labelledby="approach-title" className="border-t border-border py-16 sm:py-20">
         <Container>

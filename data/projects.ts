@@ -14,10 +14,10 @@ export type Project = {
   status?: string;
   repoUrl: string;
   /**
-   * Show the repository link. Keep `false` while the repo is private on GitHub,
-   * otherwise visitors get a 404.
+   * Show this project on the site, with its GitHub link. Keep `false` while the repo is private:
+   * the project is then hidden everywhere (and visitors never hit a 404).
    */
-  repoPublic: boolean;
+  published: boolean;
 };
 
 export const projects: Project[] = [
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     ],
     stack: ["Claude", "Cursor", "Elixir", "Kotlin", "Swift", "Vue", "Python"],
     repoUrl: "https://github.com/ranahammad/ai-engineering-playbook",
-    repoPublic: false,
+    published: false,
   },
   {
     slug: "radarclip",
@@ -52,6 +52,9 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "AI SDK", "Zod", "SQLite", "Remotion", "Vitest"],
     status: "Milestones 1–3 built",
     repoUrl: "https://github.com/ranahammad/radarclip",
-    repoPublic: false,
+    published: false,
   },
 ];
+
+/** Projects shown on the site. Sections that list projects disappear when this is empty. */
+export const publishedProjects = projects.filter((p) => p.published);

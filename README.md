@@ -163,7 +163,7 @@ All content lives in typed modules in `data/`; pages and components only read fr
 | `data/experience.ts` | Career history, education and the certifications list on the Experience page |
 | `data/case-studies.ts` | Case studies. Each follows the same nine-part structure (`caseStudySections`); `featuredSlugs` picks the home-page four |
 | `data/recommendations.ts` | LinkedIn recommendations imported from the LinkedIn export (`Recommendations_Received.csv`), visible ones only, text unchanged |
-| `data/projects.ts` | Projects on the AI Engineering page. `repoPublic: false` hides the GitHub link while a repo is private |
+| `data/projects.ts` | Personal projects for the AI Engineering and home pages. Only `published: true` projects appear (with their GitHub link); keep `false` while a repo is private |
 | `data/certifications.ts` | Credentials grouped by type; empty groups (such as "In progress") are hidden |
 | `data/expertise.ts` | Expertise groups on the Experience page |
 
