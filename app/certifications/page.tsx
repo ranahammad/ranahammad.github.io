@@ -1,6 +1,6 @@
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
-import { credentialGroups, type Credential } from "@/data/certifications";
+import { credentialGroups, type Credential, type CredentialImage } from "@/data/certifications";
 import { pageMetadata } from "@/lib/metadata";
 
 const title = "Certifications";
@@ -9,7 +9,7 @@ const description =
 
 export const metadata = pageMetadata({ title, description, path: "/certifications/" });
 
-function CredentialImage({ image }: { image: NonNullable<Credential["image"]> }) {
+function CredentialImageView({ image }: { image: CredentialImage }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimised
     <img
@@ -38,23 +38,27 @@ function CredentialCard({ item }: { item: Credential }) {
       <h3 className="mt-3 text-lg font-semibold tracking-tight text-balance">{item.title}</h3>
       <p className="mt-1 text-muted">{item.issuer}</p>
       {item.description ? <p className="mt-3 text-sm leading-6 text-muted">{item.description}</p> : null}
-      {item.image ? (
-        <figure className="mt-5">
-          {item.image.zoom ? (
-            <a
-              href={item.image.src}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block rounded-lg transition-opacity hover:opacity-90"
-            >
-              <CredentialImage image={item.image} />
-              <span className="sr-only"> (open full size in a new tab)</span>
-            </a>
-          ) : (
-            <CredentialImage image={item.image} />
-          )}
-          <figcaption className="mt-2 text-xs text-muted">{item.image.caption}</figcaption>
-        </figure>
+      {item.images?.length ? (
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          {item.images.map((image, i) => (
+            <figure key={image.src} className={i === 0 ? "col-span-2" : undefined}>
+              {image.zoom ? (
+                <a
+                  href={image.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block rounded-lg transition-opacity hover:opacity-90"
+                >
+                  <CredentialImageView image={image} />
+                  <span className="sr-only"> (open full size in a new tab)</span>
+                </a>
+              ) : (
+                <CredentialImageView image={image} />
+              )}
+              {image.caption ? <figcaption className="mt-2 text-xs text-muted">{image.caption}</figcaption> : null}
+            </figure>
+          ))}
+        </div>
       ) : null}
       {item.verifyUrl ? (
         <a

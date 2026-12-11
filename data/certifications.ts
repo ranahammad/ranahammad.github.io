@@ -18,9 +18,24 @@ export type Credential = {
   verifyUrl?: string;
   /** Short status shown as a badge, e.g. "To be renewed". */
   status?: string;
-  /** `zoom` links the image to the full-size file. */
-  image?: { src: string; alt: string; caption: string; width: number; height: number; zoom?: boolean };
+  /** Certificate scans or photos; the first is shown large, any others as thumbnails. */
+  images?: CredentialImage[];
 };
+
+export type CredentialImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+  /** Link the image to the full-size file. */
+  zoom?: boolean;
+};
+
+/** A certificate scan in /public/images/certificates/, opened full size on click. */
+function scan(file: string, alt: string, height = 989, width = 1400, caption?: string): CredentialImage {
+  return { src: `/images/certificates/${file}`, alt, width, height, caption, zoom: true };
+}
 
 export type CredentialGroup = {
   id: string;
@@ -41,14 +56,13 @@ export const credentialGroups: CredentialGroup[] = [
         kind: "Certification",
         date: "Jul 2020",
         status: "To be renewed",
-        image: {
-          src: "/images/certificates/scrum-alliance-a-csm.jpg",
-          alt: "Scrum Alliance Advanced Certified ScrumMaster certificate for Rana Hammad Hussain, marked “To be renewed”.",
-          caption: "Certificate, marked “To be renewed”.",
-          width: 1400,
-          height: 1082,
-          zoom: true,
-        },
+        images: [
+          scan(
+            "scrum-alliance-a-csm.jpg",
+            "Scrum Alliance Advanced Certified ScrumMaster certificate, marked “To be renewed”.",
+            1082,
+          ),
+        ],
       },
       {
         title: "Certified Scrum Product Owner (CSPO)",
@@ -56,14 +70,13 @@ export const credentialGroups: CredentialGroup[] = [
         kind: "Certification",
         date: "May 2020",
         status: "To be renewed",
-        image: {
-          src: "/images/certificates/scrum-alliance-cspo.jpg",
-          alt: "Scrum Alliance Certified Scrum Product Owner certificate for Rana Hammad Hussain, marked “To be renewed”.",
-          caption: "Certificate, marked “To be renewed”.",
-          width: 1400,
-          height: 1082,
-          zoom: true,
-        },
+        images: [
+          scan(
+            "scrum-alliance-cspo.jpg",
+            "Scrum Alliance Certified Scrum Product Owner certificate, marked “To be renewed”.",
+            1082,
+          ),
+        ],
       },
       {
         title: "Certified ScrumMaster (CSM)",
@@ -71,14 +84,13 @@ export const credentialGroups: CredentialGroup[] = [
         kind: "Certification",
         date: "Apr 2020",
         status: "To be renewed",
-        image: {
-          src: "/images/certificates/scrum-alliance-csm.jpg",
-          alt: "Scrum Alliance Certified ScrumMaster certificate for Rana Hammad Hussain, marked “To be renewed”.",
-          caption: "Certificate, marked “To be renewed”.",
-          width: 1400,
-          height: 1082,
-          zoom: true,
-        },
+        images: [
+          scan(
+            "scrum-alliance-csm.jpg",
+            "Scrum Alliance Certified ScrumMaster certificate, marked “To be renewed”.",
+            1082,
+          ),
+        ],
       },
       {
         title: "ICAgile Certified Professional (ICP)",
@@ -97,6 +109,7 @@ export const credentialGroups: CredentialGroup[] = [
         issuer: "Danica Pension with Necole",
         kind: "Programme",
         description: "Leadership traits, behaviours and practices for new and growing managers.",
+        images: [scan("danica-managers-accelerator.jpg", "Danica Pension and Necole Managers Accelerator Programme certificate.")],
       },
       {
         title: "Stepping into a Leadership Role",
@@ -104,6 +117,7 @@ export const credentialGroups: CredentialGroup[] = [
         kind: "Simulation",
         date: "Nov 2022",
         verifyUrl: "http://leadprosim.com/users/verify/TZ1Q4Y8Y",
+        images: [scan("leadpro-stepping-into-leadership.jpg", "LeadPro certificate of completion for the Stepping into Leadership Role simulation.", 325, 520)],
       },
       {
         title: "Behavioural and Virtual Interview",
@@ -111,6 +125,7 @@ export const credentialGroups: CredentialGroup[] = [
         kind: "Workshop",
         date: "Feb 2023",
         description: "Two-day workshop on structured behavioural interviewing, run for Inscale Asia.",
+        images: [scan("behavioural-virtual-interview.jpg", "Mind Resources certificate for the Behavioural and Virtual Interview workshop.")],
       },
     ],
   },
@@ -124,12 +139,14 @@ export const credentialGroups: CredentialGroup[] = [
         issuer: "Simplilearn",
         kind: "Masterclass",
         date: "Aug 2026",
+        images: [scan("simplilearn-ai-automation-pipeline.jpg", "Simplilearn certificate of participation for the AI Automation Pipeline masterclass.", 992)],
       },
       {
         title: "Developing ASP.NET MVC 4 Web Applications (20486)",
         issuer: "Microsoft",
         kind: "Course",
         description: "Microsoft Official Course, delivered by a Microsoft Gold Learning partner.",
+        images: [scan("microsoft-20486-aspnet-mvc4.jpg", "Microsoft certificate of achievement for course 20486, Developing ASP.NET MVC 4 Web Applications.")],
       },
     ],
   },
@@ -139,11 +156,17 @@ export const credentialGroups: CredentialGroup[] = [
     summary: "Academic honours and giving back to the next generation of engineers.",
     items: [
       {
-        title: "Judge, PIXEL 2026",
+        title: "Judge, PIXEL",
         issuer: "School of Computer Sciences, Universiti Sains Malaysia",
         kind: "Recognition",
-        date: "Jun 2026",
-        description: "Certificate of appreciation for judging the Computer Science Society's student showcase.",
+        date: "2024 – 2026",
+        description:
+          "Judged student project submissions at PIXEL, run by the Computer Science Society, three years running.",
+        images: [
+          scan("usm-pixel-2026-judge.jpg", "Certificate of appreciation for judging PIXEL 2026, Universiti Sains Malaysia.", 990, 1400, "2026"),
+          scan("usm-pixel-2025-judge.jpg", "Certificate of appreciation for judging PIXEL 2025, Universiti Sains Malaysia.", 989, 1400, "2025"),
+          scan("usm-pixel-2024-judge.jpg", "Certificate of appreciation for judging PIXEL 2024, Universiti Sains Malaysia.", 992, 1400, "2024"),
+        ],
       },
       {
         title: "Gold Medal",
@@ -151,19 +174,24 @@ export const credentialGroups: CredentialGroup[] = [
         kind: "Award",
         description:
           "Awarded by the Governor of Punjab at PUCIT’s first degree-awarding ceremony.",
-        image: {
-          src: "/images/gold-medal-pucit.jpg",
-          alt: "Newspaper photo of the Governor of Punjab shaking hands with Rana Hammad, who wears a gold medal, at PUCIT's first degree-awarding ceremony.",
-          caption: "Newspaper clipping from the ceremony in Lahore.",
-          width: 960,
-          height: 838,
-        },
+        images: [
+          {
+            src: "/images/gold-medal-pucit.jpg",
+            alt: "Newspaper photo of the Governor of Punjab shaking hands with Rana Hammad, who wears a gold medal, at PUCIT's first degree-awarding ceremony.",
+            caption: "Newspaper clipping from the ceremony in Lahore.",
+            width: 960,
+            height: 838,
+            zoom: true,
+          },
+        ],
       },
       {
         title: "Certificate of Merit",
         issuer: "University of the Punjab (PUCIT)",
         kind: "Award",
-        description: "For academic excellence.",
+        date: "Nov 2007",
+        description: "For academic excellence: 3rd position in the BCS S01 class.",
+        images: [scan("pucit-certificate-of-merit.jpg", "PUCIT Certificate of Merit for academic excellence, 3rd position in BCS S01.", 1073)],
       },
     ],
   },
