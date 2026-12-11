@@ -9,27 +9,50 @@ const description =
 
 export const metadata = pageMetadata({ title, description, path: "/certifications/" });
 
+function CredentialImage({ image }: { image: NonNullable<Credential["image"]> }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimised
+    <img
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      loading="lazy"
+      className="h-auto w-full rounded-lg border border-border"
+    />
+  );
+}
+
 function CredentialCard({ item }: { item: Credential }) {
   return (
     <li className="flex flex-col rounded-2xl border border-border bg-surface p-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.15em]">
         <span className="text-accent">{item.kind}</span>
         {item.date ? <span className="text-muted">{item.date}</span> : null}
+        {item.status ? (
+          <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[10px] tracking-[0.1em] text-amber-300">
+            {item.status}
+          </span>
+        ) : null}
       </div>
       <h3 className="mt-3 text-lg font-semibold tracking-tight text-balance">{item.title}</h3>
       <p className="mt-1 text-muted">{item.issuer}</p>
       {item.description ? <p className="mt-3 text-sm leading-6 text-muted">{item.description}</p> : null}
       {item.image ? (
         <figure className="mt-5">
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimised */}
-          <img
-            src={item.image.src}
-            alt={item.image.alt}
-            width={item.image.width}
-            height={item.image.height}
-            loading="lazy"
-            className="h-auto w-full rounded-lg border border-border"
-          />
+          {item.image.zoom ? (
+            <a
+              href={item.image.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-lg transition-opacity hover:opacity-90"
+            >
+              <CredentialImage image={item.image} />
+              <span className="sr-only"> (open full size in a new tab)</span>
+            </a>
+          ) : (
+            <CredentialImage image={item.image} />
+          )}
           <figcaption className="mt-2 text-xs text-muted">{item.image.caption}</figcaption>
         </figure>
       ) : null}

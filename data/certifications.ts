@@ -16,7 +16,10 @@ export type Credential = {
   date?: string;
   description?: string;
   verifyUrl?: string;
-  image?: { src: string; alt: string; caption: string; width: number; height: number };
+  /** Short status shown as a badge, e.g. "To be renewed". */
+  status?: string;
+  /** `zoom` links the image to the full-size file. */
+  image?: { src: string; alt: string; caption: string; width: number; height: number; zoom?: boolean };
 };
 
 export type CredentialGroup = {
@@ -37,18 +40,45 @@ export const credentialGroups: CredentialGroup[] = [
         issuer: "Scrum Alliance",
         kind: "Certification",
         date: "Jul 2020",
+        status: "To be renewed",
+        image: {
+          src: "/images/certificates/scrum-alliance-a-csm.jpg",
+          alt: "Scrum Alliance Advanced Certified ScrumMaster certificate for Rana Hammad Hussain, marked “To be renewed”.",
+          caption: "Certificate, marked “To be renewed”.",
+          width: 1400,
+          height: 1082,
+          zoom: true,
+        },
       },
       {
         title: "Certified Scrum Product Owner (CSPO)",
         issuer: "Scrum Alliance",
         kind: "Certification",
         date: "May 2020",
+        status: "To be renewed",
+        image: {
+          src: "/images/certificates/scrum-alliance-cspo.jpg",
+          alt: "Scrum Alliance Certified Scrum Product Owner certificate for Rana Hammad Hussain, marked “To be renewed”.",
+          caption: "Certificate, marked “To be renewed”.",
+          width: 1400,
+          height: 1082,
+          zoom: true,
+        },
       },
       {
         title: "Certified ScrumMaster (CSM)",
         issuer: "Scrum Alliance",
         kind: "Certification",
         date: "Apr 2020",
+        status: "To be renewed",
+        image: {
+          src: "/images/certificates/scrum-alliance-csm.jpg",
+          alt: "Scrum Alliance Certified ScrumMaster certificate for Rana Hammad Hussain, marked “To be renewed”.",
+          caption: "Certificate, marked “To be renewed”.",
+          width: 1400,
+          height: 1082,
+          zoom: true,
+        },
       },
       {
         title: "ICAgile Certified Professional (ICP)",
