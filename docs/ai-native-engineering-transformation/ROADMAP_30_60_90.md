@@ -34,7 +34,7 @@ gantt
 | --- | --- | --- | --- |
 | Stakeholder discovery | Interview executives, delivery leads, location heads, security, a sample of engineers and (services firms) key client leads | Stakeholder map; themes and constraints summary | Transformation lead |
 | Maturity assessment | Run the questionnaire across teams and locations; review repos, CI/CD, test health, current AI tool use | Maturity heatmap by pillar and location ([Book 02](books/02-ai-maturity-assessment/README.md)) | Transformation lead + champions |
-| Baseline metrics | Pull existing delivery and quality data (lead time, PR cycle time, change failure rate, escaped defects); run a short developer experience survey | Baseline report, including data-quality caveats | Transformation lead + engineering analytics |
+| Baseline metrics | Pull existing delivery and quality data (DORA delivery metrics such as change lead time and change fail rate, plus PR cycle time and escaped defects); run a short developer experience survey | Baseline report, including data-quality caveats | Transformation lead + engineering analytics |
 | Governance quick wins | Draft AI acceptable-use policy; approve an initial tool catalogue; define data classification rules for AI use; check client contracts for AI clauses | AI policy v1; approved tool list; per-client constraints register | CTO + security + legal |
 | Alignment | Present findings; agree objectives, success measures and pilot candidates | Transformation charter; pilot shortlist | Executive sponsor |
 
@@ -77,6 +77,43 @@ gantt
 | (Services firms) commercial | Capture internal results as case material where allowed; test interest with 2–3 friendly clients | Offer hypotheses; client feedback | Sales/delivery leadership |
 
 **Exit criteria:** a steering-group decision on what to scale, with budget, owners and a six-month plan.
+
+## Decision gates
+
+Each phase ends with an explicit gate. The gate decides on the evidence presented; dates alone do not move the programme forward.
+
+| Gate | Evidence presented | Decision options | Who decides | Who can stop |
+| --- | --- | --- | --- | --- |
+| **Day 30: Align** | Maturity heatmap, baseline report, AI policy v1, client constraints register, draft [pilot charters](templates/PILOT_CHARTER.md) | Approve pilots · approve with conditions · rescope · stop | Executive sponsor, advised by the steering group | Sponsor; security/legal can veto any pilot that touches client or restricted data without approval |
+| **Day 60: Pilots running** | Pilot instrumentation live, client approvals recorded, guardrails configured, early signals | Continue · adjust · stop a pilot | Transformation lead with pilot owners; escalate to sponsor on stop | Pilot owner, security, or the client approver (for their scope) at any time |
+| **Day 90: Prove** | Pilot results vs baseline (including failures), cost, team feedback, updated risk register | Scale · extend · stop, per pilot; approve the six-month plan and budget | Executive sponsor with the steering group | Sponsor |
+
+**Hard rule at every gate:** no agent is connected to client code, data, systems or environments without that client's recorded approval, and the data classification is set in the pilot charter.
+
+## Three kinds of adoption: don't confuse them
+
+| Layer | Question | Example measure | What it proves |
+| --- | --- | --- | --- |
+| **Tool adoption** | Are people using the sanctioned tools? | Weekly active users of approved tools | Access and habit only. **Not value.** |
+| **Workflow adoption** | Has the way work gets done changed? | Share of eligible tickets delivered via an agent workflow with defined approvals | Practice change |
+| **Business outcome** | Did delivery, quality or business results improve? | Change lead time, change fail rate, escaped defects, cost per successful outcome against baseline | Value |
+
+Report all three, separately. Scale decisions at day 90 rest on the **outcome** layer, with the tool and workflow layers as explanation.
+
+## Capacity model (planning assumptions)
+
+The figures below are **planning assumptions for a mid-sized organisation, not benchmarks.** Recalibrate them after the assessment.
+
+| Capacity | Days 1–30 | Days 31–60 | Days 61–90 |
+| --- | --- | --- | --- |
+| Transformation lead | Full time | Full time | Full time |
+| Security / legal / compliance | 4–6 h/week (policy, contracts, tool approvals) | 2–4 h/week (pilot reviews) | 2–4 h/week (policy update) |
+| Platform / DevOps support | 2 h/week (access, telemetry) | 4–8 h/week (guardrails, instrumentation) | 2–4 h/week |
+| Location / unit champions | 10% (assessment coordination) | 15–20% (training, coaching) | 15–20% |
+| Pilot teams | Interviews only | Normal delivery done the new way, plus about 2 h/week of measurement and retros | Same, plus a results review |
+| Executive sponsor | 2–3 h/week + gate | 1–2 h/week | 2–3 h/week + gate |
+
+If these capacities are not available, reduce the number of pilots before reducing guardrails or measurement.
 
 ## Roles in the first 90 days
 

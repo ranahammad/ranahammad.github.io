@@ -2,7 +2,9 @@
 
 Verified sources that the playbook relies on. Each entry records what the source is, why it matters, how the playbook uses it, and when it was last checked.
 
-**Last full verification:** 18 December 2026. Links were opened or confirmed through search on that date.
+**Last verification:** 18 December 2026 for R1–R19; 20 December 2026 for R20–R21.
+
+**What "verified" means here:** the page was opened, or its content was confirmed through search results, on the date shown. It does **not** mean a full audit of every claim in each source, and **legal interpretations have not been reviewed by counsel.** A formal link-by-link and legal audit is pending; it will be recorded in `reviews/RESEARCH_VALIDATION.md` at the final quality gate. Quantified claims are tracked in the [Claim register](CLAIM_REGISTER.md).
 
 ## Evidence classes
 
@@ -40,7 +42,7 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 - **Why it matters:** It offers an external, research-based checklist to compare the author's maturity model against.
 - **Used in:** Book 02 scoring dimensions (to be cross-mapped), Book 08 pilot readiness.
 - **Evidence class:** E2.
-- **Last checked:** 18 Dec 2026. The landing page does not list the seven capability names, so take them from the report itself.
+- **Last checked:** 18 Dec 2026. The exact capability names are taken from [R20](#r20-dora-ai-capabilities-model-survey-questions).
 
 ### R3. METR randomised controlled trial (July 2025)
 
@@ -149,7 +151,7 @@ Every claim in the playbook belongs to one of these classes. Documents label the
   - The 2026-07-28 specification moved to a stateless architecture and hardened authorisation. It requires validation of the OAuth `iss` parameter against mix-up attacks and adds a formal feature lifecycle and deprecation policy.
 - **Why it matters:** It is the closest thing to a vendor-neutral integration standard for agents, which is central to tool governance.
 - **Used in:** Book 03 (MCP and tool integrations), Book 05.
-- **Evidence class:** E2, quickly becoming E1.
+- **Evidence class:** E2. **MCP is an evolving specification**, with frequent revisions and a formal deprecation policy only since 2026. Don't describe it as a stable enterprise standard without that qualification.
 - **Last checked:** 18 Dec 2026.
 
 ### R14. AGENTS.md
@@ -202,6 +204,33 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 - **Use:** The only approved source for the author's own experience claims. Use only what is already public there. See the confidentiality rules in the [master README](../README.md#confidentiality-rules).
 - **Last checked:** 18 Dec 2026.
 
+## Sources added in Milestone 1 (Book 02)
+
+### R20. DORA AI Capabilities Model: survey questions
+
+- **URL:** <https://dora.dev/ai/capabilities-model/questions/>; introduction: <https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model> (23 September 2025)
+- **What it is:** the published survey items behind the DORA AI Capabilities Model. It lists the seven capabilities, in order:
+  1. Clear and communicated AI stance
+  2. Healthy data ecosystems
+  3. AI-accessible internal data
+  4. Strong version control practices
+  5. Working in small batches
+  6. User-centric focus
+  7. Quality internal platform
+- **Why it matters:** this is the authoritative source for the capability names used in the Book 02 crosswalk. The Book 02 engineer survey adapts its themes without reproducing its items.
+- **Used in:** Book 02 chapters 1 and 4; the questionnaire.
+- **Evidence class:** E2.
+- **Last checked:** 20 Dec 2026.
+
+### R21. DORA software delivery metrics guide
+
+- **URL:** <https://dora.dev/guides/dora-metrics/>
+- **What it is:** DORA's current definitions of its software delivery metrics. Throughput: change lead time, deployment frequency, failed deployment recovery time. Instability: change fail rate, deployment rework rate.
+- **Why it matters:** the names have changed over time. The playbook uses the current names.
+- **Used in:** Framework section 10; Book 02 D7.1; Book 06.
+- **Evidence class:** E1.
+- **Last checked:** 20 Dec 2026.
+
 ## Research gaps (to be filled in later phases)
 
 | Gap | Needed for | Plan |
@@ -211,4 +240,6 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 | Evidence on AI and code quality and maintainability, such as churn and duplication | Book 06 | Look for independent, method-transparent studies; treat vendor telemetry reports with caution |
 | Market sizing and pricing for AI transformation services | Book 07 | Not available from reliable public sources yet; treat as hypotheses |
 | Case studies of AI transformation at IT-services and outsourcing companies | Books 07 and 08 | Search primary sources only (company engineering blogs, filings) |
-| Full names of the DORA AI Capabilities Model's seven capabilities | Book 02 cross-map | Read the companion report PDF |
+| ~~Full names of the DORA AI Capabilities Model's seven capabilities~~ | Book 02 cross-map | **Closed 20 Dec 2026** via R20 |
+| Primary-source check of EU AI Act / Digital Omnibus dates (Official Journal) | Book 01 | Before Book 01 is written; flag "requires counsel" |
+| Separation of evidence types in every source (survey correlation vs controlled trial vs vendor case study) | All books | Recorded per claim in the Claim register |

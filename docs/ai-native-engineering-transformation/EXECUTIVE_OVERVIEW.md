@@ -24,7 +24,7 @@ Three findings from current research define the challenge:
 | Then (2023) | Now (late 2026) | Source / class |
 | --- | --- | --- |
 | Autocomplete and chat assistants | Agents that plan, edit many files, run tests and open pull requests | E2, vendor docs, Book 05 |
-| Proprietary, per-tool integrations | An open integration standard (MCP) under the Linux Foundation's Agentic AI Foundation, with a 2026 enterprise-focused revision | [R13](resources/RESEARCH_LIBRARY.md#r13-model-context-protocol-mcp), E2 |
+| Proprietary, per-tool integrations | An open, still-evolving integration protocol (MCP) under the Linux Foundation's Agentic AI Foundation, with a 2026 enterprise-focused revision | [R13](resources/RESEARCH_LIBRARY.md#r13-model-context-protocol-mcp), E2 |
 | Prompt engineering | Context engineering: curating instructions, specifications, documentation and tools for agents | [R15](resources/RESEARCH_LIBRARY.md#r15-effective-context-engineering-for-ai-agents-anthropic-2025), E2 |
 | Ad hoc security concerns | Agent-specific threat models (OWASP Top 10 for Agentic Applications, December 2025) | [R11](resources/RESEARCH_LIBRARY.md#r11-owasp-top-10-for-agentic-applications-2026), E2 |
 | Unclear regulation | EU AI Act in force, with high-risk obligations deferred to December 2027 and August 2028 by the Digital Omnibus. ISO/IEC 42001 available for AI management systems. | [R9](resources/RESEARCH_LIBRARY.md#r9-isoiec-420012023-ai-management-system), [R10](resources/RESEARCH_LIBRARY.md#r10-eu-ai-act-and-the-digital-omnibus-on-ai), E1 |
@@ -63,7 +63,7 @@ Definitions are in the [framework](TRANSFORMATION_FRAMEWORK.md#1-core-definition
 Each organisation sets its own targets after a baseline. These are the generic objectives the playbook supports:
 
 1. **Safe adoption:** every engineer uses sanctioned AI tools under a clear policy. Shadow AI is reduced.
-2. **Delivery improvement:** measurable improvement in lead time and PR cycle time, with no degradation in change failure rate or escaped defects.
+2. **Delivery improvement:** measurable improvement in change lead time and PR cycle time, with no degradation in change fail rate or escaped defects.
 3. **Quality at speed:** automated quality gates and AI-assisted review on all changes. Human approval is calibrated to risk.
 4. **Capability building:** structured AI literacy for everyone, deeper agentic skills for engineers and leaders, champions in every location.
 5. **Proven value:** documented pilot results against baselines, and a cost-per-outcome view of AI spend.
@@ -103,8 +103,8 @@ The operating model diagram is in the [framework](TRANSFORMATION_FRAMEWORK.md#7-
 
 | Benefit | How it is realised | How it is evidenced |
 | --- | --- | --- |
-| Faster delivery | Agents take defined, repetitive work; review and test automation reduce wait time | Lead time and PR cycle time against baseline |
-| Higher or protected quality | Layered quality gates; automated test generation; AI-assisted security checks | Change failure rate, escaped defects, rework rate |
+| Faster delivery | Agents take defined, repetitive work; review and test automation reduce wait time | Change lead time and PR cycle time against baseline |
+| Higher or protected quality | Layered quality gates; automated test generation; AI-assisted security checks | Change fail rate, deployment rework rate, escaped defects |
 | Better use of senior time | Engineers shift from typing code to design, review and judgement | Time-allocation surveys plus delivery data |
 | Lower risk from shadow AI | Sanctioned tools, policy, logging | Policy coverage, audit findings |
 | Consistency across locations | Shared standards, champions, community of practice | Cross-location maturity heatmap |
@@ -115,7 +115,7 @@ The operating model diagram is in the [framework](TRANSFORMATION_FRAMEWORK.md#7-
 
 | Risk | Why it matters | Mitigation |
 | --- | --- | --- |
-| Speed without stability | More output, more incidents | Quality gates; risk-based autonomy; watch change failure rate |
+| Speed without stability | More output, more incidents | Quality gates; risk-based autonomy; watch change fail rate |
 | Over-trust in agents | Subtle defects and security flaws reach production | Human approval by risk class; evaluation; security review lane |
 | Data leakage and IP exposure | Client code and data sent to unapproved services | Approved tool catalogue; data classification; enterprise agreements; per-client policies |
 | Agent security (prompt injection, excessive permissions) | Agents act with real credentials | OWASP agentic threat model; least privilege; sandboxing; audit logs |

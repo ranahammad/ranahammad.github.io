@@ -84,6 +84,34 @@ flowchart TB
 
 Pillar 8 applies mainly to IT services companies and consultancies. A product company can treat it as optional.
 
+### 4.1 Pillar crosswalk
+
+**Pillar numbers and book numbers are different things.** Books are organised for reading and delivery. Pillars are organised for transformation scope. This table is the single reference for how they relate.
+
+| Pillar | Primary book(s) | Assessed in (Book 02) | Accountable executive (typical) | Key deliverables | Success measures (examples) |
+| --- | --- | --- | --- | --- | --- |
+| 1. Strategy and value | 01 (strategy chapters), 00 | D1 | CEO / CAIO or AI lead | AI stance, opportunity portfolio, investment case | Portfolio reviewed quarterly against results; sponsor and budget in place |
+| 2. Governance, risk and trust | 01 (governance chapters) | D2 | CTO or CIO with security and legal | AI policy, tool catalogue, data rules, client constraints register, autonomy-by-risk rules | Policy coverage; client approvals recorded before agent access; audit findings closed |
+| 3. People and leadership | 04 | D3, D8.3 | VP Engineering / CHRO | Skills matrix, learning paths, leadership coaching, junior development plan | Training completion; agentic skill levels; talent-pipeline health |
+| 4. Agentic engineering practice | 03 | D4, D6 | VP Engineering / Head of AI Engineering | AI-native SDLC, reference workflows, repository standards, quality gates | Workflow adoption; review wait time; change fail rate held or improved |
+| 5. Platform and architecture | 05 | D5 | CTO / Head of Platform | Reference architecture, tool evaluation, model gateway, integration governance | Platform self-service; governed integrations; cost visibility |
+| 6. Measurement and value realisation | 06 | D7 | CTO with finance | KPI framework, baseline, ROI method, dashboard | Baseline captured; pilots evaluated against comparisons; cost per successful outcome |
+| 7. Implementation and scaling | 08 | D8 | Executive sponsor / transformation lead | Programme plan, decision gates, champions network, roadmaps | Gate decisions taken on evidence; adoption targets met without quality loss |
+| 8. Commercialisation | 07 | D9 | CEO / commercial lead | Service catalogue, offer packages, delivery model | Offers validated with clients; pipeline and margin (where applicable) |
+
+The "accountable executive" column is a default. Each organisation confirms it in its programme RACI.
+
+### 4.2 Cross-cutting concerns
+
+Four concerns cut across several pillars. They are named explicitly so they don't disappear inside individual chapters:
+
+| Concern | Why it is cross-cutting | Where it is handled |
+| --- | --- | --- |
+| **Data readiness** | Agent quality depends on context and data; governance depends on data classification | Pillars 2 and 5; Book 02 D2.2, D5.4, D5.5 |
+| **Product AI use cases** | AI in what the organisation *builds*, not just how it builds | Pillar 1; Book 02 D1.4; Book 05 |
+| **Client and contract constraints** | In services firms, clients may restrict AI tools, data and agent access | Pillars 2, 4 and 8; Book 02 D2.3, D9.3; every pilot charter |
+| **Workforce and talent pipeline** | Agents absorb routine work that juniors used to learn from | Pillar 3; Book 02 D3.4, D3.5; Book 04 |
+
 ## 5. The five-level maturity model
 
 > **E5, author-proposed.** These levels are a working model for assessment conversations, not an established standard. Book 02 will cross-map them to the DORA AI Capabilities Model ([R2](resources/RESEARCH_LIBRARY.md#r2-dora-ai-capabilities-model-companion-report-december-2025)).
@@ -230,7 +258,7 @@ The author ran this pattern in practice: automated AI review on every pull reque
 Full detail is in [Book 06](books/06-quality-productivity-and-roi/README.md). Measure across four layers, and never use one metric alone ([R6](resources/RESEARCH_LIBRARY.md#r6-the-space-of-developer-productivity-2021)):
 
 1. **Adoption and enablement:** active use of sanctioned tools, training completion, champion coverage. These are *leading indicators only*.
-2. **Delivery performance:** DORA delivery metrics, such as lead time for changes, deployment frequency, change failure rate and failed deployment recovery time, plus PR cycle time and review wait time.
+2. **Delivery performance:** DORA's software delivery metrics. Throughput: change lead time, deployment frequency, failed deployment recovery time. Instability: change fail rate, deployment rework rate ([DORA metrics guide](https://dora.dev/guides/dora-metrics/), checked 20 Dec 2026). Add PR cycle time and review wait time.
 3. **Quality and sustainability:** escaped defects, rework rate, test coverage of changed code, security findings, developer experience and well-being.
 4. **Business value:** cost per successful outcome (for example, per merged and accepted change, or per resolved incident), client satisfaction, time to market, new revenue from AI services.
 
