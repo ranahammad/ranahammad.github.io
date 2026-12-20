@@ -242,14 +242,16 @@ The design intent:
 
 > **E3, recommended.**
 
-Autonomy is granted by risk class, not by enthusiasm.
+Autonomy is granted by risk class, not by enthusiasm. A change's risk class depends on four factors, not on the type of task alone: **impact** if it goes wrong, **data sensitivity**, **reversibility**, and **external exposure** (customers, clients, production, third parties). The examples below are typical, not automatic.
 
 | Change risk class | Examples | Agent may | Required human control |
 | --- | --- | --- | --- |
 | **Low** | Docs, tests, copy, dependency patches with passing CI | Draft and open PRs; auto-merge behind gates where approved | Sampling review; automated gates |
 | **Medium** | Feature code in well-tested modules, refactors | Draft PRs | Named reviewer approval |
 | **High** | Auth, payments, data migrations, infrastructure, CI/CD workflows, security config | Propose and analyse only | Senior reviewer and, where relevant, security sign-off |
-| **Restricted** | Production data access, secrets, client-confidential systems without client approval | No agent access | Not delegated |
+| **Restricted** | Production data access, secrets, client code, data or systems without the client's recorded approval | No agent access | Not delegated |
+
+For every class: least-privilege access, logging, automated tests and a rollback path. **No maturity score authorises autonomy by itself.** Autonomy follows the controls actually in place for that workflow.
 
 The author ran this pattern in practice: automated AI review on every pull request, with sensitive changes such as auth, migrations and workflows still requiring a human ([R19](resources/RESEARCH_LIBRARY.md#r19-public-case-study-making-engineering-teams-ai-native)).
 
