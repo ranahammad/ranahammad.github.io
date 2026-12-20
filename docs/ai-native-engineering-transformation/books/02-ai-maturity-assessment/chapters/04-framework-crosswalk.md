@@ -2,9 +2,13 @@
 
 > **Purpose:** show how the assessment relates to recognised frameworks, so that results can be explained in familiar terms. The mappings are **approximate by design.** Where concepts differ, this chapter says so rather than forcing a one-to-one match.
 >
-> Sources verified 20 December 2026: DORA AI Capabilities Model survey questions, <https://dora.dev/ai/capabilities-model/questions/>; DORA metrics guide, <https://dora.dev/guides/dora-metrics/>; NIST AI RMF, <https://www.nist.gov/itl/ai-risk-management-framework>; SPACE, <https://queue.acm.org/detail.cfm?id=3454124>; DevEx, <https://queue.acm.org/detail.cfm?id=3595878>.
+> Sources verified 20–21 December 2026: DORA, State of AI-assisted Software Development 2025 (primary report), <https://dora.dev/research/2025/dora-report/>; DORA AI Capabilities Model, <https://dora.dev/ai/capabilities-model/>, with its survey questions, <https://dora.dev/ai/capabilities-model/questions/>; DORA metrics guide, <https://dora.dev/guides/dora-metrics/>; NIST AI RMF, <https://www.nist.gov/itl/ai-risk-management-framework>; SPACE, <https://queue.acm.org/detail.cfm?id=3454124>; DevEx, <https://queue.acm.org/detail.cfm?id=3595878>.
 
 ## 1. DORA AI Capabilities Model (2025)
+
+> **Two different DORA things.** The **AI Capabilities Model** (this section) names seven organisational capabilities that research links to AI amplifying good outcomes. The **software delivery metrics** ([section 2](#2-dora-software-delivery-metrics)) measure delivery performance. They are not the same thing, and neither is a maturity scale.
+>
+> **DORA's model is not a maturity model.** It does not define levels and does not score organisations. This playbook's L1–L5 levels are its own (E5). The crosswalk shows *where* each DORA capability is examined; it does not claim equivalence, endorsement or a DORA-derived score.
 
 DORA identified seven capabilities that amplify the effect of AI adoption on outcomes. DORA introduced the model on 23 September 2025 and published a companion report in December 2025. The names below are exactly as listed on DORA's survey-questions page.
 

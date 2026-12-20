@@ -114,7 +114,7 @@ Four concerns cut across several pillars. They are named explicitly so they don'
 
 ## 5. The five-level maturity model
 
-> **E5, author-proposed.** These levels are a working model for assessment conversations, not an established standard. Book 02 will cross-map them to the DORA AI Capabilities Model ([R2](resources/RESEARCH_LIBRARY.md#r2-dora-ai-capabilities-model-companion-report-december-2025)).
+> **E5, author-proposed.** These levels are a working model for assessment conversations, not an established standard. Book 02 [cross-maps](books/02-ai-maturity-assessment/chapters/04-framework-crosswalk.md) its dimensions to the DORA AI Capabilities Model ([R2](resources/RESEARCH_LIBRARY.md#r2-dora-ai-capabilities-model-companion-report-december-2025)). DORA's model is a set of capabilities, **not** a maturity scale, and these levels are not derived from it. Separately, DORA's *software delivery metrics* measure delivery performance; they are used in measurement ([§10](#10-measurement-model-summary)), not to define levels.
 
 | Level | Name | Typical signs | Biggest risk at this level |
 | --- | --- | --- | --- |

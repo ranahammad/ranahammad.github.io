@@ -1,0 +1,83 @@
+unit,dimension_id,dimension,sub_id,sub_capability,applicable,na_reason,score_1_to_5,evidence_sources,evidence_confidence,data_quality,key_evidence,notes,dora_capabilities,nist_functions
+Unit A,D1,Strategy and value alignment,D1.1,AI stance articulated and communicated,Y,,3,"I,A",H,Good,,,Clear and communicated AI stance,GOVERN
+Unit A,D1,Strategy and value alignment,D1.2,AI opportunity portfolio prioritised by value,Y,,3,"I,A",H,Good,,,,MAP
+Unit A,D1,Strategy and value alignment,D1.3,Executive sponsorship and investment,Y,,3,"I,A",H,Good,,,,GOVERN
+Unit A,D1,Strategy and value alignment,D1.4,AI in the products and services the organisation builds,Y,,3,"I,A",H,Good,,,User-centric focus,MAP
+Unit A,D2,"Governance, risk, privacy and client constraints",D2.1,AI acceptable-use policy and approved tool catalogue,Y,,3,"I,A",H,Good,,,Clear and communicated AI stance,GOVERN
+Unit A,D2,"Governance, risk, privacy and client constraints",D2.2,Data classification and privacy rules for AI use,Y,,3,"I,A",H,Good,,,,GOVERN; MAP
+Unit A,D2,"Governance, risk, privacy and client constraints",D2.3,Client and contractual AI constraints recorded and enforced,Y,,1,"I,A",H,Good,No client constraints register,,,GOVERN; MANAGE
+Unit A,D2,"Governance, risk, privacy and client constraints",D2.4,Human accountability and autonomy-by-risk rules,Y,,3,"I,A",H,Good,,,,GOVERN; MANAGE
+Unit A,D2,"Governance, risk, privacy and client constraints",D2.5,"Regulatory and standards alignment (e.g. EU AI Act, ISO/IEC 42001, NIST AI RMF)",Y,,3,"I,A",H,Good,,,,GOVERN
+Unit A,D3,"People, skills and leadership",D3.1,AI literacy across all roles,Y,,3,"I,A",H,Good,,,Clear and communicated AI stance,GOVERN
+Unit A,D3,"People, skills and leadership",D3.2,Agentic engineering skills among engineers,Y,,3,"I,A",H,Good,,,,
+Unit A,D3,"People, skills and leadership",D3.3,Leaders use AI tools and coach AI-enabled work,Y,,3,"I,A",H,Good,,,,GOVERN
+Unit A,D3,"People, skills and leadership",D3.4,Talent pipeline and junior engineer development,Y,,3,"I,A",H,Good,,,,
+Unit A,D3,"People, skills and leadership",D3.5,"Roles, career paths and performance expectations updated",Y,,3,"I,A",H,Good,,,,GOVERN
+Unit A,D4,Engineering workflow and agentic SDLC,D4.1,"AI use across SDLC stages (plan, build, test, review, operate)",Y,,3,"I,A",H,Good,,,,
+Unit A,D4,Engineering workflow and agentic SDLC,D4.2,Specification and context practices; agent-ready repositories,Y,,3,"I,A",H,Good,,,AI-accessible internal data,
+Unit A,D4,Engineering workflow and agentic SDLC,D4.3,Agent workflows with defined human approval points,Y,,4,I,M,Good,Reported in interviews; not yet seen,,,MANAGE
+Unit A,D4,Engineering workflow and agentic SDLC,D4.4,Version control discipline and small batches,Y,,3,"I,A",H,Good,,,Strong version control practices; Working in small batches,
+Unit A,D4,Engineering workflow and agentic SDLC,D4.5,"Review capacity and flow (wait times, review load)",Y,,3,"I,A",H,Good,,,,
+Unit A,D5,"Platform, data and architecture",D5.1,Quality internal developer platform,Y,,3,"I,A",H,Good,,,Quality internal platform,
+Unit A,D5,"Platform, data and architecture",D5.2,"Governed access to AI models and tools (identity, gateway, logging)",Y,,3,"I,A",H,Good,,,,MANAGE
+Unit A,D5,"Platform, data and architecture",D5.3,"Tool integration governance (e.g. MCP servers, agent permissions)",Y,,3,"I,A",H,Good,,,,MAP; MANAGE
+Unit A,D5,"Platform, data and architecture",D5.4,Healthy internal data ecosystem,Y,,3,"I,A",H,Good,,,Healthy data ecosystems,MAP
+Unit A,D5,"Platform, data and architecture",D5.5,AI access to internal knowledge and data,Y,,3,"I,A",H,Good,,,AI-accessible internal data,MAP
+Unit A,D5,"Platform, data and architecture",D5.6,Architecture modularity and testability,Y,,3,"I,A",H,Good,,,,
+Unit A,D6,"Quality, security and reliability",D6.1,Automated tests and quality gates in CI,Y,,3,"I,A",H,Good,,,,MEASURE
+Unit A,D6,"Quality, security and reliability",D6.2,AI-assisted and human code review,Y,,3,"I,A",H,Good,,,,MEASURE
+Unit A,D6,"Quality, security and reliability",D6.3,Security of AI-generated code and agent threat model,Y,,3,"I,A",H,Good,,,,MAP; MANAGE
+Unit A,D6,"Quality, security and reliability",D6.4,Reliability and incident practice,Y,,3,"I,A",H,Good,,,,MANAGE
+Unit A,D7,Measurement and value realisation,D7.1,Delivery performance baseline (DORA delivery metrics),Y,,3,"I,A",H,Good,,,,MEASURE
+Unit A,D7,Measurement and value realisation,D7.2,Quality and developer experience measurement,Y,,3,"I,A",H,Good,,,,MEASURE
+Unit A,D7,Measurement and value realisation,D7.3,AI usage and cost visibility,Y,,3,"I,A",H,Good,,,,MEASURE
+Unit A,D7,Measurement and value realisation,D7.4,Value and ROI method with baselines and comparisons,Y,,3,"I,A",H,Good,,,,MEASURE; MANAGE
+Unit A,D8,Adoption and change management,D8.1,Adoption depth: tool use vs workflow change vs outcomes,Y,,3,"I,A",H,Good,,,,
+Unit A,D8,Adoption and change management,D8.2,Champions network and community of practice,Y,,3,"I,A",H,Good,,,,
+Unit A,D8,Adoption and change management,D8.3,"Change communication, trust and psychological safety",Y,,3,"I,A",H,Good,,,Clear and communicated AI stance,GOVERN
+Unit A,D8,Adoption and change management,D8.4,Consistency across locations and teams,Y,,3,"I,A",H,Good,,,,
+Unit A,D9,Commercial and customer readiness,D9.1,Understanding of client demand for AI,Y,,3,"I,A",H,Good,,,User-centric focus,MAP
+Unit A,D9,Commercial and customer readiness,D9.2,AI-enabled offerings defined,Y,,3,"I,A",H,Good,,,,
+Unit A,D9,Commercial and customer readiness,D9.3,"Client transparency and trust (disclosure, evidence, contract terms)",Y,,3,"I,A",H,Good,,,,GOVERN
+Unit A,D9,Commercial and customer readiness,D9.4,"Commercial and delivery model readiness (pricing, staffing, IP)",Y,,3,"I,A",H,Good,,,,
+Unit B,D1,Strategy and value alignment,D1.1,AI stance articulated and communicated,Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
+Unit B,D1,Strategy and value alignment,D1.2,AI opportunity portfolio prioritised by value,Y,,2,"I,SA",M,Partial,,,,MAP
+Unit B,D1,Strategy and value alignment,D1.3,Executive sponsorship and investment,Y,,2,"I,SA",M,Partial,,,,GOVERN
+Unit B,D1,Strategy and value alignment,D1.4,AI in the products and services the organisation builds,Y,,2,"I,SA",M,Partial,,,User-centric focus,MAP
+Unit B,D2,"Governance, risk, privacy and client constraints",D2.1,AI acceptable-use policy and approved tool catalogue,Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
+Unit B,D2,"Governance, risk, privacy and client constraints",D2.2,Data classification and privacy rules for AI use,Y,,2,"I,SA",M,Partial,,,,GOVERN; MAP
+Unit B,D2,"Governance, risk, privacy and client constraints",D2.3,Client and contractual AI constraints recorded and enforced,Y,,2,"I,SA",M,Partial,,,,GOVERN; MANAGE
+Unit B,D2,"Governance, risk, privacy and client constraints",D2.4,Human accountability and autonomy-by-risk rules,Y,,2,"I,SA",M,Partial,,,,GOVERN; MANAGE
+Unit B,D2,"Governance, risk, privacy and client constraints",D2.5,"Regulatory and standards alignment (e.g. EU AI Act, ISO/IEC 42001, NIST AI RMF)",Y,,2,"I,SA",M,Partial,,,,GOVERN
+Unit B,D3,"People, skills and leadership",D3.1,AI literacy across all roles,Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
+Unit B,D3,"People, skills and leadership",D3.2,Agentic engineering skills among engineers,Y,,2,"I,SA",M,Partial,,,,
+Unit B,D3,"People, skills and leadership",D3.3,Leaders use AI tools and coach AI-enabled work,Y,,2,"I,SA",M,Partial,,,,GOVERN
+Unit B,D3,"People, skills and leadership",D3.4,Talent pipeline and junior engineer development,Y,,2,"I,SA",M,Partial,,,,
+Unit B,D3,"People, skills and leadership",D3.5,"Roles, career paths and performance expectations updated",Y,,2,"I,SA",M,Partial,,,,GOVERN
+Unit B,D4,Engineering workflow and agentic SDLC,D4.1,"AI use across SDLC stages (plan, build, test, review, operate)",Y,,2,"I,SA",M,Partial,,,,
+Unit B,D4,Engineering workflow and agentic SDLC,D4.2,Specification and context practices; agent-ready repositories,Y,,2,"I,SA",M,Partial,,,AI-accessible internal data,
+Unit B,D4,Engineering workflow and agentic SDLC,D4.3,Agent workflows with defined human approval points,Y,,2,"I,SA",M,Partial,,,,MANAGE
+Unit B,D4,Engineering workflow and agentic SDLC,D4.4,Version control discipline and small batches,Y,,2,"I,SA",M,Partial,,,Strong version control practices; Working in small batches,
+Unit B,D4,Engineering workflow and agentic SDLC,D4.5,"Review capacity and flow (wait times, review load)",Y,,2,"I,SA",M,Partial,,,,
+Unit B,D5,"Platform, data and architecture",D5.1,Quality internal developer platform,Y,,2,"I,SA",M,Partial,,,Quality internal platform,
+Unit B,D5,"Platform, data and architecture",D5.2,"Governed access to AI models and tools (identity, gateway, logging)",Y,,2,"I,SA",M,Partial,,,,MANAGE
+Unit B,D5,"Platform, data and architecture",D5.3,"Tool integration governance (e.g. MCP servers, agent permissions)",Y,,2,"I,SA",M,Partial,,,,MAP; MANAGE
+Unit B,D5,"Platform, data and architecture",D5.4,Healthy internal data ecosystem,Y,,2,"I,SA",M,Partial,,,Healthy data ecosystems,MAP
+Unit B,D5,"Platform, data and architecture",D5.5,AI access to internal knowledge and data,Y,,2,"I,SA",M,Partial,,,AI-accessible internal data,MAP
+Unit B,D5,"Platform, data and architecture",D5.6,Architecture modularity and testability,Y,,2,"I,SA",M,Partial,,,,
+Unit B,D6,"Quality, security and reliability",D6.1,Automated tests and quality gates in CI,Y,,2,"I,SA",M,Partial,,,,MEASURE
+Unit B,D6,"Quality, security and reliability",D6.2,AI-assisted and human code review,Y,,2,"I,SA",M,Partial,,,,MEASURE
+Unit B,D6,"Quality, security and reliability",D6.3,Security of AI-generated code and agent threat model,Y,,2,"I,SA",M,Partial,,,,MAP; MANAGE
+Unit B,D6,"Quality, security and reliability",D6.4,Reliability and incident practice,Y,,2,"I,SA",M,Partial,,,,MANAGE
+Unit B,D7,Measurement and value realisation,D7.1,Delivery performance baseline (DORA delivery metrics),Y,,2,"I,SA",M,Partial,,,,MEASURE
+Unit B,D7,Measurement and value realisation,D7.2,Quality and developer experience measurement,Y,,2,"I,SA",M,Partial,,,,MEASURE
+Unit B,D7,Measurement and value realisation,D7.3,AI usage and cost visibility,Y,,2,"I,SA",M,Partial,,,,MEASURE
+Unit B,D7,Measurement and value realisation,D7.4,Value and ROI method with baselines and comparisons,Y,,2,"I,SA",M,Partial,,,,MEASURE; MANAGE
+Unit B,D8,Adoption and change management,D8.1,Adoption depth: tool use vs workflow change vs outcomes,Y,,2,"I,SA",M,Partial,,,,
+Unit B,D8,Adoption and change management,D8.2,Champions network and community of practice,Y,,2,"I,SA",M,Partial,,,,
+Unit B,D8,Adoption and change management,D8.3,"Change communication, trust and psychological safety",Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
+Unit B,D8,Adoption and change management,D8.4,Consistency across locations and teams,Y,,2,"I,SA",M,Partial,,,,
+Unit B,D9,Commercial and customer readiness,D9.1,Understanding of client demand for AI,N,Internal product unit; sells no services,,,,,,,User-centric focus,MAP
+Unit B,D9,Commercial and customer readiness,D9.2,AI-enabled offerings defined,N,Internal product unit; sells no services,,,,,,,,
+Unit B,D9,Commercial and customer readiness,D9.3,"Client transparency and trust (disclosure, evidence, contract terms)",N,Internal product unit; sells no services,,,,,,,,GOVERN
+Unit B,D9,Commercial and customer readiness,D9.4,"Commercial and delivery model readiness (pricing, staffing, IP)",N,Internal product unit; sells no services,,,,,,,,

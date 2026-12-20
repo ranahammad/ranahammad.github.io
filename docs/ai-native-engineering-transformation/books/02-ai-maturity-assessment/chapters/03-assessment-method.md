@@ -78,18 +78,22 @@ Score each gap in the [prioritisation matrix](../../../templates/PRIORITISATION_
 | **Effort** to reach target | Weeks, one team | 1–3 months, several teams | Over 3 months or needs investment |
 | **Foundational?** | No | — | Yes: other gaps depend on it |
 
-Then classify:
+The four scores are **independent**; no composite score is calculated. For Effort, **higher means more effort**. Classify with these rules, **in order; the first match wins**:
 
-| Category | Rule | Typical examples |
-| --- | --- | --- |
-| **Now (must-do)** | Risk 3, or foundational with impact 2+ | Policy and tool catalogue, client constraints register, data rules |
-| **Quick win** | Impact 2+ and effort 1 | Agent instruction files in pilot repos; AI review on PRs in one team |
-| **Plan** | Impact 3 and effort 3 | Internal platform investment; delivery-metrics baseline across units |
-| **Later** | Impact 1 | Nice-to-have refinements |
+| Order | Category | Rule | Typical examples |
+| --- | --- | --- | --- |
+| 1 | **Now (must-do)** | Risk = 3, OR (Foundational = Y AND Impact ≥ 2) | Policy and tool catalogue, client constraints register, data rules |
+| 2 | **Quick win** | Impact ≥ 2 AND Effort = 1 | Agent instruction files in pilot repos; AI review on PRs in one team |
+| 3 | **Plan** | Impact ≥ 2 AND Effort ≥ 2 | Internal platform investment |
+| 4 | **Later** | Everything else (Impact = 1) | Nice-to-have refinements |
+
+- **"Now" means start now, not finish now.** A high-effort "Now" item is broken into first steps. Effort never defers a risk-3 gap, and a high-effort gap never becomes "Now" unless it is risk 3 or foundational.
+- **Tie-break within a category:** Risk (high first), then Impact (high first), then Effort (low first).
+- [`tools/prioritise.py`](../../../tools/prioritise.py) applies exactly these rules to a CSV of gaps. A test checks that every combination of scores maps to exactly one category.
 
 ### 3.6 From gaps to pilots and roadmap
 
-- Choose **2–3 pilot candidates** that address priority gaps, can show measurable change within 6–8 weeks, and carry acceptable risk. Fill a [pilot charter](../../../templates/PILOT_CHARTER.md) for each.
+- Choose **2–3 pilot candidates** that address priority gaps, can show measurable change within 6–8 weeks, and carry acceptable risk. **Check the pilot gates first:** a candidate is ineligible in a unit where a critical sub-capability that covers its scope is at L2 or below ([chapter 1, rule 8](01-assessment-model.md#53-rules)). Fix the gate first, or choose a pilot outside that scope. Fill a [pilot charter](../../../templates/PILOT_CHARTER.md) for each.
 - Build the **transformation backlog** (format in the prioritisation matrix template). Sequence it into the [30–60–90 day roadmap](../../../ROADMAP_30_60_90.md).
 - At the **executive readout**, ask for a decision: proceed with the pilots and roadmap, rescope, or stop.
 
@@ -100,11 +104,43 @@ Then classify:
 - [ ] Calibration done; disagreements documented.
 - [ ] No unsupported scores of 3 or more remain unflagged.
 - [ ] Findings separate evidence from self-assessment.
-- [ ] Nothing in the report identifies an individual interviewee or survey respondent.
+- [ ] Nothing in the report identifies an individual interviewee or survey respondent; small groups are suppressed and cannot be back-calculated ([section 5](#5-confidentiality-and-evidence-handling)).
+- [ ] Pilot candidates have been checked against the pilot gates.
+- [ ] The workbook passes the scorer with no errors.
 - [ ] Client-confidential details are not included in any material shared beyond the client.
 - [ ] Every quantified claim cites its source (see the [claim register](../../../resources/CLAIM_REGISTER.md)).
 
-## 5. Common pitfalls
+## 5. Confidentiality and evidence handling
+
+Assessments collect sensitive material: people's candid views, security weaknesses and, in services firms, client information. These rules apply to every engagement. Record any client-specific variation in the assessment charter.
+
+### 5.1 Survey anonymity
+
+- **Minimum group size: 5.** Report survey results only for groups of 5 or more respondents. Suppress any smaller group, and say so in the report.
+- **No back-calculation through roll-ups.** If a unit is suppressed, don't publish a total that lets its results be worked out from the other units (e.g. "all units" minus the reported ones). Either suppress a second unit as well, or report only the combined total.
+- **Demographic splits** (role, seniority, location) follow the same minimum and are used only when needed for a finding.
+- **Free text:** never quote free-text answers verbatim in shared material. Paraphrase them into themes, and remove names, project names, client names and anything that identifies a person or small team.
+
+### 5.2 Interviews
+
+- Notes are filed under an interview ID (e.g. `U2-EL-03`), never a name. The key linking IDs to names stays with the lead assessor and is deleted at engagement close.
+- Quotes in reports are anonymised and checked for identifiability, e.g. "the only security engineer in unit 3" identifies a person.
+
+### 5.3 Evidence log: ownership, storage and retention
+
+| Question | Default rule (agree in the assessment charter) |
+| --- | --- |
+| **Who owns the evidence?** | The assessed organisation owns its evidence and the findings about it. The assessor holds it as a processor for the engagement only. |
+| **Where is it stored?** | In the assessed organisation's systems where possible, or in an access-controlled engagement workspace agreed in the charter. Never on personal devices or in personal cloud accounts. |
+| **Client evidence (services firms)** | Evidence about *their clients'* code, contracts or systems stays in the services firm's or client's own systems. The evidence log records observations ("4 of 6 sampled contracts silent on AI"), not copies of contracts or code. |
+| **What goes in the log** | Observations, artefact references and dates. No source code, credentials, personal data or client-confidential text. |
+| **Who can see it** | The lead and second assessor, plus named sponsor delegates. Raw interview notes and survey responses are never shared with managers of the people involved. |
+| **Retention** | Raw notes, survey exports and the interview key are deleted **within 30 days** of the executive readout, unless the charter states another period. The final report and anonymised workbook are kept as the organisation decides. |
+| **Reuse** | Evidence and findings from one organisation are never reused for another, even anonymised, without written permission. |
+
+The retention period and storage location are defaults for planning. Align them with the organisation's own data-protection policy and any client contract. This is not legal advice.
+
+## 6. Common pitfalls
 
 | Pitfall | Mitigation |
 | --- | --- |

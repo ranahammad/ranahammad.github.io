@@ -16,7 +16,7 @@ The assessment answers four questions for an engineering organisation:
 | Principle | Why |
 | --- | --- |
 | **Multidimensional, no blended score** | One overall number hides the weak dimension that will stall adoption. DORA's finding that AI amplifies existing conditions means the weakest foundations matter most. |
-| **Evidence over opinion** | Self-assessment is useful but optimistic. Levels of 3 or more need evidence beyond self-report. |
+| **Evidence over opinion** | Self-assessment is useful but optimistic. Levels of 3 or more need objective evidence (artefacts or telemetry). |
 | **Confidence is explicit** | Every score carries a confidence rating and data-quality rating, so leaders know how much weight to put on it. |
 | **Units, not just the whole organisation** | Distributed organisations vary by location, client and team. The heatmap shows that variance. |
 | **N/A is allowed, with a reason** | Not every dimension applies, e.g. commercial readiness for a pure product company. |
@@ -109,26 +109,62 @@ The nine dimensions map to the [eight framework pillars](../../../TRANSFORMATION
 
 ## 5. Scoring rules
 
+These rules are the **scoring contract**. [`tools/score_assessment.py`](../../../tools/score_assessment.py) enforces them, and [`tools/tests/`](../../../tools/tests/test_score_assessment.py) tests them. The constants live in [`tools/assessment_model.py`](../../../tools/assessment_model.py).
+
 ### 5.1 Fields recorded for each sub-capability
 
 | Field | Values | Meaning |
 | --- | --- | --- |
-| `applicable` | Y / N | N requires `na_reason` |
-| `score_1_to_5` | 1–5 | From the [rubric](02-scoring-rubric.md). All conditions of a level must be met. |
-| `evidence_sources` | I, A, T, S, SA (comma-separated) | **I** interview · **A** artefact review (repos, CI, policies, dashboards) · **T** telemetry (tool, CI or delivery data) · **S** anonymous survey · **SA** stakeholder self-assessment |
-| `evidence_confidence` | H / M / L | **H** two or more independent sources agree, at least one A or T · **M** one non-SA source, or sources partly disagree · **L** self-assessment only, or conflicting evidence |
+| `applicable` | Y / N | N requires `na_reason`, and score, sources, confidence and data quality must be left blank |
+| `score_1_to_5` | 1–5 | From the [rubric](02-scoring-rubric.md). All conditions of a level must be met. Required when applicable. |
+| `evidence_sources` | A, T, I, S, SA (comma-separated) | See section 5.2 |
+| `evidence_confidence` | H / M / L | Must not exceed what the sources allow (section 5.2) |
 | `data_quality` | Good / Partial / Poor / None | The quality of the underlying data, e.g. metrics exist but cover only some teams = Partial |
 
-### 5.2 Rules
+### 5.2 Evidence and confidence
 
-1. **Evidence threshold.** A score of 3 or more based only on self-assessment is *unsupported*. The dimension level is capped at L2 until evidence is found.
-2. **Dimension level** = median of its sub-capability scores, **rounded down**.
-3. **Weak-link flag** when any sub-capability is two or more levels below the dimension level, or at L1.
-4. **Dimension confidence** = the lowest confidence among its sub-capabilities.
-5. **No overall score.** Reports show the heatmap and narrative findings. If a summary is unavoidable, describe the *profile*, e.g. "L3 in workflow, L2 in governance and measurement", never an average.
-6. **Separate evidence from self-assessment** in the findings report. Show where the two disagree; that gap is itself a finding.
+| Code | Source | Counts as |
+| --- | --- | --- |
+| **A** | Artefact review: repositories, CI configuration, policies, dashboards, documents | **Objective** |
+| **T** | Telemetry: tool, CI, delivery or usage data | **Objective** |
+| **I** | Interview | **Corroborating**: people's account, tested by the assessor |
+| **S** | Anonymous survey | **Perception**: useful for experience and culture, not objective evidence |
+| **SA** | Stakeholder self-assessment (questionnaire answers) | **Perception** |
 
-[`tools/score_assessment.py`](../../../tools/score_assessment.py) applies these rules to a filled [scoring workbook](../../../templates/scoring-workbook.csv) and produces the heatmap.
+If the assessor was *shown* the thing during an interview, such as a repository setting or a dashboard, record it as **A**, not I.
+
+**Maximum confidence the sources allow:**
+
+| Confidence | Requires |
+| --- | --- |
+| **H** | At least one objective source (A or T) **and** at least two distinct sources |
+| **M** | At least one objective source, **or** an interview |
+| **L** | Perception only (S and/or SA) |
+
+The assessor may record a *lower* confidence than allowed, e.g. when sources disagree. Recording a *higher* confidence is a validation error.
+
+### 5.3 Rules
+
+1. **Fail closed.** The scorer validates the whole workbook before calculating anything. Any of the following stops it, with no heatmap produced: missing columns, blank unit names, unknown or duplicate sub-capability rows, missing rows for a unit, edited pre-filled columns, applicable rows without a score, N/A rows without a reason or with a score, invalid values, confidence higher than the sources allow, or a free-text cell starting with a formula character.
+2. **N/A is not unscored.** N/A is a deliberate judgement with a reason. An applicable sub-capability without a score is an error, never shown as N/A.
+3. **Evidence threshold.** A score of 3 or more needs at least one **objective** source (A or T). Otherwise the row is *unsupported* and that dimension is capped at L2 for that unit until objective evidence is found. Interviews and surveys alone cannot establish L3 or higher.
+4. **Dimension level** = median of its sub-capability scores, **rounded down**. It is a *descriptive summary*.
+5. **The minimum is always shown** beside the dimension level, so a median cannot hide a weak sub-capability.
+6. **Weak-link flag** when any sub-capability is two or more levels below the dimension level, or at L1.
+7. **Dimension confidence** = the lowest confidence among its sub-capabilities.
+8. **Pilot gates.** Four critical sub-capabilities gate pilots, whatever the dimension median. A score of **L2 or below** blocks, in that unit:
+
+   | Critical sub-capability | Blocks |
+   | --- | --- |
+   | D2.2 Data classification and privacy rules | Pilots involving confidential, client or personal data |
+   | D2.3 Client and contractual AI constraints | Any agent access to client code, data, systems or environments |
+   | D2.4 Accountability and autonomy-by-risk rules | Any agent that can open, change or merge code |
+   | D6.3 Agent threat model and AI-code security | Any agent with tool, repository or environment permissions |
+
+   The gate lifts only when the sub-capability is raised and re-scored with evidence. Every pilot charter must confirm the relevant gates are clear.
+9. **No level authorises autonomy.** Agent permissions follow the controls actually in place for a specific workflow ([framework §9](../../../TRANSFORMATION_FRAMEWORK.md#9-governance-gates-for-agent-autonomy)), never a maturity level on its own.
+10. **No overall score.** Reports show the heatmap and narrative findings. If a summary is unavoidable, describe the *profile*, e.g. "L3 in workflow, L2 in governance and measurement", never an average.
+11. **Separate evidence from self-assessment** in the findings report. Show where the two disagree; that gap is itself a finding.
 
 ## 6. Units of assessment
 

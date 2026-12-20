@@ -42,7 +42,7 @@ A practical, research-backed operating method for helping software engineering o
 | [Glossary](resources/GLOSSARY.md) | ✅ Core terms |
 | [Book 00: Master strategy](books/00-master-strategy/README.md) | 🟡 Content in the overview and framework; chapter split pending |
 | [Book 01: Strategy and governance](books/01-enterprise-ai-strategy/README.md) | ⬜ Outline |
-| [Book 02: Maturity assessment](books/02-ai-maturity-assessment/README.md) | ✅ Assessment MVP: model, rubric, method, crosswalk, fictional sample; readiness deep-dives pending |
+| [Book 02: Maturity assessment](books/02-ai-maturity-assessment/README.md) | ✅ Assessment MVP v0.3: model, rubric, method, crosswalk, fictional sample; scoring contract hardened and tested; awaiting re-review; readiness deep-dives pending |
 | [Book 03: Agentic engineering](books/03-agentic-engineering/README.md) | ⬜ Outline |
 | [Book 04: People and leadership](books/04-people-and-leadership/README.md) | ⬜ Outline |
 | [Book 05: Technology and architecture](books/05-technology-and-architecture/README.md) | ⬜ Outline |
@@ -51,8 +51,9 @@ A practical, research-backed operating method for helping software engineering o
 | [Book 08: Implementation and scaling](books/08-implementation-and-scaling/README.md) | ⬜ Outline |
 | `resources/TOOLS_AND_REFERENCES.md` | ⬜ Planned, with Book 05 |
 | [Templates](templates/README.md) | ✅ Assessment set (questionnaire, interview guide, evidence checklist, scoring workbook, findings report, prioritisation matrix, pilot charter, executive readout); RACI, risk register, KPI scorecard, roadmap pending |
-| `tools/` (assessment model, generator, scorer) | ✅ Python standard library only; not part of the site build |
+| `tools/` (assessment model, generator, scorer, prioritiser, tests) | ✅ Python standard library only; 34 tests; not part of the site build |
 | [Repository assessment (Phase 1)](reviews/REPOSITORY_ASSESSMENT.md) | ✅ Done |
+| [Milestone 1 review](reviews/MILESTONE_1_REVIEW.md) | ✅ Findings, fixes and remaining limitations |
 | `reviews/` coverage matrix, research validation, quality review | ⬜ Final quality gate |
 
 ## How to read the evidence

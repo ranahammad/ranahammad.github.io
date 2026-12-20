@@ -51,6 +51,7 @@ Known confounders and how they will be handled:
 
 | Item | Value |
 | --- | --- |
+| **Pilot gates clear?** In this unit, critical sub-capabilities covering the pilot's scope must be above L2: D2.2 (if confidential, client or personal data), D2.3 (if any client code, data, systems or environments), D2.4 (if the agent can open, change or merge code), D6.3 (if the agent has tool, repository or environment permissions). Give the heatmap reference. | ☐ Yes · ☐ No: pilot cannot start |
 | Data classification of code and data involved | Public / Internal / Confidential / Client-confidential / Restricted |
 | **Client approval required?** If yes: approver, date, reference. **No agent may be connected to client code, data, systems or environments without recorded approval.** | |
 | Approved tools and versions | |

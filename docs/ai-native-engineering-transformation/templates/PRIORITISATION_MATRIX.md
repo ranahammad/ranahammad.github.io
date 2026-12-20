@@ -13,12 +13,16 @@ Method: [Book 02, chapter 3, section 3.5](../books/02-ai-maturity-assessment/cha
 
 ## 2. Classification rules
 
-| Category | Rule |
-| --- | --- |
-| **Now** | Risk = 3, OR (Foundational = Y AND Impact ≥ 2) |
-| **Quick win** | Not "Now", Impact ≥ 2, Effort = 1 |
-| **Plan** | Not "Now", Impact = 3, Effort ≥ 2 |
-| **Later** | Everything else |
+The scores are independent; **no composite is calculated.** Effort: higher means more effort. Evaluate **in order; the first match wins**:
+
+| Order | Category | Rule |
+| --- | --- | --- |
+| 1 | **Now** | Risk = 3, OR (Foundational = Y AND Impact ≥ 2) |
+| 2 | **Quick win** | Impact ≥ 2 AND Effort = 1 |
+| 3 | **Plan** | Impact ≥ 2 AND Effort ≥ 2 |
+| 4 | **Later** | Everything else |
+
+"Now" means *start now*: break high-effort "Now" items into first steps. Within a category, order by Risk (high first), Impact (high first), then Effort (low first). [`tools/prioritise.py`](../tools/prioritise.py) applies these rules to a CSV of gaps.
 
 ```mermaid
 quadrantChart

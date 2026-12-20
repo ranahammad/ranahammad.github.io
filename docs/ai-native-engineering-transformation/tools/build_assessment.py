@@ -25,11 +25,7 @@ RESPONDENTS = {
     "PM": "Product or delivery lead", "PLT": "Platform / DevOps lead", "COM": "Commercial / sales lead",
 }
 
-WORKBOOK_COLUMNS = [
-    "unit", "dimension_id", "dimension", "sub_id", "sub_capability", "applicable", "na_reason",
-    "score_1_to_5", "evidence_sources", "evidence_confidence", "data_quality",
-    "key_evidence", "notes", "dora_capabilities", "nist_functions",
-]
+WORKBOOK_COLUMNS = m.WORKBOOK_COLUMNS
 
 
 def subs():

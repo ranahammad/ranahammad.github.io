@@ -224,3 +224,38 @@ SURVEY = [
     ("E-S17", "D2.2", "I know what data I must never paste into an AI tool."),
     ("E-S18", "D8.1", "AI has changed how my team works, not just how fast I type."),
 ]
+
+# ---------------------------------------------------------------------------
+# Scoring contract (Book 02, chapter 1, section 5). Used by score_assessment.py.
+# ---------------------------------------------------------------------------
+
+WORKBOOK_COLUMNS = [
+    "unit", "dimension_id", "dimension", "sub_id", "sub_capability", "applicable", "na_reason",
+    "score_1_to_5", "evidence_sources", "evidence_confidence", "data_quality",
+    "key_evidence", "notes", "dora_capabilities", "nist_functions",
+]
+DATA_QUALITY = ["Good", "Partial", "Poor", "None"]
+CONFIDENCE = ["L", "M", "H"]  # ascending
+
+# Evidence source codes and how much they count.
+#   objective:     artefact review (A), telemetry (T)
+#   corroborating: interview (I), observed by the assessor but still reported by people
+#   perception:    anonymous survey (S), stakeholder self-assessment (SA)
+EVIDENCE_SOURCES = {
+    "A": "objective",
+    "T": "objective",
+    "I": "corroborating",
+    "S": "perception",
+    "SA": "perception",
+}
+
+# Sub-capabilities that act as pilot gates. A score of 2 or less in any of these
+# blocks pilots in that unit that touch the scope named, whatever the dimension
+# median says. No maturity score authorises agent autonomy by itself.
+CRITICAL_SUBS = {
+    "D2.2": "pilots involving confidential, client or personal data",
+    "D2.3": "any agent access to client code, data, systems or environments",
+    "D2.4": "any agent that can open, change or merge code",
+    "D6.3": "any agent with tool, repository or environment permissions",
+}
+CRITICAL_THRESHOLD = 2  # a score at or below this level is a blocker

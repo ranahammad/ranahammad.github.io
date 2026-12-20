@@ -6,7 +6,7 @@ Product engineering,D1,Strategy and value alignment,D1.4,AI in the products and 
 Product engineering,D2,"Governance, risk, privacy and client constraints",D2.1,AI acceptable-use policy and approved tool catalogue,Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
 Product engineering,D2,"Governance, risk, privacy and client constraints",D2.2,Data classification and privacy rules for AI use,Y,,2,"I,SA",M,Partial,,,,GOVERN; MAP
 Product engineering,D2,"Governance, risk, privacy and client constraints",D2.3,Client and contractual AI constraints recorded and enforced,Y,,1,"I,A",H,Poor,No register of client constraints,,,GOVERN; MANAGE
-Product engineering,D2,"Governance, risk, privacy and client constraints",D2.4,Human accountability and autonomy-by-risk rules,Y,,2,"I,SA",M,Partial,,,,GOVERN; MANAGE
+Product engineering,D2,"Governance, risk, privacy and client constraints",D2.4,Human accountability and autonomy-by-risk rules,Y,,3,"I,A",H,Good,Branch protection with a required named reviewer on 11 of 11 repos; CODEOWNERS on auth and migrations,,,GOVERN; MANAGE
 Product engineering,D2,"Governance, risk, privacy and client constraints",D2.5,"Regulatory and standards alignment (e.g. EU AI Act, ISO/IEC 42001, NIST AI RMF)",Y,,2,"I,SA",M,Partial,,,,GOVERN
 Product engineering,D3,"People, skills and leadership",D3.1,AI literacy across all roles,Y,,3,"I,A",M,Partial,,,Clear and communicated AI stance,GOVERN
 Product engineering,D3,"People, skills and leadership",D3.2,Agentic engineering skills among engineers,Y,,3,"I,A",M,Partial,,,,
@@ -14,7 +14,7 @@ Product engineering,D3,"People, skills and leadership",D3.3,Leaders use AI tools
 Product engineering,D3,"People, skills and leadership",D3.4,Talent pipeline and junior engineer development,Y,,3,"I,A",M,Partial,,,,
 Product engineering,D3,"People, skills and leadership",D3.5,"Roles, career paths and performance expectations updated",Y,,3,"I,A",M,Partial,,,,GOVERN
 Product engineering,D4,Engineering workflow and agentic SDLC,D4.1,"AI use across SDLC stages (plan, build, test, review, operate)",Y,,3,"I,A",M,Partial,,,,
-Product engineering,D4,Engineering workflow and agentic SDLC,D4.2,Specification and context practices; agent-ready repositories,Y,,2,A,H,Good,2 of 11 repos have agent instruction files,,AI-accessible internal data,
+Product engineering,D4,Engineering workflow and agentic SDLC,D4.2,Specification and context practices; agent-ready repositories,Y,,2,"I,A",H,Good,2 of 11 repos have agent instruction files,,AI-accessible internal data,
 Product engineering,D4,Engineering workflow and agentic SDLC,D4.3,Agent workflows with defined human approval points,Y,,3,"I,A",M,Partial,,,,MANAGE
 Product engineering,D4,Engineering workflow and agentic SDLC,D4.4,Version control discipline and small batches,Y,,3,"I,A",M,Partial,,,Strong version control practices; Working in small batches,
 Product engineering,D4,Engineering workflow and agentic SDLC,D4.5,"Review capacity and flow (wait times, review load)",Y,,3,"I,A",M,Partial,,,,

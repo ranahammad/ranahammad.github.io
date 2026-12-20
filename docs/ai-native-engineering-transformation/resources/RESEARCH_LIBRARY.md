@@ -22,7 +22,7 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 
 ### R1. DORA: State of AI-assisted Software Development (2025)
 
-- **URL:** <https://dora.dev/dora-report-2025/> (full PDF: <https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf>)
+- **URL:** <https://dora.dev/research/2025/dora-report/> (report page, re-checked 21 Dec 2026); <https://dora.dev/dora-report-2025/> (full PDF: <https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf>)
 - **What it is:** Google Cloud's DORA research programme. The 2025 survey covered nearly 5,000 technology professionals and was conducted June–July 2025.
 - **Key findings used here:**
   - AI acts as an amplifier: it strengthens what already works in an organisation and makes existing dysfunction worse.
@@ -38,7 +38,7 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 ### R2. DORA AI Capabilities Model (companion report, December 2025)
 
 - **URL:** <https://dora.dev/ai/capabilities-model/>
-- **What it is:** A companion guide to R1 with implementation strategies and measurement approaches for the seven capabilities.
+- **What it is:** A companion guide to R1 with implementation strategies and measurement approaches for the seven capabilities. It is a set of capabilities that amplify AI outcomes, **not a maturity scale**.
 - **Why it matters:** It offers an external, research-based checklist to compare the author's maturity model against.
 - **Used in:** Book 02 scoring dimensions (to be cross-mapped), Book 08 pilot readiness.
 - **Evidence class:** E2.
