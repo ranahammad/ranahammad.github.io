@@ -229,11 +229,24 @@ SURVEY = [
 # Scoring contract (Book 02, chapter 1, section 5). Used by score_assessment.py.
 # ---------------------------------------------------------------------------
 
+# Exact column schema of the scoring workbook. No other columns are accepted.
 WORKBOOK_COLUMNS = [
     "unit", "dimension_id", "dimension", "sub_id", "sub_capability", "applicable", "na_reason",
-    "score_1_to_5", "evidence_sources", "evidence_confidence", "data_quality",
+    "score_1_to_5", "evidence_refs", "evidence_confidence", "data_quality",
     "key_evidence", "notes", "dora_capabilities", "nist_functions",
 ]
+
+# Exact column schema of the evidence log. One row per evidence record.
+#   evidence_id   unique id, e.g. EV-014 (letters, digits, '-', '_', '.')
+#   unit          the unit the record is about, or "All" for organisation-wide evidence
+#   source_type   A, T, I, S or SA (see EVIDENCE_SOURCES)
+#   origin        the underlying system, document or group of people the record comes from.
+#                 Records sharing an origin are NOT independent (e.g. two screenshots of one
+#                 dashboard; an interview and a self-assessment from the same manager).
+#   observation   what was observed (no code, credentials, personal or client-confidential text)
+#   date          ISO date the evidence was collected
+#   collected_by  assessor initials or role
+EVIDENCE_LOG_COLUMNS = ["evidence_id", "unit", "source_type", "origin", "observation", "date", "collected_by"]
 DATA_QUALITY = ["Good", "Partial", "Poor", "None"]
 CONFIDENCE = ["L", "M", "H"]  # ascending
 

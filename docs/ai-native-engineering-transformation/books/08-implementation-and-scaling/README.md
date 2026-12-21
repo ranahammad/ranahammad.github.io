@@ -26,6 +26,10 @@
 16. Programme reviews
 17. Continuous improvement
 
+## Planned cross-reference
+
+The **AI Transformation Talent Map** ([Book 04](../04-people-and-leadership/README.md#planned-artefact-ai-transformation-talent-map)) defines the role capabilities. This book will show how they are assembled into a transformation core team, a federated capability model and a scaling approach.
+
 ## Standard sections (every book)
 
 Each book will also include: executive summary, objectives, detailed chapters, practical implementation guidance, who does what, how to execute, required resources, recommended tools, practical examples, benefits, risks and mitigation, kpis, checklists, references, further reading, glossary.

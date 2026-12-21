@@ -1,123 +1,123 @@
-unit,dimension_id,dimension,sub_id,sub_capability,applicable,na_reason,score_1_to_5,evidence_sources,evidence_confidence,data_quality,key_evidence,notes,dora_capabilities,nist_functions
-Product engineering,D1,Strategy and value alignment,D1.1,AI stance articulated and communicated,Y,,3,"I,A",M,Partial,,,Clear and communicated AI stance,GOVERN
-Product engineering,D1,Strategy and value alignment,D1.2,AI opportunity portfolio prioritised by value,Y,,3,"I,A",M,Partial,,,,MAP
-Product engineering,D1,Strategy and value alignment,D1.3,Executive sponsorship and investment,Y,,3,"I,A",M,Partial,,,,GOVERN
-Product engineering,D1,Strategy and value alignment,D1.4,AI in the products and services the organisation builds,Y,,3,"I,A",M,Partial,,,User-centric focus,MAP
-Product engineering,D2,"Governance, risk, privacy and client constraints",D2.1,AI acceptable-use policy and approved tool catalogue,Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
-Product engineering,D2,"Governance, risk, privacy and client constraints",D2.2,Data classification and privacy rules for AI use,Y,,2,"I,SA",M,Partial,,,,GOVERN; MAP
-Product engineering,D2,"Governance, risk, privacy and client constraints",D2.3,Client and contractual AI constraints recorded and enforced,Y,,1,"I,A",H,Poor,No register of client constraints,,,GOVERN; MANAGE
-Product engineering,D2,"Governance, risk, privacy and client constraints",D2.4,Human accountability and autonomy-by-risk rules,Y,,3,"I,A",H,Good,Branch protection with a required named reviewer on 11 of 11 repos; CODEOWNERS on auth and migrations,,,GOVERN; MANAGE
-Product engineering,D2,"Governance, risk, privacy and client constraints",D2.5,"Regulatory and standards alignment (e.g. EU AI Act, ISO/IEC 42001, NIST AI RMF)",Y,,2,"I,SA",M,Partial,,,,GOVERN
-Product engineering,D3,"People, skills and leadership",D3.1,AI literacy across all roles,Y,,3,"I,A",M,Partial,,,Clear and communicated AI stance,GOVERN
-Product engineering,D3,"People, skills and leadership",D3.2,Agentic engineering skills among engineers,Y,,3,"I,A",M,Partial,,,,
-Product engineering,D3,"People, skills and leadership",D3.3,Leaders use AI tools and coach AI-enabled work,Y,,3,"I,A",M,Partial,,,,GOVERN
-Product engineering,D3,"People, skills and leadership",D3.4,Talent pipeline and junior engineer development,Y,,3,"I,A",M,Partial,,,,
-Product engineering,D3,"People, skills and leadership",D3.5,"Roles, career paths and performance expectations updated",Y,,3,"I,A",M,Partial,,,,GOVERN
-Product engineering,D4,Engineering workflow and agentic SDLC,D4.1,"AI use across SDLC stages (plan, build, test, review, operate)",Y,,3,"I,A",M,Partial,,,,
-Product engineering,D4,Engineering workflow and agentic SDLC,D4.2,Specification and context practices; agent-ready repositories,Y,,2,"I,A",H,Good,2 of 11 repos have agent instruction files,,AI-accessible internal data,
-Product engineering,D4,Engineering workflow and agentic SDLC,D4.3,Agent workflows with defined human approval points,Y,,3,"I,A",M,Partial,,,,MANAGE
-Product engineering,D4,Engineering workflow and agentic SDLC,D4.4,Version control discipline and small batches,Y,,3,"I,A",M,Partial,,,Strong version control practices; Working in small batches,
-Product engineering,D4,Engineering workflow and agentic SDLC,D4.5,"Review capacity and flow (wait times, review load)",Y,,3,"I,A",M,Partial,,,,
-Product engineering,D5,"Platform, data and architecture",D5.1,Quality internal developer platform,Y,,3,"I,A",M,Partial,,,Quality internal platform,
-Product engineering,D5,"Platform, data and architecture",D5.2,"Governed access to AI models and tools (identity, gateway, logging)",Y,,3,"I,A",M,Partial,,,,MANAGE
-Product engineering,D5,"Platform, data and architecture",D5.3,"Tool integration governance (e.g. MCP servers, agent permissions)",Y,,3,"I,A",M,Partial,,,,MAP; MANAGE
-Product engineering,D5,"Platform, data and architecture",D5.4,Healthy internal data ecosystem,Y,,3,"I,A",M,Partial,,,Healthy data ecosystems,MAP
-Product engineering,D5,"Platform, data and architecture",D5.5,AI access to internal knowledge and data,Y,,3,"I,A",M,Partial,,,AI-accessible internal data,MAP
-Product engineering,D5,"Platform, data and architecture",D5.6,Architecture modularity and testability,Y,,3,"I,A",M,Partial,,,,
-Product engineering,D6,"Quality, security and reliability",D6.1,Automated tests and quality gates in CI,Y,,3,"I,A",M,Partial,,,,MEASURE
-Product engineering,D6,"Quality, security and reliability",D6.2,AI-assisted and human code review,Y,,4,SA,L,None,Leaders say AI review on every PR; not verified,,,MEASURE
-Product engineering,D6,"Quality, security and reliability",D6.3,Security of AI-generated code and agent threat model,Y,,3,"I,A",M,Partial,,,,MAP; MANAGE
-Product engineering,D6,"Quality, security and reliability",D6.4,Reliability and incident practice,Y,,3,"I,A",M,Partial,,,,MANAGE
-Product engineering,D7,Measurement and value realisation,D7.1,Delivery performance baseline (DORA delivery metrics),Y,,2,"I,SA",M,Partial,,,,MEASURE
-Product engineering,D7,Measurement and value realisation,D7.2,Quality and developer experience measurement,Y,,2,"I,SA",M,Partial,,,,MEASURE
-Product engineering,D7,Measurement and value realisation,D7.3,AI usage and cost visibility,Y,,2,"I,SA",M,Partial,,,,MEASURE
-Product engineering,D7,Measurement and value realisation,D7.4,Value and ROI method with baselines and comparisons,Y,,2,"I,SA",M,Partial,,,,MEASURE; MANAGE
-Product engineering,D8,Adoption and change management,D8.1,Adoption depth: tool use vs workflow change vs outcomes,Y,,3,"I,A",M,Partial,,,,
-Product engineering,D8,Adoption and change management,D8.2,Champions network and community of practice,Y,,3,"I,A",M,Partial,,,,
-Product engineering,D8,Adoption and change management,D8.3,"Change communication, trust and psychological safety",Y,,3,"I,A",M,Partial,,,Clear and communicated AI stance,GOVERN
-Product engineering,D8,Adoption and change management,D8.4,Consistency across locations and teams,Y,,3,"I,A",M,Partial,,,,
+unit,dimension_id,dimension,sub_id,sub_capability,applicable,na_reason,score_1_to_5,evidence_refs,evidence_confidence,data_quality,key_evidence,notes,dora_capabilities,nist_functions
+Product engineering,D1,Strategy and value alignment,D1.1,AI stance articulated and communicated,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Product engineering,D1,Strategy and value alignment,D1.2,AI opportunity portfolio prioritised by value,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,MAP
+Product engineering,D1,Strategy and value alignment,D1.3,Executive sponsorship and investment,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,GOVERN
+Product engineering,D1,Strategy and value alignment,D1.4,AI in the products and services the organisation builds,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,User-centric focus,MAP
+Product engineering,D2,"Governance, risk, privacy and client constraints",D2.1,AI acceptable-use policy and approved tool catalogue,Y,,2,EV-PE-I1; EV-PE-SA1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Product engineering,D2,"Governance, risk, privacy and client constraints",D2.2,Data classification and privacy rules for AI use,Y,,2,EV-PE-I1; EV-PE-SA1,M,Partial,,,,GOVERN; MAP
+Product engineering,D2,"Governance, risk, privacy and client constraints",D2.3,Client and contractual AI constraints recorded and enforced,Y,,1,EV-PE-I1; EV-ALL-A2,H,Poor,No register of client constraints,,,GOVERN; MANAGE
+Product engineering,D2,"Governance, risk, privacy and client constraints",D2.4,Human accountability and autonomy-by-risk rules,Y,,3,EV-PE-I1; EV-PE-A1,H,Good,Branch protection with a required named reviewer on 11 of 11 repos; CODEOWNERS on auth and migrations,,,GOVERN; MANAGE
+Product engineering,D2,"Governance, risk, privacy and client constraints",D2.5,"Regulatory and standards alignment (e.g. EU AI Act, ISO/IEC 42001, NIST AI RMF)",Y,,2,EV-PE-I1; EV-PE-SA1,M,Partial,,,,GOVERN
+Product engineering,D3,"People, skills and leadership",D3.1,AI literacy across all roles,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Product engineering,D3,"People, skills and leadership",D3.2,Agentic engineering skills among engineers,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,
+Product engineering,D3,"People, skills and leadership",D3.3,Leaders use AI tools and coach AI-enabled work,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,GOVERN
+Product engineering,D3,"People, skills and leadership",D3.4,Talent pipeline and junior engineer development,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,
+Product engineering,D3,"People, skills and leadership",D3.5,"Roles, career paths and performance expectations updated",Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,GOVERN
+Product engineering,D4,Engineering workflow and agentic SDLC,D4.1,"AI use across SDLC stages (plan, build, test, review, operate)",Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,
+Product engineering,D4,Engineering workflow and agentic SDLC,D4.2,Specification and context practices; agent-ready repositories,Y,,2,EV-PE-I1; EV-PE-A1,H,Good,2 of 11 repos have agent instruction files,,AI-accessible internal data,
+Product engineering,D4,Engineering workflow and agentic SDLC,D4.3,Agent workflows with defined human approval points,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,MANAGE
+Product engineering,D4,Engineering workflow and agentic SDLC,D4.4,Version control discipline and small batches,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,Strong version control practices; Working in small batches,
+Product engineering,D4,Engineering workflow and agentic SDLC,D4.5,"Review capacity and flow (wait times, review load)",Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,
+Product engineering,D5,"Platform, data and architecture",D5.1,Quality internal developer platform,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,Quality internal platform,
+Product engineering,D5,"Platform, data and architecture",D5.2,"Governed access to AI models and tools (identity, gateway, logging)",Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,MANAGE
+Product engineering,D5,"Platform, data and architecture",D5.3,"Tool integration governance (e.g. MCP servers, agent permissions)",Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,MAP; MANAGE
+Product engineering,D5,"Platform, data and architecture",D5.4,Healthy internal data ecosystem,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,Healthy data ecosystems,MAP
+Product engineering,D5,"Platform, data and architecture",D5.5,AI access to internal knowledge and data,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,AI-accessible internal data,MAP
+Product engineering,D5,"Platform, data and architecture",D5.6,Architecture modularity and testability,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,
+Product engineering,D6,"Quality, security and reliability",D6.1,Automated tests and quality gates in CI,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,MEASURE
+Product engineering,D6,"Quality, security and reliability",D6.2,AI-assisted and human code review,Y,,4,EV-PE-SA1,L,None,Leaders say AI review on every PR; not verified,,,MEASURE
+Product engineering,D6,"Quality, security and reliability",D6.3,Security of AI-generated code and agent threat model,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,MAP; MANAGE
+Product engineering,D6,"Quality, security and reliability",D6.4,Reliability and incident practice,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,MANAGE
+Product engineering,D7,Measurement and value realisation,D7.1,Delivery performance baseline (DORA delivery metrics),Y,,2,EV-PE-I1; EV-PE-SA1,M,Partial,,,,MEASURE
+Product engineering,D7,Measurement and value realisation,D7.2,Quality and developer experience measurement,Y,,2,EV-PE-I1; EV-PE-SA1,M,Partial,,,,MEASURE
+Product engineering,D7,Measurement and value realisation,D7.3,AI usage and cost visibility,Y,,2,EV-PE-I1; EV-PE-SA1,M,Partial,,,,MEASURE
+Product engineering,D7,Measurement and value realisation,D7.4,Value and ROI method with baselines and comparisons,Y,,2,EV-PE-I1; EV-PE-SA1,M,Partial,,,,MEASURE; MANAGE
+Product engineering,D8,Adoption and change management,D8.1,Adoption depth: tool use vs workflow change vs outcomes,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,
+Product engineering,D8,Adoption and change management,D8.2,Champions network and community of practice,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,
+Product engineering,D8,Adoption and change management,D8.3,"Change communication, trust and psychological safety",Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Product engineering,D8,Adoption and change management,D8.4,Consistency across locations and teams,Y,,3,EV-PE-I1; EV-PE-A1,M,Partial,,,,
 Product engineering,D9,Commercial and customer readiness,D9.1,Understanding of client demand for AI,N,Product/platform unit does not sell services,,,,,,,User-centric focus,MAP
 Product engineering,D9,Commercial and customer readiness,D9.2,AI-enabled offerings defined,N,Product/platform unit does not sell services,,,,,,,,
 Product engineering,D9,Commercial and customer readiness,D9.3,"Client transparency and trust (disclosure, evidence, contract terms)",N,Product/platform unit does not sell services,,,,,,,,GOVERN
 Product engineering,D9,Commercial and customer readiness,D9.4,"Commercial and delivery model readiness (pricing, staffing, IP)",N,Product/platform unit does not sell services,,,,,,,,
-Client delivery,D1,Strategy and value alignment,D1.1,AI stance articulated and communicated,Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
-Client delivery,D1,Strategy and value alignment,D1.2,AI opportunity portfolio prioritised by value,Y,,2,"I,SA",M,Partial,,,,MAP
-Client delivery,D1,Strategy and value alignment,D1.3,Executive sponsorship and investment,Y,,2,"I,SA",M,Partial,,,,GOVERN
-Client delivery,D1,Strategy and value alignment,D1.4,AI in the products and services the organisation builds,Y,,2,"I,SA",M,Partial,,,User-centric focus,MAP
-Client delivery,D2,"Governance, risk, privacy and client constraints",D2.1,AI acceptable-use policy and approved tool catalogue,Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
-Client delivery,D2,"Governance, risk, privacy and client constraints",D2.2,Data classification and privacy rules for AI use,Y,,2,"I,SA",M,Partial,,,,GOVERN; MAP
-Client delivery,D2,"Governance, risk, privacy and client constraints",D2.3,Client and contractual AI constraints recorded and enforced,Y,,1,"I,A",H,Poor,No register; 4 of 6 sampled contracts silent on AI,,,GOVERN; MANAGE
-Client delivery,D2,"Governance, risk, privacy and client constraints",D2.4,Human accountability and autonomy-by-risk rules,Y,,2,"I,SA",M,Partial,,,,GOVERN; MANAGE
-Client delivery,D2,"Governance, risk, privacy and client constraints",D2.5,"Regulatory and standards alignment (e.g. EU AI Act, ISO/IEC 42001, NIST AI RMF)",Y,,2,"I,SA",M,Partial,,,,GOVERN
-Client delivery,D3,"People, skills and leadership",D3.1,AI literacy across all roles,Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
-Client delivery,D3,"People, skills and leadership",D3.2,Agentic engineering skills among engineers,Y,,2,"I,SA",M,Partial,,,,
-Client delivery,D3,"People, skills and leadership",D3.3,Leaders use AI tools and coach AI-enabled work,Y,,2,"I,SA",M,Partial,,,,GOVERN
-Client delivery,D3,"People, skills and leadership",D3.4,Talent pipeline and junior engineer development,Y,,1,"I,S",M,Partial,No junior development plan; survey E-S15 low,,,
-Client delivery,D3,"People, skills and leadership",D3.5,"Roles, career paths and performance expectations updated",Y,,2,"I,SA",M,Partial,,,,GOVERN
-Client delivery,D4,Engineering workflow and agentic SDLC,D4.1,"AI use across SDLC stages (plan, build, test, review, operate)",Y,,2,"I,SA",M,Partial,,,,
-Client delivery,D4,Engineering workflow and agentic SDLC,D4.2,Specification and context practices; agent-ready repositories,Y,,2,"I,SA",M,Partial,,,AI-accessible internal data,
-Client delivery,D4,Engineering workflow and agentic SDLC,D4.3,Agent workflows with defined human approval points,Y,,2,"I,SA",M,Partial,,,,MANAGE
-Client delivery,D4,Engineering workflow and agentic SDLC,D4.4,Version control discipline and small batches,Y,,2,"I,SA",M,Partial,,,Strong version control practices; Working in small batches,
-Client delivery,D4,Engineering workflow and agentic SDLC,D4.5,"Review capacity and flow (wait times, review load)",Y,,2,"I,SA",M,Partial,,,,
-Client delivery,D5,"Platform, data and architecture",D5.1,Quality internal developer platform,Y,,2,"I,SA",M,Partial,,,Quality internal platform,
-Client delivery,D5,"Platform, data and architecture",D5.2,"Governed access to AI models and tools (identity, gateway, logging)",Y,,2,"I,SA",M,Partial,,,,MANAGE
-Client delivery,D5,"Platform, data and architecture",D5.3,"Tool integration governance (e.g. MCP servers, agent permissions)",Y,,2,"I,SA",M,Partial,,,,MAP; MANAGE
-Client delivery,D5,"Platform, data and architecture",D5.4,Healthy internal data ecosystem,Y,,2,"I,SA",M,Partial,,,Healthy data ecosystems,MAP
-Client delivery,D5,"Platform, data and architecture",D5.5,AI access to internal knowledge and data,Y,,2,"I,SA",M,Partial,,,AI-accessible internal data,MAP
-Client delivery,D5,"Platform, data and architecture",D5.6,Architecture modularity and testability,Y,,2,"I,SA",M,Partial,,,,
-Client delivery,D6,"Quality, security and reliability",D6.1,Automated tests and quality gates in CI,Y,,3,"I,A",M,Partial,,,,MEASURE
-Client delivery,D6,"Quality, security and reliability",D6.2,AI-assisted and human code review,Y,,3,"I,A",M,Partial,,,,MEASURE
-Client delivery,D6,"Quality, security and reliability",D6.3,Security of AI-generated code and agent threat model,Y,,3,"I,A",M,Partial,,,,MAP; MANAGE
-Client delivery,D6,"Quality, security and reliability",D6.4,Reliability and incident practice,Y,,3,"I,A",M,Partial,,,,MANAGE
-Client delivery,D7,Measurement and value realisation,D7.1,Delivery performance baseline (DORA delivery metrics),Y,,2,I,L,None,"Delivery metrics owned by clients and not accessible; only PR timing data available. Scored on interviews; data gap recorded, not penalised",,,MEASURE
-Client delivery,D7,Measurement and value realisation,D7.2,Quality and developer experience measurement,Y,,2,"I,SA",M,Partial,,,,MEASURE
-Client delivery,D7,Measurement and value realisation,D7.3,AI usage and cost visibility,Y,,2,"I,SA",M,Partial,,,,MEASURE
-Client delivery,D7,Measurement and value realisation,D7.4,Value and ROI method with baselines and comparisons,Y,,2,"I,SA",M,Partial,,,,MEASURE; MANAGE
-Client delivery,D8,Adoption and change management,D8.1,Adoption depth: tool use vs workflow change vs outcomes,Y,,2,"I,SA",M,Partial,,,,
-Client delivery,D8,Adoption and change management,D8.2,Champions network and community of practice,Y,,2,"I,SA",M,Partial,,,,
-Client delivery,D8,Adoption and change management,D8.3,"Change communication, trust and psychological safety",Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
-Client delivery,D8,Adoption and change management,D8.4,Consistency across locations and teams,Y,,2,"I,SA",M,Partial,,,,
-Client delivery,D9,Commercial and customer readiness,D9.1,Understanding of client demand for AI,Y,,2,"I,SA",M,Partial,,,User-centric focus,MAP
-Client delivery,D9,Commercial and customer readiness,D9.2,AI-enabled offerings defined,Y,,2,"I,SA",M,Partial,,,,
-Client delivery,D9,Commercial and customer readiness,D9.3,"Client transparency and trust (disclosure, evidence, contract terms)",Y,,2,"I,SA",M,Partial,,,,GOVERN
-Client delivery,D9,Commercial and customer readiness,D9.4,"Commercial and delivery model readiness (pricing, staffing, IP)",Y,,2,"I,SA",M,Partial,,,,
-Platform team,D1,Strategy and value alignment,D1.1,AI stance articulated and communicated,Y,,3,"I,A",M,Partial,,,Clear and communicated AI stance,GOVERN
-Platform team,D1,Strategy and value alignment,D1.2,AI opportunity portfolio prioritised by value,Y,,3,"I,A",M,Partial,,,,MAP
-Platform team,D1,Strategy and value alignment,D1.3,Executive sponsorship and investment,Y,,3,"I,A",M,Partial,,,,GOVERN
-Platform team,D1,Strategy and value alignment,D1.4,AI in the products and services the organisation builds,Y,,3,"I,A",M,Partial,,,User-centric focus,MAP
-Platform team,D2,"Governance, risk, privacy and client constraints",D2.1,AI acceptable-use policy and approved tool catalogue,Y,,2,"I,SA",M,Partial,,,Clear and communicated AI stance,GOVERN
-Platform team,D2,"Governance, risk, privacy and client constraints",D2.2,Data classification and privacy rules for AI use,Y,,2,"I,SA",M,Partial,,,,GOVERN; MAP
-Platform team,D2,"Governance, risk, privacy and client constraints",D2.3,Client and contractual AI constraints recorded and enforced,Y,,1,"I,A",H,Poor,No register of client constraints,,,GOVERN; MANAGE
-Platform team,D2,"Governance, risk, privacy and client constraints",D2.4,Human accountability and autonomy-by-risk rules,Y,,2,"I,SA",M,Partial,,,,GOVERN; MANAGE
-Platform team,D2,"Governance, risk, privacy and client constraints",D2.5,"Regulatory and standards alignment (e.g. EU AI Act, ISO/IEC 42001, NIST AI RMF)",Y,,2,"I,SA",M,Partial,,,,GOVERN
-Platform team,D3,"People, skills and leadership",D3.1,AI literacy across all roles,Y,,3,"I,A",M,Partial,,,Clear and communicated AI stance,GOVERN
-Platform team,D3,"People, skills and leadership",D3.2,Agentic engineering skills among engineers,Y,,3,"I,A",M,Partial,,,,
-Platform team,D3,"People, skills and leadership",D3.3,Leaders use AI tools and coach AI-enabled work,Y,,3,"I,A",M,Partial,,,,GOVERN
-Platform team,D3,"People, skills and leadership",D3.4,Talent pipeline and junior engineer development,Y,,3,"I,A",M,Partial,,,,
-Platform team,D3,"People, skills and leadership",D3.5,"Roles, career paths and performance expectations updated",Y,,3,"I,A",M,Partial,,,,GOVERN
-Platform team,D4,Engineering workflow and agentic SDLC,D4.1,"AI use across SDLC stages (plan, build, test, review, operate)",Y,,3,"I,A",M,Partial,,,,
-Platform team,D4,Engineering workflow and agentic SDLC,D4.2,Specification and context practices; agent-ready repositories,Y,,3,"I,A",M,Partial,,,AI-accessible internal data,
-Platform team,D4,Engineering workflow and agentic SDLC,D4.3,Agent workflows with defined human approval points,Y,,3,"I,A",M,Partial,,,,MANAGE
-Platform team,D4,Engineering workflow and agentic SDLC,D4.4,Version control discipline and small batches,Y,,3,"I,A",M,Partial,,,Strong version control practices; Working in small batches,
-Platform team,D4,Engineering workflow and agentic SDLC,D4.5,"Review capacity and flow (wait times, review load)",Y,,3,"I,A",M,Partial,,,,
-Platform team,D5,"Platform, data and architecture",D5.1,Quality internal developer platform,Y,,4,"A,T",H,Good,Self-service pipelines; platform owner named,,Quality internal platform,
-Platform team,D5,"Platform, data and architecture",D5.2,"Governed access to AI models and tools (identity, gateway, logging)",Y,,4,"I,A",M,Partial,,,,MANAGE
-Platform team,D5,"Platform, data and architecture",D5.3,"Tool integration governance (e.g. MCP servers, agent permissions)",Y,,4,"I,A",M,Partial,,,,MAP; MANAGE
-Platform team,D5,"Platform, data and architecture",D5.4,Healthy internal data ecosystem,Y,,4,"I,A",M,Partial,,,Healthy data ecosystems,MAP
-Platform team,D5,"Platform, data and architecture",D5.5,AI access to internal knowledge and data,Y,,4,"I,A",M,Partial,,,AI-accessible internal data,MAP
-Platform team,D5,"Platform, data and architecture",D5.6,Architecture modularity and testability,Y,,4,"I,A",M,Partial,,,,
-Platform team,D6,"Quality, security and reliability",D6.1,Automated tests and quality gates in CI,Y,,3,"I,A",M,Partial,,,,MEASURE
-Platform team,D6,"Quality, security and reliability",D6.2,AI-assisted and human code review,Y,,3,"I,A",M,Partial,,,,MEASURE
-Platform team,D6,"Quality, security and reliability",D6.3,Security of AI-generated code and agent threat model,Y,,3,"I,A",M,Partial,,,,MAP; MANAGE
-Platform team,D6,"Quality, security and reliability",D6.4,Reliability and incident practice,Y,,3,"I,A",M,Partial,,,,MANAGE
-Platform team,D7,Measurement and value realisation,D7.1,Delivery performance baseline (DORA delivery metrics),Y,,3,"I,A",M,Partial,,,,MEASURE
-Platform team,D7,Measurement and value realisation,D7.2,Quality and developer experience measurement,Y,,3,"I,A",M,Partial,,,,MEASURE
-Platform team,D7,Measurement and value realisation,D7.3,AI usage and cost visibility,Y,,3,"I,A",M,Partial,,,,MEASURE
-Platform team,D7,Measurement and value realisation,D7.4,Value and ROI method with baselines and comparisons,Y,,3,"I,A",M,Partial,,,,MEASURE; MANAGE
-Platform team,D8,Adoption and change management,D8.1,Adoption depth: tool use vs workflow change vs outcomes,Y,,3,"I,A",M,Partial,,,,
-Platform team,D8,Adoption and change management,D8.2,Champions network and community of practice,Y,,3,"I,A",M,Partial,,,,
-Platform team,D8,Adoption and change management,D8.3,"Change communication, trust and psychological safety",Y,,3,"I,A",M,Partial,,,Clear and communicated AI stance,GOVERN
-Platform team,D8,Adoption and change management,D8.4,Consistency across locations and teams,Y,,3,"I,A",M,Partial,,,,
+Client delivery,D1,Strategy and value alignment,D1.1,AI stance articulated and communicated,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Client delivery,D1,Strategy and value alignment,D1.2,AI opportunity portfolio prioritised by value,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,MAP
+Client delivery,D1,Strategy and value alignment,D1.3,Executive sponsorship and investment,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,GOVERN
+Client delivery,D1,Strategy and value alignment,D1.4,AI in the products and services the organisation builds,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,User-centric focus,MAP
+Client delivery,D2,"Governance, risk, privacy and client constraints",D2.1,AI acceptable-use policy and approved tool catalogue,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Client delivery,D2,"Governance, risk, privacy and client constraints",D2.2,Data classification and privacy rules for AI use,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,GOVERN; MAP
+Client delivery,D2,"Governance, risk, privacy and client constraints",D2.3,Client and contractual AI constraints recorded and enforced,Y,,1,EV-CD-I1; EV-ALL-A2,H,Poor,No register; 4 of 6 sampled contracts silent on AI,,,GOVERN; MANAGE
+Client delivery,D2,"Governance, risk, privacy and client constraints",D2.4,Human accountability and autonomy-by-risk rules,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,GOVERN; MANAGE
+Client delivery,D2,"Governance, risk, privacy and client constraints",D2.5,"Regulatory and standards alignment (e.g. EU AI Act, ISO/IEC 42001, NIST AI RMF)",Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,GOVERN
+Client delivery,D3,"People, skills and leadership",D3.1,AI literacy across all roles,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Client delivery,D3,"People, skills and leadership",D3.2,Agentic engineering skills among engineers,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,
+Client delivery,D3,"People, skills and leadership",D3.3,Leaders use AI tools and coach AI-enabled work,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,GOVERN
+Client delivery,D3,"People, skills and leadership",D3.4,Talent pipeline and junior engineer development,Y,,1,EV-CD-I1; EV-CD-S1,M,Partial,No junior development plan; survey E-S15 low,,,
+Client delivery,D3,"People, skills and leadership",D3.5,"Roles, career paths and performance expectations updated",Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,GOVERN
+Client delivery,D4,Engineering workflow and agentic SDLC,D4.1,"AI use across SDLC stages (plan, build, test, review, operate)",Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,
+Client delivery,D4,Engineering workflow and agentic SDLC,D4.2,Specification and context practices; agent-ready repositories,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,AI-accessible internal data,
+Client delivery,D4,Engineering workflow and agentic SDLC,D4.3,Agent workflows with defined human approval points,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,MANAGE
+Client delivery,D4,Engineering workflow and agentic SDLC,D4.4,Version control discipline and small batches,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,Strong version control practices; Working in small batches,
+Client delivery,D4,Engineering workflow and agentic SDLC,D4.5,"Review capacity and flow (wait times, review load)",Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,
+Client delivery,D5,"Platform, data and architecture",D5.1,Quality internal developer platform,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,Quality internal platform,
+Client delivery,D5,"Platform, data and architecture",D5.2,"Governed access to AI models and tools (identity, gateway, logging)",Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,MANAGE
+Client delivery,D5,"Platform, data and architecture",D5.3,"Tool integration governance (e.g. MCP servers, agent permissions)",Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,MAP; MANAGE
+Client delivery,D5,"Platform, data and architecture",D5.4,Healthy internal data ecosystem,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,Healthy data ecosystems,MAP
+Client delivery,D5,"Platform, data and architecture",D5.5,AI access to internal knowledge and data,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,AI-accessible internal data,MAP
+Client delivery,D5,"Platform, data and architecture",D5.6,Architecture modularity and testability,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,
+Client delivery,D6,"Quality, security and reliability",D6.1,Automated tests and quality gates in CI,Y,,3,EV-CD-I1; EV-CD-A1,M,Partial,,,,MEASURE
+Client delivery,D6,"Quality, security and reliability",D6.2,AI-assisted and human code review,Y,,3,EV-CD-I1; EV-CD-A1,M,Partial,,,,MEASURE
+Client delivery,D6,"Quality, security and reliability",D6.3,Security of AI-generated code and agent threat model,Y,,3,EV-CD-I1; EV-CD-A1,M,Partial,,,,MAP; MANAGE
+Client delivery,D6,"Quality, security and reliability",D6.4,Reliability and incident practice,Y,,3,EV-CD-I1; EV-CD-A1,M,Partial,,,,MANAGE
+Client delivery,D7,Measurement and value realisation,D7.1,Delivery performance baseline (DORA delivery metrics),Y,,2,EV-CD-I1,L,None,"Delivery metrics owned by clients and not accessible; only PR timing data available. Scored on interviews; data gap recorded, not penalised",,,MEASURE
+Client delivery,D7,Measurement and value realisation,D7.2,Quality and developer experience measurement,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,MEASURE
+Client delivery,D7,Measurement and value realisation,D7.3,AI usage and cost visibility,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,MEASURE
+Client delivery,D7,Measurement and value realisation,D7.4,Value and ROI method with baselines and comparisons,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,MEASURE; MANAGE
+Client delivery,D8,Adoption and change management,D8.1,Adoption depth: tool use vs workflow change vs outcomes,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,
+Client delivery,D8,Adoption and change management,D8.2,Champions network and community of practice,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,
+Client delivery,D8,Adoption and change management,D8.3,"Change communication, trust and psychological safety",Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Client delivery,D8,Adoption and change management,D8.4,Consistency across locations and teams,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,
+Client delivery,D9,Commercial and customer readiness,D9.1,Understanding of client demand for AI,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,User-centric focus,MAP
+Client delivery,D9,Commercial and customer readiness,D9.2,AI-enabled offerings defined,Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,
+Client delivery,D9,Commercial and customer readiness,D9.3,"Client transparency and trust (disclosure, evidence, contract terms)",Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,GOVERN
+Client delivery,D9,Commercial and customer readiness,D9.4,"Commercial and delivery model readiness (pricing, staffing, IP)",Y,,2,EV-CD-I1; EV-CD-SA1,M,Partial,,,,
+Platform team,D1,Strategy and value alignment,D1.1,AI stance articulated and communicated,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Platform team,D1,Strategy and value alignment,D1.2,AI opportunity portfolio prioritised by value,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,MAP
+Platform team,D1,Strategy and value alignment,D1.3,Executive sponsorship and investment,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,GOVERN
+Platform team,D1,Strategy and value alignment,D1.4,AI in the products and services the organisation builds,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,User-centric focus,MAP
+Platform team,D2,"Governance, risk, privacy and client constraints",D2.1,AI acceptable-use policy and approved tool catalogue,Y,,2,EV-PT-I1; EV-PT-SA1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Platform team,D2,"Governance, risk, privacy and client constraints",D2.2,Data classification and privacy rules for AI use,Y,,2,EV-PT-I1; EV-PT-SA1,M,Partial,,,,GOVERN; MAP
+Platform team,D2,"Governance, risk, privacy and client constraints",D2.3,Client and contractual AI constraints recorded and enforced,Y,,1,EV-PT-I1; EV-ALL-A2,H,Poor,No register of client constraints,,,GOVERN; MANAGE
+Platform team,D2,"Governance, risk, privacy and client constraints",D2.4,Human accountability and autonomy-by-risk rules,Y,,2,EV-PT-I1; EV-PT-SA1,M,Partial,,,,GOVERN; MANAGE
+Platform team,D2,"Governance, risk, privacy and client constraints",D2.5,"Regulatory and standards alignment (e.g. EU AI Act, ISO/IEC 42001, NIST AI RMF)",Y,,2,EV-PT-I1; EV-PT-SA1,M,Partial,,,,GOVERN
+Platform team,D3,"People, skills and leadership",D3.1,AI literacy across all roles,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Platform team,D3,"People, skills and leadership",D3.2,Agentic engineering skills among engineers,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,
+Platform team,D3,"People, skills and leadership",D3.3,Leaders use AI tools and coach AI-enabled work,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,GOVERN
+Platform team,D3,"People, skills and leadership",D3.4,Talent pipeline and junior engineer development,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,
+Platform team,D3,"People, skills and leadership",D3.5,"Roles, career paths and performance expectations updated",Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,GOVERN
+Platform team,D4,Engineering workflow and agentic SDLC,D4.1,"AI use across SDLC stages (plan, build, test, review, operate)",Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,
+Platform team,D4,Engineering workflow and agentic SDLC,D4.2,Specification and context practices; agent-ready repositories,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,AI-accessible internal data,
+Platform team,D4,Engineering workflow and agentic SDLC,D4.3,Agent workflows with defined human approval points,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,MANAGE
+Platform team,D4,Engineering workflow and agentic SDLC,D4.4,Version control discipline and small batches,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,Strong version control practices; Working in small batches,
+Platform team,D4,Engineering workflow and agentic SDLC,D4.5,"Review capacity and flow (wait times, review load)",Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,
+Platform team,D5,"Platform, data and architecture",D5.1,Quality internal developer platform,Y,,4,EV-PT-A1; EV-PT-T1,H,Good,Self-service pipelines; platform owner named,,Quality internal platform,
+Platform team,D5,"Platform, data and architecture",D5.2,"Governed access to AI models and tools (identity, gateway, logging)",Y,,4,EV-PT-I1; EV-PT-A1,M,Partial,,,,MANAGE
+Platform team,D5,"Platform, data and architecture",D5.3,"Tool integration governance (e.g. MCP servers, agent permissions)",Y,,4,EV-PT-I1; EV-PT-A1,M,Partial,,,,MAP; MANAGE
+Platform team,D5,"Platform, data and architecture",D5.4,Healthy internal data ecosystem,Y,,4,EV-PT-I1; EV-PT-A1,M,Partial,,,Healthy data ecosystems,MAP
+Platform team,D5,"Platform, data and architecture",D5.5,AI access to internal knowledge and data,Y,,4,EV-PT-I1; EV-PT-A1,M,Partial,,,AI-accessible internal data,MAP
+Platform team,D5,"Platform, data and architecture",D5.6,Architecture modularity and testability,Y,,4,EV-PT-I1; EV-PT-A1,M,Partial,,,,
+Platform team,D6,"Quality, security and reliability",D6.1,Automated tests and quality gates in CI,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,MEASURE
+Platform team,D6,"Quality, security and reliability",D6.2,AI-assisted and human code review,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,MEASURE
+Platform team,D6,"Quality, security and reliability",D6.3,Security of AI-generated code and agent threat model,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,MAP; MANAGE
+Platform team,D6,"Quality, security and reliability",D6.4,Reliability and incident practice,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,MANAGE
+Platform team,D7,Measurement and value realisation,D7.1,Delivery performance baseline (DORA delivery metrics),Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,MEASURE
+Platform team,D7,Measurement and value realisation,D7.2,Quality and developer experience measurement,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,MEASURE
+Platform team,D7,Measurement and value realisation,D7.3,AI usage and cost visibility,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,MEASURE
+Platform team,D7,Measurement and value realisation,D7.4,Value and ROI method with baselines and comparisons,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,MEASURE; MANAGE
+Platform team,D8,Adoption and change management,D8.1,Adoption depth: tool use vs workflow change vs outcomes,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,
+Platform team,D8,Adoption and change management,D8.2,Champions network and community of practice,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,
+Platform team,D8,Adoption and change management,D8.3,"Change communication, trust and psychological safety",Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,Clear and communicated AI stance,GOVERN
+Platform team,D8,Adoption and change management,D8.4,Consistency across locations and teams,Y,,3,EV-PT-I1; EV-PT-A1,M,Partial,,,,
 Platform team,D9,Commercial and customer readiness,D9.1,Understanding of client demand for AI,N,Product/platform unit does not sell services,,,,,,,User-centric focus,MAP
 Platform team,D9,Commercial and customer readiness,D9.2,AI-enabled offerings defined,N,Product/platform unit does not sell services,,,,,,,,
 Platform team,D9,Commercial and customer readiness,D9.3,"Client transparency and trust (disclosure, evidence, contract terms)",N,Product/platform unit does not sell services,,,,,,,,GOVERN

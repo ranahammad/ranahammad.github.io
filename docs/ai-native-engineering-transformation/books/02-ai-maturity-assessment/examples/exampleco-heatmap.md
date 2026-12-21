@@ -39,4 +39,4 @@ A critical sub-capability at L2 or below blocks the pilots named, in that unit, 
 
 ## Warnings
 
-- row 28 (Product engineering D6.2): score 4 rests on low-confidence evidence
+- workbook line 28 (Product engineering D6.2): score 4 rests on low-confidence evidence

@@ -2,7 +2,7 @@
 
 > **This example is entirely fictional.** "ExampleCo" and its units, scores and findings are invented to show how the templates fit together. They describe no real organisation and must not be cited as evidence of anything.
 >
-> The heatmap below is copied from the committed output [`examples/exampleco-heatmap.md`](../examples/exampleco-heatmap.md). That output comes from [`tools/score_assessment.py`](../../../tools/score_assessment.py) run on the fictional workbook [`examples/exampleco-workbook.csv`](../examples/exampleco-workbook.csv), and a test checks that the scorer reproduces it exactly.
+> The heatmap below is copied from the committed output [`examples/exampleco-heatmap.md`](../examples/exampleco-heatmap.md). That output comes from [`tools/score_assessment.py`](../../../tools/score_assessment.py) run on the fictional workbook [`examples/exampleco-workbook.csv`](../examples/exampleco-workbook.csv) and evidence log [`examples/exampleco-evidence-log.csv`](../examples/exampleco-evidence-log.csv), and a test checks that the scorer reproduces it exactly.
 
 ## Executive summary
 

@@ -2,7 +2,7 @@
 
 **Purpose:** a repeatable method for assessing an engineering organisation's AI maturity, gathering evidence, prioritising gaps and choosing pilots.
 
-**Status:** **Assessment MVP, v0.3** (21 December 2026). Scoring contract hardened after independent review ([Milestone 1 review](../../reviews/MILESTONE_1_REVIEW.md)). Awaiting re-review. Explanatory chapters on readiness topics are to follow.
+**Status:** **Assessment MVP, v0.4** (21 December 2026). Scoring contract hardened after two rounds of independent review ([Milestone 1 review](../../reviews/MILESTONE_1_REVIEW.md)). Awaiting re-review. Explanatory chapters on readiness topics are to follow.
 
 > **Evidence class: E5, author-proposed.** The dimensions, levels and scoring rules are this playbook's own. They are cross-mapped to the DORA AI Capabilities Model, NIST AI RMF and SPACE/DevEx, but they are not a validated industry standard.
 
@@ -35,7 +35,7 @@ The assessment measures nine dimensions across each organisational unit. Each sc
 | --- | --- |
 | [`tools/assessment_model.py`](../../tools/assessment_model.py) | Single source of truth: dimensions, sub-capabilities, crosswalk tags, questions |
 | [`tools/build_assessment.py`](../../tools/build_assessment.py) | Regenerates the questionnaire, workbook and generated tables; checks coverage (every sub-capability has questions, evidence items and rubric anchors) |
-| [`tools/score_assessment.py`](../../tools/score_assessment.py) | Validates a filled workbook (fails closed on any error) and produces the heatmap, minimums and pilot gates |
+| [`tools/score_assessment.py`](../../tools/score_assessment.py) | Validates a filled workbook and its evidence log (fails closed on any error) and produces the heatmap, minimums and pilot gates |
 | [`tools/prioritise.py`](../../tools/prioritise.py) | Classifies gaps (Now / Quick win / Plan / Later) by the deterministic rules |
 | [`tools/tests/`](../../tools/tests/test_score_assessment.py) | Tests of the scoring contract and prioritisation, plus golden-file smoke tests. Run: `python3 -m unittest discover -s docs/ai-native-engineering-transformation/tools/tests -v` |
 

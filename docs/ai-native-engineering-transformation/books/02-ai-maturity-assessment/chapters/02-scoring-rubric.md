@@ -7,7 +7,7 @@
 1. Score each **sub-capability** from 1 to 5 using the anchors of its dimension. The sub-capability list and IDs are in [chapter 1](01-assessment-model.md#4-dimensions-and-sub-capabilities).
 2. A level is reached only when **all** of its conditions are observed. If a unit meets most of L3 but one condition is missing, score L2 and record the gap.
 3. Levels are cumulative: L4 assumes L3 is in place.
-4. Record evidence sources, confidence and data quality for each score ([chapter 1, section 5](01-assessment-model.md#5-scoring-rules)).
+4. Record the evidence ids (from the evidence log), confidence and data quality for each score ([chapter 1, section 5](01-assessment-model.md#5-scoring-rules)).
 5. Do not average across dimensions. Present the heatmap.
 
 The level names follow the [framework maturity model](../../../TRANSFORMATION_FRAMEWORK.md#5-the-five-level-maturity-model): L1 Traditional / ad hoc, L2 Experimentation, L3 AI-assisted, L4 Agentic, L5 AI-native.

@@ -117,11 +117,17 @@ These rules are the **scoring contract**. [`tools/score_assessment.py`](../../..
 | --- | --- | --- |
 | `applicable` | Y / N | N requires `na_reason`, and score, sources, confidence and data quality must be left blank |
 | `score_1_to_5` | 1–5 | From the [rubric](02-scoring-rubric.md). All conditions of a level must be met. Required when applicable. |
-| `evidence_sources` | A, T, I, S, SA (comma-separated) | See section 5.2 |
-| `evidence_confidence` | H / M / L | Must not exceed what the sources allow (section 5.2) |
+| `evidence_refs` | Evidence-log ids, e.g. `EV-014; EV-022` | Required when applicable. Each id is a record in the [evidence log](../../../templates/evidence-log.csv) for the same unit (or `All`). See section 5.2. |
+| `evidence_confidence` | H / M / L | Must not exceed what the cited records allow (section 5.2) |
 | `data_quality` | Good / Partial / Poor / None | The quality of the underlying data, e.g. metrics exist but cover only some teams = Partial |
 
 ### 5.2 Evidence and confidence
+
+Scores cite **evidence records**, not just evidence types. Every record is a row in the evidence log, with an id, the unit it concerns (or `All`), its **source type**, its **origin**, the observation, the date and who collected it.
+
+**Origin** is the underlying system, document or group of people the record comes from. Records that share an origin are **not independent**: two screenshots of the same dashboard, a repository review and CI telemetry drawn from the same pipeline configuration, or an interview and a self-assessment from the same manager. Write the origin consistently (it is compared case-insensitively).
+
+Source types:
 
 | Code | Source | Counts as |
 | --- | --- | --- |
@@ -133,21 +139,27 @@ These rules are the **scoring contract**. [`tools/score_assessment.py`](../../..
 
 If the assessor was *shown* the thing during an interview, such as a repository setting or a dashboard, record it as **A**, not I.
 
-**Maximum confidence the sources allow:**
+**Maximum confidence the cited records allow:**
 
 | Confidence | Requires |
 | --- | --- |
-| **H** | At least one objective source (A or T) **and** at least two distinct sources |
-| **M** | At least one objective source, **or** an interview |
-| **L** | Perception only (S and/or SA) |
+| **H** | At least **two records from different origins**, at least one of them objective (A or T) |
+| **M** | At least one objective record, **or** at least one interview record |
+| **L** | Perception records only (S and/or SA) |
+
+The scorer can only check *declared* origins. Whether two records are genuinely independent is the assessor's judgement, which calibration checks.
 
 The assessor may record a *lower* confidence than allowed, e.g. when sources disagree. Recording a *higher* confidence is a validation error.
 
 ### 5.3 Rules
 
-1. **Fail closed.** The scorer validates the whole workbook before calculating anything. Any of the following stops it, with no heatmap produced: missing columns, blank unit names, unknown or duplicate sub-capability rows, missing rows for a unit, edited pre-filled columns, applicable rows without a score, N/A rows without a reason or with a score, invalid values, confidence higher than the sources allow, or a free-text cell starting with a formula character.
+1. **Fail closed.** The scorer validates the workbook *and* the evidence log before calculating anything. Any of the following stops it, with no heatmap produced:
+   - **structure:** a missing, duplicate or unexpected column (each file must have exactly its documented columns, in any order), or a row with too many or too few fields;
+   - **workbook rows:** a blank, placeholder or unsafe unit name; unknown or duplicate sub-capability rows; missing rows for a unit; edited pre-filled columns; an applicable row without a score; an N/A row without a reason or with a score; invalid values; cited evidence ids that are missing from the log or belong to another unit; confidence higher than the cited records allow;
+   - **evidence log:** duplicate or invalid ids, unknown source types, a missing origin, observation or date;
+   - **safety:** a free-text cell starting with a formula character.
 2. **N/A is not unscored.** N/A is a deliberate judgement with a reason. An applicable sub-capability without a score is an error, never shown as N/A.
-3. **Evidence threshold.** A score of 3 or more needs at least one **objective** source (A or T). Otherwise the row is *unsupported* and that dimension is capped at L2 for that unit until objective evidence is found. Interviews and surveys alone cannot establish L3 or higher.
+3. **Evidence threshold.** A score of 3 or more needs at least one cited **objective** record (A or T). Otherwise the row is *unsupported* and that dimension is capped at L2 for that unit until objective evidence is found. Interviews and surveys alone cannot establish L3 or higher.
 4. **Dimension level** = median of its sub-capability scores, **rounded down**. It is a *descriptive summary*.
 5. **The minimum is always shown** beside the dimension level, so a median cannot hide a weak sub-capability.
 6. **Weak-link flag** when any sub-capability is two or more levels below the dimension level, or at L1.

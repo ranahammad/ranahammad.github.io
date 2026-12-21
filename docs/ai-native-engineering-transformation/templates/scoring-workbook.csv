@@ -1,4 +1,4 @@
-unit,dimension_id,dimension,sub_id,sub_capability,applicable,na_reason,score_1_to_5,evidence_sources,evidence_confidence,data_quality,key_evidence,notes,dora_capabilities,nist_functions
+unit,dimension_id,dimension,sub_id,sub_capability,applicable,na_reason,score_1_to_5,evidence_refs,evidence_confidence,data_quality,key_evidence,notes,dora_capabilities,nist_functions
 <unit>,D1,Strategy and value alignment,D1.1,AI stance articulated and communicated,Y,,,,,,,,Clear and communicated AI stance,GOVERN
 <unit>,D1,Strategy and value alignment,D1.2,AI opportunity portfolio prioritised by value,Y,,,,,,,,,MAP
 <unit>,D1,Strategy and value alignment,D1.3,Executive sponsorship and investment,Y,,,,,,,,,GOVERN

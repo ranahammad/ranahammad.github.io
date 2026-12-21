@@ -8,6 +8,7 @@ Usage:
 Outputs (relative to docs/ai-native-engineering-transformation/):
     templates/AI_MATURITY_ASSESSMENT.md   questionnaire + engineer survey
     templates/scoring-workbook.csv        blank scoring workbook (one row per sub-capability)
+    templates/evidence-log.csv            blank evidence log (header only)
 """
 import csv
 import io
@@ -180,6 +181,7 @@ def main():
         (ROOT / "templates").mkdir(exist_ok=True)
         (ROOT / "templates" / "AI_MATURITY_ASSESSMENT.md").write_text(questionnaire_md())
         (ROOT / "templates" / "scoring-workbook.csv").write_text(workbook_csv())
+        (ROOT / "templates" / "evidence-log.csv").write_text(",".join(m.EVIDENCE_LOG_COLUMNS) + "\n")
         ch = ROOT / "books" / "02-ai-maturity-assessment" / "chapters"
         replace_block(ch / "01-assessment-model.md", "dimensions", dimensions_table())
         replace_block(ch / "04-framework-crosswalk.md", "dora", dora_crosswalk_table())

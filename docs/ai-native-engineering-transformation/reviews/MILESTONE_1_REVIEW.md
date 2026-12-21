@@ -4,9 +4,9 @@
 | --- | --- |
 | Milestone | 1: Book 02 assessment MVP and templates |
 | Implementation | Claude (implementation lane) |
-| Independent review | ChatGPT (architecture and QA lane), 20 December 2026 |
-| Fixes applied | 21 December 2026 |
-| Status | **Fixes complete; awaiting re-review.** Milestone 2 is on hold until then. |
+| Independent review | ChatGPT (architecture and QA lane): round 1 on 20 Dec 2026; round 2 (source review of `a3261eb`) on 21 Dec 2026 |
+| Fixes applied | Round 1: `a3261eb` (21 Dec 2026). Round 2: this commit (21 Dec 2026). |
+| Status | **Round 2 fixes complete; awaiting re-review.** Milestone 2 is on hold until then. |
 
 ## Review findings and fixes
 
@@ -20,6 +20,16 @@
 | 6 | Workbook safety and reproducibility | Medium | CSV handling: UTF-8 byte-order mark, comma/semicolon/tab delimiters, and formula-injection rejection in free-text cells. A smoke fixture is generated from the **blank template** with known values, with a hand-checked expected heatmap. A golden test makes the ExampleCo output reproducible. | `tools/tests/`; scoring workbook guide | ✅ |
 | 7 | Confidentiality: small groups, roll-ups, free text, evidence log ownership, storage and retention | Medium | New method section: survey minimum of 5 with no back-calculation through roll-ups; free text paraphrased into themes only; interview IDs with the key deleted at close; evidence ownership, storage location, client-evidence handling, access and **30-day default retention** of raw material; no reuse across organisations. | Chapter 3 §5; pre-readout checklist | ✅ |
 
+## Round 2 findings and fixes
+
+| # | Finding (summary) | Priority | Fix | Status |
+| --- | --- | --- | --- | --- |
+| R2-1 | Fail-closed CSV validation incomplete: duplicate headers collapsed by `DictReader`; rows with extra or missing fields silently accepted; unexpected headers accepted | High | The CSV reader is rewritten on `csv.reader`. Each file must have **exactly** its documented column set (any order); duplicate, missing or unexpected columns are errors. Every row must have exactly the header's field count; blank lines are skipped. The same rules apply to the new evidence log. | ✅ |
+| R2-2 | Confidence H could not prove independent evidence: type codes (A + T) show two evidence *types*, not two independent sources | High | Adopted the reviewer's preferred option. Scores now cite **evidence-log ids** (`evidence_refs`). Each record has a source type and an **origin** (the system, document or group of people it comes from). H requires **two records from different origins, at least one objective**; M requires one objective record or an interview; L means perception only. Cited ids must exist and belong to the same unit or `All`. New blank template: `templates/evidence-log.csv`. Limitation: the tool checks *declared* origins; true independence is assessor judgement, checked in calibration. | ✅ |
+| R2-3 | Unit names could break or inject into the Markdown heatmap | Medium | Unit names are validated: letters (any script), digits, spaces and `. , & ( ) / ' -`, up to 60 characters. A pipe, line break, Markdown markup or control character is rejected. | ✅ |
+
+**Migration check:** the ExampleCo workbook and the smoke fixture were converted to evidence ids with an evidence log. Both heatmaps came out **identical** to the round-1 outputs (only a warning's wording changed from "row" to "workbook line"). The contract change did not alter any score.
+
 ## Issues the new checks found in our own material
 
 | Issue | Found by | Fix |
@@ -30,6 +40,18 @@
 
 ## Validation performed
 
+**Round 2 (this commit), run in the authoring environment:**
+- `python3 -m unittest discover -s docs/ai-native-engineering-transformation/tools/tests`: **53 tests pass**. New regression tests:
+  - duplicate header (workbook and evidence log), unexpected extra column, row with an extra field, row with a missing field, empty evidence log;
+  - unknown evidence id, evidence from another unit, duplicate evidence id, invalid source type, formula injection in the evidence log;
+  - two records from the same origin cannot give H; two artefacts from different origins can; a single objective record gives at most M; perception only gives L; an interview alone gives M but is still capped;
+  - unit names with a pipe, a line break or Markdown are rejected; names in other scripts are accepted;
+  - free column order; the evidence-log template has exactly the documented columns;
+  - the CLI exits 2 with no output file for a missing row, a duplicate header, an extra field and a pipe in a unit name.
+- `tools/build_assessment.py --check` passes; internal links: 0 broken.
+- The CI result for this commit is reported in the review thread once GitHub Actions completes.
+
+**Round 1 (`a3261eb`):**
 - `python3 -m unittest discover -s docs/ai-native-engineering-transformation/tools/tests`: **34 tests pass**. They cover:
   - every failure case in finding 1 (blank score, missing row, duplicate row, invalid and over-claimed confidence, N/A without a reason and with a score, unknown ID, edited metadata, missing header, placeholder unit, formula injection, unknown source, CLI exit 2 with no output file);
   - the scoring rules (cap, survey not objective, gate, minimum, lowest confidence, no overall score);
@@ -47,8 +69,9 @@
 2. **The evidence threshold is deliberately strict.** Interview-only evidence cannot establish L3 or higher. This may understate maturity where artefacts are hard to access, such as client-owned systems. The data quality field and the narrative report should explain such cases.
 3. **The critical sub-capability set (D2.2, D2.3, D2.4, D6.3) and the threshold (L2) are judgement calls.** Review them after the first engagements.
 4. **The 30-day retention default** is a planning default, not legal advice. Align it with each organisation's policy and contracts.
-5. **The scorer checks consistency, not truth.** It cannot verify that evidence recorded as A was actually seen. Calibration and the evidence log are the controls.
+5. **The scorer checks consistency, not truth.** It cannot verify that evidence recorded as A was actually seen, or that two declared origins are truly independent. Calibration and the evidence log are the controls.
 6. **EU AI Act dates** remain pending a primary-source check (claim register C-09), before Book 01.
+7. **Reviewer's environment.** The round-2 review was a source-level review; the reviewer did not execute the test suite. Test results above come from the authoring environment and CI.
 
 ## Next
 

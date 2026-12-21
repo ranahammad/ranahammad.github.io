@@ -1,6 +1,6 @@
 # Evidence Collection Checklist
 
-Use this list to gather objective evidence for the assessment. Each item is tagged with the sub-capabilities it supports. In the scoring workbook, record the evidence source code: **A** artefact review, **T** telemetry, **I** interview, **S** survey, **SA** self-assessment.
+Use this list to gather objective evidence for the assessment. Each item is tagged with the sub-capabilities it supports. Record every piece of evidence as a row in the [evidence log](evidence-log.csv), with its source type (**A** artefact review, **T** telemetry, **I** interview, **S** survey, **SA** self-assessment) and its **origin**: the system, document or group of people it comes from. The scoring workbook cites these ids. Confidence depends on how many *independent origins* support a score ([how to fill both files](SCORING_WORKBOOK.md)).
 
 > **Access and confidentiality:** request only what is needed. Do not copy client code or confidential data out of the organisation's systems. Record *what you observed* (for example "branch protection requires 1 reviewer on 9 of 12 repos"), not the contents. Where telemetry is client-owned and unavailable, mark data quality "None". Missing access is not a low score.
 

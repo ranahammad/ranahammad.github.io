@@ -1,0 +1,16 @@
+evidence_id,unit,source_type,origin,observation,date,collected_by
+EV-ALL-A1,All,A,AI policy and tool catalogue documents,"Draft AI policy v0.3, unpublished; no approved tool catalogue",2027-01-12,Lead assessor
+EV-ALL-A2,All,A,Client contract sample,"6 client contracts sampled: 4 silent on AI use, 2 restrict external tools; no constraints register",2027-01-12,Lead assessor
+EV-PE-I1,Product engineering,I,Product engineering engineering leaders,Interviews with engineering leaders and tech leads,2027-01-12,Lead assessor
+EV-PE-A1,Product engineering,A,Product engineering repositories and CI,Repository and CI configuration review of sampled repositories,2027-01-12,Lead assessor
+EV-PE-SA1,Product engineering,SA,Product engineering leadership questionnaire,Organisation and leadership questionnaire responses,2027-01-12,Lead assessor
+EV-PE-S1,Product engineering,S,Product engineering engineer survey,Anonymous engineer survey aggregates (group of 5 or more),2027-01-12,Lead assessor
+EV-CD-I1,Client delivery,I,Client delivery engineering leaders,Interviews with engineering leaders and tech leads,2027-01-12,Lead assessor
+EV-CD-A1,Client delivery,A,Client delivery repositories and CI,Repository and CI configuration review of sampled repositories,2027-01-12,Lead assessor
+EV-CD-SA1,Client delivery,SA,Client delivery leadership questionnaire,Organisation and leadership questionnaire responses,2027-01-12,Lead assessor
+EV-CD-S1,Client delivery,S,Client delivery engineer survey,Anonymous engineer survey aggregates (group of 5 or more),2027-01-12,Lead assessor
+EV-PT-I1,Platform team,I,Platform team engineering leaders,Interviews with engineering leaders and tech leads,2027-01-12,Lead assessor
+EV-PT-A1,Platform team,A,Platform team repositories and CI,Repository and CI configuration review of sampled repositories,2027-01-12,Lead assessor
+EV-PT-SA1,Platform team,SA,Platform team leadership questionnaire,Organisation and leadership questionnaire responses,2027-01-12,Lead assessor
+EV-PT-S1,Platform team,S,Platform team engineer survey,Anonymous engineer survey aggregates (group of 5 or more),2027-01-12,Lead assessor
+EV-PT-T1,Platform team,T,Platform pipeline analytics,"Pipeline telemetry: self-service deploys, CI feedback time",2027-01-12,Lead assessor

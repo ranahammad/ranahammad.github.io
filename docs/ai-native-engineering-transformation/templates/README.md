@@ -7,7 +7,7 @@ Reusable, public-safe working templates. Copy them into a private engagement fol
 | [AI_MATURITY_ASSESSMENT.md](AI_MATURITY_ASSESSMENT.md) | Assessment questionnaire and engineer survey (generated) | ✅ |
 | [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md) | Assessment interviews by role group | ✅ |
 | [EVIDENCE_CHECKLIST.md](EVIDENCE_CHECKLIST.md) | Objective evidence collection | ✅ |
-| [scoring-workbook.csv](scoring-workbook.csv) + [SCORING_WORKBOOK.md](SCORING_WORKBOOK.md) | Scoring and heatmap | ✅ |
+| [scoring-workbook.csv](scoring-workbook.csv) + [evidence-log.csv](evidence-log.csv) + [SCORING_WORKBOOK.md](SCORING_WORKBOOK.md) | Scoring, evidence records and heatmap | ✅ |
 | [FINDINGS_REPORT.md](FINDINGS_REPORT.md) | Assessment report | ✅ |
 | [PRIORITISATION_MATRIX.md](PRIORITISATION_MATRIX.md) | Gap prioritisation and transformation backlog | ✅ |
 | [PILOT_CHARTER.md](PILOT_CHARTER.md) | Defining and approving pilots | ✅ |

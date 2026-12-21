@@ -48,7 +48,7 @@ flowchart LR
 
 - Follow the [evidence checklist](../../../templates/EVIDENCE_CHECKLIST.md) and [interview guide](../../../templates/INTERVIEW_GUIDE.md).
 - **Triangulate:** for each sub-capability, aim for one self-reported source (questionnaire or interview) plus one objective source (artefact or telemetry).
-- Keep an **evidence log**: ID, sub-capability, source type, what was observed, date, who showed it.
+- Keep an **evidence log** ([template](../../../templates/evidence-log.csv)): one row per evidence record with id, unit (or `All`), source type, **origin** (the system, document or group of people it comes from), observation, date and collector. The workbook cites these ids, and confidence depends on how many *independent origins* support a score ([chapter 1, section 5.2](01-assessment-model.md#52-evidence-and-confidence)).
 - Record disagreements, for example leadership says "every PR gets AI review" but repository settings show it on 3 of 12 repos. **These gaps are findings.**
 
 ### 3.3 Score and calibrate
@@ -56,7 +56,7 @@ flowchart LR
 1. The lead assessor scores every sub-capability per unit using the [rubric](02-scoring-rubric.md).
 2. The second assessor scores a sample blind.
 3. In the **calibration session**, discuss every difference of 1 level or more and agree a score, recording the rationale. If differences exceed 1 level on more than 20% of the sample, revisit the anchors and rescore.
-4. Run `python3 tools/score_assessment.py <workbook.csv> --out heatmap.md`. Fix any data issues it reports.
+4. Run `python3 tools/score_assessment.py <workbook.csv> --evidence <evidence-log.csv> --out heatmap.md`. If it reports errors, fix them all; it produces no heatmap until both files are valid.
 
 ### 3.4 Gap analysis
 

@@ -1,44 +1,48 @@
 #!/usr/bin/env python3
-"""Validate a filled scoring workbook and produce a maturity heatmap (Markdown).
+"""Validate a filled scoring workbook against its evidence log and produce a maturity heatmap (Markdown).
 
 Usage:
-    python3 score_assessment.py <filled-workbook.csv> [--out heatmap.md]
+    python3 score_assessment.py <workbook.csv> --evidence <evidence-log.csv> [--out heatmap.md]
 
-The tool FAILS CLOSED: if the workbook has any validation error it prints the
-errors, writes no heatmap and exits with status 2. A partial or inconsistent
-workbook never produces a plausible-looking heatmap.
+The tool FAILS CLOSED: if either file has any validation error it prints every error,
+writes no heatmap and exits with status 2.
 
 Scoring contract (Book 02, chapter 1, section 5; constants in assessment_model.py):
 
-  Evidence sources: A artefact review and T telemetry are OBJECTIVE; I interview is
-  CORROBORATING; S anonymous survey and SA self-assessment are PERCEPTION.
+  Files. Both CSVs must have EXACTLY the documented columns (any order, no duplicates,
+  no extras), and every row must have exactly as many fields as the header.
+  Comma, semicolon or tab separated; an optional UTF-8 byte-order mark is accepted.
 
-  Maximum confidence the sources allow:
-    H  at least one objective source AND at least two distinct sources
-    M  at least one objective source, OR an interview
-    L  perception only (S and/or SA)
-  Claiming higher confidence than the sources allow is a validation error.
+  Evidence. Each applicable row cites evidence records by id (evidence_refs). Each record
+  in the evidence log has a source type and an ORIGIN: the system, document or group of
+  people it comes from. Records that share an origin are not independent.
+    A artefact review, T telemetry ............ objective
+    I interview ............................... corroborating
+    S anonymous survey, SA self-assessment .... perception
 
-  Evidence threshold: a score of 3 or more needs at least one objective source.
+  Maximum confidence the cited records allow:
+    H  at least two records from DIFFERENT origins, at least one of them objective
+    M  at least one objective record, OR at least one interview record
+    L  perception records only
+  Claiming higher confidence than the records allow is a validation error.
+
+  Evidence threshold: a score of 3 or more needs at least one objective record.
   Otherwise the row is UNSUPPORTED and its dimension is capped at L2 for that unit.
 
-  Dimension level = median of applicable sub-capability scores, rounded DOWN.
-  It is a descriptive summary, never permission to enable higher-risk autonomy.
-  The heatmap always shows the minimum sub-capability level beside it.
-
+  Dimension level = median of applicable sub-capability scores, rounded DOWN: a
+  descriptive summary, never permission to enable higher-risk autonomy. The heatmap
+  always shows the minimum sub-capability level beside it.
   Weak link: a sub-capability 2 or more levels below the dimension level, or at L1.
-  Pilot gate: a CRITICAL sub-capability (assessment_model.CRITICAL_SUBS) scored at or
-  below CRITICAL_THRESHOLD blocks pilots in that unit that touch the scope named,
-  whatever the dimension median.
-
-  All rows of a dimension marked N/A: the cell shows N/A. There are no unscored
-  cells: an applicable row without a score is a validation error.
+  Pilot gate: a CRITICAL sub-capability (assessment_model.CRITICAL_SUBS) at or below
+  CRITICAL_THRESHOLD blocks the named pilot scope in that unit, whatever the median.
+  N/A requires a reason; an applicable row without a score is an error, never N/A.
   No overall blended score is produced, by design.
 """
 import argparse
 import csv
 import io
 import math
+import re
 import statistics
 import sys
 from collections import OrderedDict
@@ -48,8 +52,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import assessment_model as m  # noqa: E402
 
 LEVEL_ICON = {1: "🟥 L1", 2: "🟧 L2", 3: "🟨 L3", 4: "🟩 L4", 5: "🟦 L5"}
-FREE_TEXT = ("unit", "na_reason", "key_evidence", "notes")
 FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
+# Unit names appear in the Markdown heatmap: letters (any script), digits, spaces and . , & ( ) / ' -
+UNIT_RE = re.compile(r"^[^\W_][\w .,&()/'\-]{0,59}$", re.UNICODE)
+EVIDENCE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ALL_UNITS = "All"
 
 
 class WorkbookError(Exception):
@@ -65,83 +73,144 @@ def expected_subs():
     return out
 
 
-def read_workbook(text):
-    """Parse CSV text (comma, semicolon or tab separated; optional UTF-8 BOM)."""
+def read_csv(text, columns, label):
+    """Strictly parse CSV text against an exact column set. Returns (rows, errors).
+
+    rows: list of (line_number, dict). Fully blank lines are skipped.
+    """
+    errors = []
     text = text.lstrip("\ufeff")
-    first = text.splitlines()[0] if text.strip() else ""
-    delim = max([",", ";", "\t"], key=first.count) if first else ","
-    reader = csv.DictReader(io.StringIO(text), delimiter=delim)
-    headers = [h.strip() for h in (reader.fieldnames or [])]
+    lines = text.splitlines()
+    if not lines or not lines[0].strip():
+        return [], [f"{label}: the file is empty or has no header row"]
+    first = lines[0]
+    delim = max([",", ";", "\t"], key=first.count)
+    reader = csv.reader(io.StringIO(text), delimiter=delim)
+    header = [h.strip() for h in next(reader)]
+    dupes = sorted({h for h in header if header.count(h) > 1})
+    if dupes:
+        errors.append(f"{label}: duplicate column(s): {', '.join(dupes)}")
+    missing = [c for c in columns if c not in header]
+    if missing:
+        errors.append(f"{label}: missing required column(s): {', '.join(missing)}")
+    extra = [h for h in header if h not in columns]
+    if extra:
+        errors.append(f"{label}: unexpected column(s): {', '.join(extra or ['(blank)'])}. "
+                      "Only the documented columns are accepted")
+    if errors:
+        return [], errors
     rows = []
-    for raw in reader:
-        rows.append({(k or "").strip(): (v if isinstance(v, str) else "").strip() for k, v in raw.items()})
-    return headers, rows
+    for fields in reader:
+        line = reader.line_num
+        if not fields or all(not f.strip() for f in fields):
+            continue
+        if len(fields) != len(header):
+            errors.append(f"{label} line {line}: {len(fields)} fields, expected {len(header)} "
+                          "(a stray delimiter or a missing value)")
+            continue
+        rows.append((line, {h: f.strip() for h, f in zip(header, fields)}))
+    if not rows and not errors:
+        errors.append(f"{label}: no data rows")
+    return rows, errors
 
 
-def parse_sources(value):
-    parts = [p.strip().upper() for p in value.replace(";", ",").split(",") if p.strip()]
-    return parts
+def split_list(value):
+    return [p.strip() for p in re.split(r"[;,]", value) if p.strip()]
 
 
-def allowed_confidence(sources):
-    kinds = {m.EVIDENCE_SOURCES[s] for s in sources}
-    if "objective" in kinds and len(set(sources)) >= 2:
+def check_formula(label, line, row, cols, errors):
+    for col in cols:
+        if row.get(col, "").startswith(FORMULA_START):
+            errors.append(f"{label} line {line}: column '{col}' starts with a formula character "
+                          "(= + - @); rephrase it or start it with an apostrophe")
+
+
+def check_unit(label, line, unit, errors, allow_all=False):
+    if allow_all and unit == ALL_UNITS:
+        return True
+    if not unit or unit == "<unit>":
+        errors.append(f"{label} line {line}: unit name is blank or still the placeholder")
+        return False
+    if not UNIT_RE.match(unit):
+        errors.append(f"{label} line {line}: unit name '{unit[:40]}' may only contain letters, digits, spaces "
+                      "and . , & ( ) / ' - (max 60 characters); no | or line breaks")
+        return False
+    return True
+
+
+def validate_evidence(rows):
+    errors, log = [], {}
+    for line, r in rows:
+        eid = r["evidence_id"]
+        check_formula("evidence log", line, r, ("unit", "origin", "observation", "collected_by"), errors)
+        if not EVIDENCE_ID_RE.match(eid):
+            errors.append(f"evidence log line {line}: invalid evidence_id '{eid[:32]}'")
+            continue
+        if eid in log:
+            errors.append(f"evidence log line {line}: duplicate evidence_id {eid}")
+            continue
+        check_unit("evidence log", line, r["unit"], errors, allow_all=True)
+        st = r["source_type"].upper()
+        if st not in m.EVIDENCE_SOURCES:
+            errors.append(f"evidence log line {line} ({eid}): source_type must be A, T, I, S or SA")
+        if not r["origin"]:
+            errors.append(f"evidence log line {line} ({eid}): origin is required")
+        if not r["observation"]:
+            errors.append(f"evidence log line {line} ({eid}): observation is required")
+        if not DATE_RE.match(r["date"]):
+            errors.append(f"evidence log line {line} ({eid}): date must be YYYY-MM-DD")
+        log[eid] = {"unit": r["unit"], "type": st, "origin": r["origin"].strip().lower()}
+    return log, errors
+
+
+def allowed_confidence(records):
+    kinds = [m.EVIDENCE_SOURCES.get(r["type"]) for r in records]
+    origins = {r["origin"] for r in records}
+    if "objective" in kinds and len(origins) >= 2:
         return "H"
-    if "objective" in kinds or "I" in sources:
+    if "objective" in kinds or any(r["type"] == "I" for r in records):
         return "M"
     return "L"
 
 
-def validate(headers, rows):
-    """Return (errors, warnings). Errors are fatal."""
-    errors, warnings = [], []
-    missing = [c for c in m.WORKBOOK_COLUMNS if c not in headers]
-    if missing:
-        errors.append(f"Missing required columns: {', '.join(missing)}")
-        return errors, warnings
-    if not rows:
-        errors.append("The workbook has no rows")
-        return errors, warnings
-
+def validate(rows, log):
+    """rows: list of (line, dict). Returns (errors, warnings, scored_rows)."""
+    errors, warnings, scored = [], [], []
     exp = expected_subs()
-    seen = {}
-    units = OrderedDict()
-    for i, r in enumerate(rows, start=2):
-        where = f"row {i}"
+    seen, units = {}, OrderedDict()
+    for line, r in rows:
+        where = f"workbook line {line}"
         unit, sid = r["unit"], r["sub_id"]
-        if not unit or unit == "<unit>":
-            errors.append(f"{where}: unit name is blank or still the placeholder")
-        else:
+        check_formula("workbook", line, r, ("unit", "na_reason", "key_evidence", "notes"), errors)
+        unit_ok = check_unit("workbook", line, unit, errors)
+        if unit_ok:
             units.setdefault(unit, set())
-        for col in FREE_TEXT:
-            if r[col].startswith(FORMULA_START):
-                errors.append(f"{where}: column '{col}' starts with a formula character "
-                              "(= + - @); rephrase it or start it with an apostrophe")
         if sid not in exp:
-            errors.append(f"{where}: unknown sub-capability id '{sid}'")
+            errors.append(f"{where}: unknown sub-capability id '{sid[:20]}'")
             continue
-        where = f"row {i} ({unit or '?'} {sid})"
+        where = f"workbook line {line} ({unit if unit_ok else '?'} {sid})"
         did, dname, sname, dora, nist = exp[sid]
         if (r["dimension_id"], r["dimension"], r["sub_capability"]) != (did, dname, sname):
-            errors.append(f"{where}: dimension or sub-capability text does not match the model; do not edit pre-filled columns")
+            errors.append(f"{where}: dimension or sub-capability text does not match the model; "
+                          "do not edit pre-filled columns")
         if (r["dora_capabilities"], r["nist_functions"]) != (dora, nist):
             warnings.append(f"{where}: crosswalk columns differ from the model (ignored)")
         key = (unit, sid)
         if key in seen:
-            errors.append(f"{where}: duplicate row (first seen at row {seen[key]})")
+            errors.append(f"{where}: duplicate row (first seen at line {seen[key]})")
             continue
-        seen[key] = i
-        if unit and unit != "<unit>":
+        seen[key] = line
+        if unit_ok:
             units[unit].add(sid)
 
         app = r["applicable"].upper()
         score_txt, conf, dq = r["score_1_to_5"], r["evidence_confidence"].upper(), r["data_quality"]
-        sources = parse_sources(r["evidence_sources"])
+        refs = split_list(r["evidence_refs"])
         if app == "N":
             if not r["na_reason"]:
                 errors.append(f"{where}: N/A without a reason")
-            if score_txt or sources or conf or dq:
-                errors.append(f"{where}: N/A row must leave score, evidence sources, confidence and data quality blank")
+            if score_txt or refs or conf or dq:
+                errors.append(f"{where}: N/A row must leave score, evidence refs, confidence and data quality blank")
             continue
         if app != "Y":
             errors.append(f"{where}: applicable must be Y or N")
@@ -156,60 +225,65 @@ def validate(headers, rows):
         except ValueError:
             errors.append(f"{where}: score must be a whole number from 1 to 5")
             continue
-        if not sources:
-            errors.append(f"{where}: evidence_sources is required")
+        if not refs:
+            errors.append(f"{where}: evidence_refs is required (ids from the evidence log)")
             continue
-        bad = [s for s in sources if s not in m.EVIDENCE_SOURCES]
-        if bad:
-            errors.append(f"{where}: unknown evidence source(s) {', '.join(bad)}; use A, T, I, S, SA")
+        if len(refs) != len(set(refs)):
+            errors.append(f"{where}: an evidence id is cited twice")
+        unknown = [e for e in refs if e not in log]
+        if unknown:
+            errors.append(f"{where}: evidence id(s) not in the evidence log: {', '.join(unknown)}")
             continue
-        if len(sources) != len(set(sources)):
-            errors.append(f"{where}: an evidence source is listed twice")
+        wrong_unit = [e for e in refs if log[e]["unit"] not in (unit, ALL_UNITS)]
+        if wrong_unit:
+            errors.append(f"{where}: evidence id(s) belong to another unit: {', '.join(wrong_unit)}")
+            continue
         if conf not in m.CONFIDENCE:
             errors.append(f"{where}: evidence_confidence must be H, M or L")
             continue
         if dq not in m.DATA_QUALITY:
             errors.append(f"{where}: data_quality must be Good, Partial, Poor or None")
-        allowed = allowed_confidence(sources)
+        records = [log[e] for e in set(refs)]
+        allowed = allowed_confidence(records)
         if m.CONFIDENCE.index(conf) > m.CONFIDENCE.index(allowed):
-            errors.append(f"{where}: confidence {conf} is higher than the sources {','.join(sources)} allow (max {allowed})")
-        r["_score"], r["_conf"], r["_sources"] = score, conf, sources
-        objective = any(m.EVIDENCE_SOURCES[s] == "objective" for s in sources)
-        r["_unsupported"] = score >= 3 and not objective
+            errors.append(f"{where}: confidence {conf} is higher than the cited evidence allows (max {allowed}); "
+                          "H needs two records from different origins, at least one objective")
+        objective = any(m.EVIDENCE_SOURCES[x["type"]] == "objective" for x in records)
+        scored.append({"unit": unit, "dimension_id": did, "sub_id": sid, "score": score, "conf": conf,
+                       "unsupported": score >= 3 and not objective})
         if score >= 3 and conf == "L":
             warnings.append(f"{where}: score {score} rests on low-confidence evidence")
-
     for unit, got in units.items():
         missing_ids = [s for s in exp if s not in got]
         if missing_ids:
-            errors.append(f"unit '{unit}': missing rows for {', '.join(missing_ids)}")
-    return errors, warnings
+            errors.append(f"workbook unit '{unit}': missing rows for {', '.join(missing_ids)}")
+    return errors, warnings, scored, list(units)
 
 
-def summarise(rows):
-    units = list(OrderedDict.fromkeys(r["unit"] for r in rows))
+def summarise(units, scored):
     dims = [(d["id"], d["name"]) for d in m.DIMENSIONS]
     cell, gates = {}, {u: [] for u in units}
-    for r in rows:
-        if r["sub_id"] in m.CRITICAL_SUBS and "_score" in r and r["_score"] <= m.CRITICAL_THRESHOLD:
-            gates[r["unit"]].append((r["sub_id"], r["_score"], m.CRITICAL_SUBS[r["sub_id"]]))
+    for r in scored:
+        if r["sub_id"] in m.CRITICAL_SUBS and r["score"] <= m.CRITICAL_THRESHOLD:
+            gates[r["unit"]].append((r["sub_id"], r["score"], m.CRITICAL_SUBS[r["sub_id"]]))
     for u in units:
         for did, _ in dims:
-            app = [r for r in rows if r["unit"] == u and r["dimension_id"] == did and "_score" in r]
+            app = [r for r in scored if r["unit"] == u and r["dimension_id"] == did]
             if not app:
                 cell[(u, did)] = {"na": True}
                 continue
-            scores = [r["_score"] for r in app]
+            scores = [r["score"] for r in app]
             level = math.floor(statistics.median(scores))
-            unsupported = [r["sub_id"] for r in app if r["_unsupported"]]
+            unsupported = [r["sub_id"] for r in app if r["unsupported"]]
             if unsupported:
                 level = min(level, 2)
-            weak = [r["sub_id"] for r in app if r["_score"] <= level - 2 or r["_score"] == 1]
-            conf = min((r["_conf"] for r in app), key=m.CONFIDENCE.index)
-            blockers = [r["sub_id"] for r in app if r["sub_id"] in m.CRITICAL_SUBS and r["_score"] <= m.CRITICAL_THRESHOLD]
+            weak = [r["sub_id"] for r in app if r["score"] <= level - 2 or r["score"] == 1]
+            conf = min((r["conf"] for r in app), key=m.CONFIDENCE.index)
+            blockers = [r["sub_id"] for r in app
+                        if r["sub_id"] in m.CRITICAL_SUBS and r["score"] <= m.CRITICAL_THRESHOLD]
             cell[(u, did)] = {"level": level, "min": min(scores), "conf": conf, "weak": weak,
                               "unsupported": unsupported, "blockers": blockers}
-    return units, dims, cell, gates
+    return dims, cell, gates
 
 
 def render(units, dims, cell, gates, warnings):
@@ -268,24 +342,32 @@ def render(units, dims, cell, gates, warnings):
     return "\n".join(out) + "\n"
 
 
-def score_text(text):
-    """Return (markdown, warnings). Raise WorkbookError with all errors if invalid."""
-    headers, rows = read_workbook(text)
-    errors, warnings = validate(headers, rows)
+def score_text(workbook_text, evidence_text):
+    """Return (markdown, warnings). Raise WorkbookError listing every error if anything is invalid."""
+    ev_rows, ev_err = read_csv(evidence_text, m.EVIDENCE_LOG_COLUMNS, "evidence log")
+    wb_rows, wb_err = read_csv(workbook_text, m.WORKBOOK_COLUMNS, "workbook")
+    errors = ev_err + wb_err
+    log, log_err = validate_evidence(ev_rows)
+    errors += log_err
+    warnings, scored, units = [], [], []
+    if not wb_err:
+        v_err, warnings, scored, units = validate(wb_rows, log)
+        errors += v_err
     if errors:
         raise WorkbookError("\n".join(errors))
-    units, dims, cell, gates = summarise(rows)
+    dims, cell, gates = summarise(units, scored)
     return render(units, dims, cell, gates, warnings), warnings
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description="Validate a scoring workbook and produce the maturity heatmap.")
     ap.add_argument("workbook")
+    ap.add_argument("--evidence", required=True, help="evidence log CSV cited by evidence_refs")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
-    text = Path(a.workbook).read_text(encoding="utf-8-sig")
     try:
-        md, warnings = score_text(text)
+        md, warnings = score_text(Path(a.workbook).read_text(encoding="utf-8-sig"),
+                                  Path(a.evidence).read_text(encoding="utf-8-sig"))
     except WorkbookError as e:
         lines = str(e).splitlines()
         print(f"Workbook is not valid ({len(lines)} error(s)). No heatmap was produced.", file=sys.stderr)
