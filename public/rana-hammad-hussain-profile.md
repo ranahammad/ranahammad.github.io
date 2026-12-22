@@ -232,10 +232,6 @@ More recommendations: https://ranahammad.me/recommendations/
 - Gold Medal (University of the Punjab (PUCIT))
 - Certificate of Merit (University of the Punjab (PUCIT) · Nov 2007)
 
-### In progress
-
-- Project Management Professional (PMP) (Project Management Institute (PMI) · Preparation underway)
-
 ### Practical professional development
 
 - **Agentic AI engineering:** Designing agents that take real engineering work, from ticket to pull request, with tests and documentation.

@@ -164,7 +164,7 @@ All content lives in typed modules in `data/`; pages and components only read fr
 | `data/case-studies.ts` | Case studies. Each follows the same nine-part structure (`caseStudySections`); `featuredSlugs` picks the home-page four |
 | `data/recommendations.ts` | LinkedIn recommendations imported from the LinkedIn export (`Recommendations_Received.csv`), visible ones only, text unchanged |
 | `data/projects.ts` | Personal projects for the AI Engineering and home pages. Only `published: true` projects appear (with their GitHub link); keep `false` while a repo is private |
-| `data/certifications.ts` | Credentials grouped by type; empty groups (such as "In progress") are hidden |
+| `data/certifications.ts` | Credentials grouped by type; empty groups and groups marked `hidden` (such as "In progress") are left off the site |
 | `data/expertise.ts` | Expertise groups on the Experience page |
 
 **Refreshing recommendations:** export your data from LinkedIn (Settings → Data privacy → Get a copy of your data → Recommendations), then regenerate `data/recommendations.ts` from the new CSV. Keep `categories`, `featured` and `relationship` edits by hand, and leave out the 2008 recommendation from Rana Omer Hussain (hidden on purpose).

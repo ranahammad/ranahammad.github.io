@@ -42,6 +42,8 @@ export type CredentialGroup = {
   title: string;
   summary: string;
   items: Credential[];
+  /** Keep the group in the data but leave it off the site and the profile. */
+  hidden?: boolean;
 };
 
 export const credentialGroups: CredentialGroup[] = [
@@ -199,6 +201,7 @@ export const credentialGroups: CredentialGroup[] = [
   {
     id: "in-progress",
     title: "In progress",
+    hidden: true,
     summary: "Credentials I'm preparing for. Not yet awarded.",
     items: [
       {
@@ -245,4 +248,4 @@ export const developmentAreas: DevelopmentArea[] = [
 ];
 
 /** Groups with at least one item, in display order. */
-export const visibleCredentialGroups = credentialGroups.filter((g) => g.items.length > 0);
+export const visibleCredentialGroups = credentialGroups.filter((g) => !g.hidden && g.items.length > 0);

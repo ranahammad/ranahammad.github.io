@@ -74,6 +74,15 @@ export function ChevronDownIcon({ className = "size-4" }: IconProps) {
   );
 }
 
+export function AwardIcon({ className = "size-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <circle cx="12" cy="9" r="6" />
+      <path d="m8.5 13.9-1.5 7.1 5-3 5 3-1.5-7.1" />
+    </svg>
+  );
+}
+
 export function ShareIcon({ className = "size-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>

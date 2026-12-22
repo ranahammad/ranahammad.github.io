@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { contact, site } from "@/data/site";
 import { Container } from "./container";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
+import { AwardIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
 export function SiteFooter() {
   return (
@@ -24,6 +25,11 @@ export function SiteFooter() {
             <a href={contact.github} aria-label="GitHub" rel="me noopener" target="_blank" className="grid size-11 place-items-center rounded-md hover:text-foreground">
               <GitHubIcon />
             </a>
+          </li>
+          <li>
+            <Link href="/certifications/" aria-label="Certifications" title="Certifications" className="grid size-11 place-items-center rounded-md hover:text-foreground">
+              <AwardIcon />
+            </Link>
           </li>
         </ul>
       </Container>

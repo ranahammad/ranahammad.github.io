@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 const title = "Certifications";
 const description =
-  "Certifications, leadership development, technical training and awards for Rana Hammad Hussain, plus credentials in progress and ongoing AI engineering practice.";
+  "Certifications, leadership development, technical training and awards for Rana Hammad Hussain, plus ongoing AI engineering practice.";
 
 export const metadata = pageMetadata({ title, description, path: "/certifications/", image: "/og/certifications.png" });
 
@@ -86,7 +86,7 @@ export default function CertificationsPage() {
       <PageHeader
         eyebrow="Certifications"
         title="Learning, credentials and honours"
-        intro="Completed credentials first, then what I'm working towards. Most of what I know comes from the work itself; this page is the formal record."
+        intro="Most of what I know comes from the work itself; this page is the formal record."
       >
         <nav aria-label="Categories" className="mt-8">
           <ul className="flex flex-wrap gap-2">
