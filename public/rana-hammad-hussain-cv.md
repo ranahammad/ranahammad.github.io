@@ -123,5 +123,4 @@ CGPA 3.85 / 4.0 · Gold Medal, Governor of Punjab · Certificate of Merit for Ac
 ## Certifications
 
 **Scrum Alliance (2020, to be renewed):** Advanced Certified ScrumMaster (A-CSM), Certified ScrumMaster (CSM), Certified Scrum Product Owner (CSPO)  
-**ICAgile:** ICAgile Certified Professional (ICP)  
-**In progress:** Project Management Professional (PMP), PMI: preparation underway
+**ICAgile:** ICAgile Certified Professional (ICP)

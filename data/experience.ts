@@ -140,5 +140,5 @@ export const certifications = [
   "ICAgile Certified Professional (ICP)",
 ];
 
-/** Credentials being prepared for: not awarded. Keep in step with the "In progress" group in certifications.ts. */
-export const certificationsInProgress = ["Project Management Professional (PMP), PMI · preparation underway"];
+/** Credentials being prepared for: not awarded. Empty for now (PMP is kept off the public site); keep in step with the "In progress" group in certifications.ts. */
+export const certificationsInProgress: string[] = [];
