@@ -1,0 +1,245 @@
+# Research Library
+
+Verified sources that the playbook relies on. Each entry records what the source is, why it matters, how the playbook uses it, and when it was last checked.
+
+**Last verification:** 18 December 2026 for R1–R19; 20 December 2026 for R20–R21.
+
+**What "verified" means here:** the page was opened, or its content was confirmed through search results, on the date shown. It does **not** mean a full audit of every claim in each source, and **legal interpretations have not been reviewed by counsel.** A formal link-by-link and legal audit is pending; it will be recorded in `reviews/RESEARCH_VALIDATION.md` at the final quality gate. Quantified claims are tracked in the [Claim register](CLAIM_REGISTER.md).
+
+## Evidence classes
+
+Every claim in the playbook belongs to one of these classes. Documents label the class wherever it is not obvious.
+
+| Class | Meaning | Example |
+| --- | --- | --- |
+| **E1 Established** | Widely adopted practice or published standard with a stable body of evidence | DORA delivery metrics, ISO/IEC 42001, NIST AI RMF |
+| **E2 Emerging** | Practice in growing use with early evidence, still changing | Agentic coding workflows, MCP-based tool integration, spec-driven development |
+| **E3 Recommended** | The author's recommended approach, built on E1 and E2 sources | Pilot-before-scale gates, human sign-off for sensitive changes |
+| **E4 Experimental** | Ideas worth testing, with little or no evidence yet | Fully autonomous ticket-to-merge for non-trivial changes |
+| **E5 Author-proposed** | Frameworks created for this playbook. They are not industry standards. | The five-level maturity model, the eight pillars, the transformation lifecycle |
+
+## Core research on AI and software delivery
+
+### R1. DORA: State of AI-assisted Software Development (2025)
+
+- **URL:** <https://dora.dev/research/2025/dora-report/> (report page, re-checked 21 Dec 2026); <https://dora.dev/dora-report-2025/> (full PDF: <https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf>)
+- **What it is:** Google Cloud's DORA research programme. The 2025 survey covered nearly 5,000 technology professionals and was conducted June–July 2025.
+- **Key findings used here:**
+  - AI acts as an amplifier: it strengthens what already works in an organisation and makes existing dysfunction worse.
+  - AI adoption among respondents reached about 90%.
+  - AI adoption now correlates with higher delivery throughput, but also with higher delivery instability.
+  - Trust in AI-generated output remains limited.
+  - The report introduces the DORA AI Capabilities Model: seven foundational capabilities. They include a clear AI policy or stance, a healthy data ecosystem and a user-centric focus. See the report for the full list and definitions.
+- **Why it matters:** This is the strongest large-sample evidence that tools alone do not produce results. It is the main justification for treating AI adoption as organisational transformation rather than tool rollout.
+- **Used in:** Executive overview, framework principles, Book 02 (assessment), Book 06 (measurement).
+- **Evidence class:** E1 for the metrics; E2 for the AI findings, which are survey-based and correlational.
+- **Last checked:** 18 Dec 2026.
+
+### R2. DORA AI Capabilities Model (companion report, December 2025)
+
+- **URL:** <https://dora.dev/ai/capabilities-model/>
+- **What it is:** A companion guide to R1 with implementation strategies and measurement approaches for the seven capabilities. It is a set of capabilities that amplify AI outcomes, **not a maturity scale**.
+- **Why it matters:** It offers an external, research-based checklist to compare the author's maturity model against.
+- **Used in:** Book 02 scoring dimensions (to be cross-mapped), Book 08 pilot readiness.
+- **Evidence class:** E2.
+- **Last checked:** 18 Dec 2026. The exact capability names are taken from [R20](#r20-dora-ai-capabilities-model-survey-questions).
+
+### R3. METR randomised controlled trial (July 2025)
+
+- **URL:** <https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/>; paper: <https://arxiv.org/abs/2507.09089>
+- **What it is:** A randomised controlled trial with 16 experienced open-source developers working on 246 real tasks in mature repositories they knew well.
+- **Key finding:** With early-2025 tools (mainly Cursor Pro with Claude 3.5/3.7 Sonnet), tasks took 19% longer when AI was allowed. Developers had expected a 24% speed-up and still believed afterwards that they had been about 20% faster.
+- **Limits stated by METR:** The study does not claim to represent all software engineering. It is a snapshot of early-2025 tools in one setting.
+- **Why it matters:** Self-reported productivity gains are unreliable. Measurement must use objective delivery and quality data, not developer sentiment alone.
+- **Used in:** Executive overview (risks), Book 06 (measurement pitfalls).
+- **Evidence class:** E1 for the method; the result applies to a narrow setting.
+- **Last checked:** 18 Dec 2026.
+
+### R4. METR uplift update (February 2026)
+
+- **URL:** <https://metr.org/blog/2026-02-24-uplift-update/>
+- **What it is:** METR's follow-up experiment, started in August 2025 with newer tools.
+- **Key finding:** Results now point towards a speed-up. METR says, however, that selection effects make the estimate unreliable: many developers declined to work without AI. METR considers its estimate likely a lower bound and is redesigning the study.
+- **Why it matters:** It shows how hard task-level productivity is to measure once AI use is the norm. It supports measuring at team and delivery-system level instead.
+- **Used in:** Book 06.
+- **Evidence class:** E2.
+- **Last checked:** 18 Dec 2026.
+
+### R5. Stack Overflow Developer Survey 2025: AI section
+
+- **URL:** <https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/>; full results: <https://survey.stackoverflow.co/2025/ai>
+- **Key findings:** 84% of respondents use or plan to use AI tools. 46% say they do not trust the accuracy of AI output, up from 31% the year before, and only about 3% report high trust.
+- **Why it matters:** Adoption has outpaced trust. Transformation programmes must build verification habits and quality gates, not just licences.
+- **Used in:** Executive overview, Book 04 (resistance and trust).
+- **Evidence class:** E1 survey data; self-selected sample.
+- **Last checked:** 18 Dec 2026.
+
+### R6. The SPACE of Developer Productivity (2021)
+
+- **URL:** <https://queue.acm.org/detail.cfm?id=3454124>
+- **What it is:** Forsgren, Storey and colleagues, published in ACM Queue and Communications of the ACM. It sets out five dimensions of developer productivity: Satisfaction and well-being, Performance, Activity, Communication and collaboration, Efficiency and flow.
+- **Why it matters:** It warns against single metrics. That is why this playbook never uses lines of code or raw AI usage as standalone productivity measures.
+- **Used in:** Book 06 KPI framework.
+- **Evidence class:** E1.
+- **Last checked:** 18 Dec 2026.
+
+### R7. DevEx: What Actually Drives Productivity (2023)
+
+- **URL:** <https://queue.acm.org/detail.cfm?id=3595878>
+- **What it is:** Noda, Storey and Forsgren. It frames developer experience around feedback loops, cognitive load and flow state.
+- **Why it matters:** AI changes all three dimensions. Review load in particular can rise sharply.
+- **Used in:** Book 06, Book 04.
+- **Evidence class:** E1.
+- **Last checked:** 18 Dec 2026.
+
+## Governance, risk and regulation
+
+### R8. NIST AI Risk Management Framework (AI RMF 1.0) and Generative AI Profile (NIST AI 600-1)
+
+- **URLs:** <https://www.nist.gov/itl/ai-risk-management-framework>; <https://doi.org/10.6028/NIST.AI.600-1>
+- **What it is:** A voluntary US framework organised around four functions: Govern, Map, Measure and Manage. The GenAI Profile (July 2024) adds generative-AI-specific risks and actions.
+- **Why it matters:** It gives a vendor-neutral structure for AI governance that is recognised internationally.
+- **Used in:** Framework governance pillar, Book 01.
+- **Evidence class:** E1.
+- **Last checked:** 18 Dec 2026.
+
+### R9. ISO/IEC 42001:2023: AI management system
+
+- **URL:** <https://www.iso.org/standard/42001>
+- **What it is:** The first international management-system standard for AI. It specifies requirements for establishing, implementing, maintaining and continually improving an AI management system. Independent certification bodies certify against it; ISO does not certify organisations itself.
+- **Why it matters:** For service companies whose clients are regulated, such as finance and insurance, 42001 alignment or certification may become a commercial requirement. *Hypothesis; validate with clients.*
+- **Used in:** Book 01, Book 07.
+- **Evidence class:** E1.
+- **Last checked:** 18 Dec 2026.
+
+### R10. EU AI Act and the Digital Omnibus on AI
+
+- **URLs:** European Parliament Legislative Train: <https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai>; law-firm summaries, for example Orrick (July 2026): <https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes>
+- **Status as of December 2026:**
+  - The Digital Omnibus defers high-risk AI obligations: 2 December 2027 for stand-alone (Annex III) systems and 2 August 2028 for AI embedded in regulated products (Annex I).
+  - The obligation to mark AI-generated content moved to December 2026.
+  - Check the current legal text before relying on any date.
+- **Why it matters:** AI coding assistants are generally not high-risk systems. European clients, however, especially in finance and insurance, will ask suppliers about AI governance, data handling and transparency.
+- **Used in:** Book 01, Book 07.
+- **Evidence class:** E1 for the law; dates subject to change.
+- **Last checked:** 18 Dec 2026. *Not legal advice.*
+
+### R11. OWASP Top 10 for Agentic Applications (2026)
+
+- **URL:** <https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/>
+- **What it is:** A peer-reviewed list of the most critical security risks for autonomous and agentic AI systems, published 9 December 2025 by the OWASP GenAI Security Project.
+- **Why it matters:** It is the baseline threat model for coding agents that act on repositories, CI/CD systems and production tools.
+- **Used in:** Book 03 (security reviews), Book 05 (security architecture).
+- **Evidence class:** E2.
+- **Last checked:** 18 Dec 2026.
+
+### R12. OWASP Top 10 for LLM Applications
+
+- **URL:** <https://genai.owasp.org/llm-top-10/>
+- **Why it matters:** It covers prompt injection, sensitive information disclosure and other risks in LLM-powered features.
+- **Used in:** Book 05.
+- **Evidence class:** E1/E2.
+- **Last checked:** 18 Dec 2026 (index page).
+
+## Agentic engineering standards and practices
+
+### R13. Model Context Protocol (MCP)
+
+- **URLs:** Specification: <https://modelcontextprotocol.io/>; move to the Linux Foundation: <https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation>; enterprise update: <https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security>
+- **What it is:** An open protocol for connecting AI applications and agents to tools and data.
+  - In December 2025, Anthropic donated MCP to the Agentic AI Foundation (AAIF), a directed fund under the Linux Foundation. Block's goose and OpenAI's AGENTS.md were founding projects alongside it.
+  - The 2026-07-28 specification moved to a stateless architecture and hardened authorisation. It requires validation of the OAuth `iss` parameter against mix-up attacks and adds a formal feature lifecycle and deprecation policy.
+- **Why it matters:** It is the closest thing to a vendor-neutral integration standard for agents, which is central to tool governance.
+- **Used in:** Book 03 (MCP and tool integrations), Book 05.
+- **Evidence class:** E2. **MCP is an evolving specification**, with frequent revisions and a formal deprecation policy only since 2026. Don't describe it as a stable enterprise standard without that qualification.
+- **Last checked:** 18 Dec 2026.
+
+### R14. AGENTS.md
+
+- **URL:** <https://agents.md/>
+- **What it is:** A plain-Markdown convention for repository-level instructions to coding agents, now hosted by the AAIF.
+- **Why it matters:** It is a low-cost first step in "repository architecture for agents".
+- **Used in:** Book 03.
+- **Evidence class:** E2.
+- **Last checked:** 18 Dec 2026, via the Linux Foundation announcement.
+
+### R15. Effective context engineering for AI agents (Anthropic, 2025)
+
+- **URL:** <https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents>
+- **What it is:** Anthropic treats context as a finite "attention budget". Model recall degrades as context grows ("context rot"). The article covers strategies such as compaction, structured note-taking and sub-agents.
+- **Why it matters:** It is the conceptual basis for the context-engineering chapter. Agent output quality depends on curated context, not just model choice.
+- **Used in:** Book 03, Book 05.
+- **Evidence class:** E2 (vendor guidance).
+- **Last checked:** 18 Dec 2026.
+
+### R16. Building effective agents (Anthropic, 2024)
+
+- **URL:** <https://www.anthropic.com/engineering/building-effective-agents>
+- **Why it matters:** It distinguishes predefined workflows from autonomous agents and recommends the simplest pattern that works. The playbook uses that principle for agent design.
+- **Used in:** Book 03, Book 05.
+- **Evidence class:** E2.
+- **Last checked:** 18 Dec 2026 (referenced from R15).
+
+### R17. GitHub Spec Kit: spec-driven development
+
+- **URLs:** <https://github.com/github/spec-kit>; <https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/>
+- **What it is:** An open-source toolkit (September 2025) that puts specifications at the centre of agent-driven development. It works with several coding agents, including Copilot, Claude Code and Gemini CLI.
+- **Why it matters:** It is a concrete, tool-neutral example of specification-driven development.
+- **Used in:** Book 03.
+- **Evidence class:** E2.
+- **Last checked:** 18 Dec 2026.
+
+## Author's own published material
+
+### R18. AI Engineering Playbook (practitioner protocol)
+
+- **URL:** <https://github.com/ranahammad/ai-engineering-playbook> (currently private)
+- **What it is:** The author's team-level operating protocol for AI-assisted engineering. It covers agent initialisation with guardrails, diff discipline, large-codebase analysis, safe refactoring, AI test strategy and structured JSON review reports.
+- **Relationship to this library:** It is the hands-on "how an engineer works with an agent" layer. This library is the organisational layer above it. Book 03 should link to it rather than repeat it once the repository is published.
+- **Last checked:** 18 Dec 2026.
+
+### R19. Public case study: Making engineering teams AI-native
+
+- **URL:** <https://ranahammad.me/work/ai-native-engineering/>
+- **Use:** The only approved source for the author's own experience claims. Use only what is already public there. See the confidentiality rules in the [master README](../README.md#confidentiality-rules).
+- **Last checked:** 18 Dec 2026.
+
+## Sources added in Milestone 1 (Book 02)
+
+### R20. DORA AI Capabilities Model: survey questions
+
+- **URL:** <https://dora.dev/ai/capabilities-model/questions/>; introduction: <https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model> (23 September 2025)
+- **What it is:** the published survey items behind the DORA AI Capabilities Model. It lists the seven capabilities, in order:
+  1. Clear and communicated AI stance
+  2. Healthy data ecosystems
+  3. AI-accessible internal data
+  4. Strong version control practices
+  5. Working in small batches
+  6. User-centric focus
+  7. Quality internal platform
+- **Why it matters:** this is the authoritative source for the capability names used in the Book 02 crosswalk. The Book 02 engineer survey adapts its themes without reproducing its items.
+- **Used in:** Book 02 chapters 1 and 4; the questionnaire.
+- **Evidence class:** E2.
+- **Last checked:** 20 Dec 2026.
+
+### R21. DORA software delivery metrics guide
+
+- **URL:** <https://dora.dev/guides/dora-metrics/>
+- **What it is:** DORA's current definitions of its software delivery metrics. Throughput: change lead time, deployment frequency, failed deployment recovery time. Instability: change fail rate, deployment rework rate.
+- **Why it matters:** the names have changed over time. The playbook uses the current names.
+- **Used in:** Framework section 10; Book 02 D7.1; Book 06.
+- **Evidence class:** E1.
+- **Last checked:** 20 Dec 2026.
+
+## Research gaps (to be filled in later phases)
+
+| Gap | Needed for | Plan |
+| --- | --- | --- |
+| Vendor documentation for each tool in the Book 05 evaluation list | Book 05 tool profiles | Verify each official docs page; record date and capability status |
+| Independent evidence on AI code review effectiveness | Books 03 and 06 | Search peer-reviewed and large-telemetry studies, 2025–2026 |
+| Evidence on AI and code quality and maintainability, such as churn and duplication | Book 06 | Look for independent, method-transparent studies; treat vendor telemetry reports with caution |
+| Market sizing and pricing for AI transformation services | Book 07 | Not available from reliable public sources yet; treat as hypotheses |
+| Case studies of AI transformation at IT-services and outsourcing companies | Books 07 and 08 | Search primary sources only (company engineering blogs, filings) |
+| ~~Full names of the DORA AI Capabilities Model's seven capabilities~~ | Book 02 cross-map | **Closed 20 Dec 2026** via R20 |
+| Primary-source check of EU AI Act / Digital Omnibus dates (Official Journal) | Book 01 | Before Book 01 is written; flag "requires counsel" |
+| Separation of evidence types in every source (survey correlation vs controlled trial vs vendor case study) | All books | Recorded per claim in the Claim register |
