@@ -2,7 +2,7 @@
 
 **Purpose:** a repeatable method for assessing an engineering organisation's AI maturity, gathering evidence, prioritising gaps and choosing pilots.
 
-**Status:** **Assessment MVP, v0.4** (21 December 2026). Scoring contract hardened after two rounds of independent review ([Milestone 1 review](../../reviews/MILESTONE_1_REVIEW.md)). Awaiting re-review. Explanatory chapters on readiness topics are to follow.
+**Status:** **Assessment MVP, v0.4** (21 December 2026). Scoring contract hardened over three rounds of independent review and **signed off on 22 Dec 2026** ([Milestone 1 review](../../reviews/MILESTONE_1_REVIEW.md)). Not yet calibrated in a real assessment. Explanatory chapters on readiness topics are to follow.
 
 > **Evidence class: E5, author-proposed.** The dimensions, levels and scoring rules are this playbook's own. They are cross-mapped to the DORA AI Capabilities Model, NIST AI RMF and SPACE/DevEx, but they are not a validated industry standard.
 
