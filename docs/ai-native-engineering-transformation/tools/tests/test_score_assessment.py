@@ -230,6 +230,64 @@ class FailClosed(unittest.TestCase):
                 self.assertIn("No heatmap was produced", r.stderr)
 
 
+class Round3Hardening(unittest.TestCase):
+    """Review round 3: real dates, robust origin comparison, malformed CSV."""
+
+    def assertInvalid(self, fragment, wb=None, evid=None):
+        with self.assertRaises(s.WorkbookError) as cm:
+            score(wb, evid)
+        self.assertIn(fragment, str(cm.exception))
+
+    def test_impossible_date_rejected(self):
+        for bad in ("2026-19-42", "2026-02-30", "2026-1-5", "21/12/2026"):
+            with self.subTest(bad):
+                rec = ev("EV-X1", "A", "repos")
+                rec["date"] = bad
+                self.assertInvalid("real date", evid=evidence(extra=[rec]))
+
+    def test_leap_day_accepted(self):
+        rec = ev("EV-X1", "A", "repos")
+        rec["date"] = "2028-02-29"
+        md, _ = score(evid=evidence(extra=[rec]))
+        self.assertIn("Unit A", md)
+
+    def test_equivalent_origins_are_one_origin(self):
+        variants = [("Release Dashboard", "release   dashboard"), ("STRASSE logs", "straße logs"),
+                    ("ｒｅｌｅａｓｅ dashboard", "release dashboard")]
+        for a, b in variants:
+            with self.subTest(a=a, b=b):
+                recs = [ev("EV-X1", "A", a), ev("EV-X2", "T", b)]
+                self.assertInvalid("max M", workbook(overrides={("Unit A", "D1.1"): {
+                    "evidence_refs": "EV-X1; EV-X2", "evidence_confidence": "H"}}), evidence(extra=recs))
+
+    def test_malformed_quoting_is_a_validation_error(self):
+        lines = workbook().splitlines()
+        lines[3] = '"Unit A"x' + lines[3][len("Unit A"):]
+        self.assertInvalid("malformed CSV", "\n".join(lines) + "\n")
+
+    def test_unclosed_quote_is_a_validation_error(self):
+        lines = workbook().splitlines()
+        lines[3] = '"' + lines[3]
+        self.assertInvalid("malformed CSV", "\n".join(lines) + "\n")
+
+    def test_nul_character_rejected(self):
+        self.assertInvalid("NUL characters", workbook().replace("Unit A", "Unit\x00A", 1))
+
+    def test_cli_malformed_csv_exits_2_with_no_output(self):
+        lines = workbook().splitlines()
+        lines[3] = '"' + lines[3]
+        with tempfile.TemporaryDirectory() as d:
+            wb, evf, out = Path(d) / "wb.csv", Path(d) / "ev.csv", Path(d) / "heatmap.md"
+            wb.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            evf.write_text(evidence(), encoding="utf-8")
+            r = subprocess.run([sys.executable, "-I", str(TOOLS / "score_assessment.py"), str(wb),
+                                "--evidence", str(evf), "--out", str(out)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 2, r.stderr)
+            self.assertFalse(out.exists())
+            self.assertIn("malformed CSV", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+
+
 class Confidence(unittest.TestCase):
     """Review round 2, finding 2: H requires independent records, not just two types."""
 

@@ -5,8 +5,8 @@
 | Milestone | 1: Book 02 assessment MVP and templates |
 | Implementation | Claude (implementation lane) |
 | Independent review | ChatGPT (architecture and QA lane): round 1 on 20 Dec 2026; round 2 (source review of `a3261eb`) on 21 Dec 2026 |
-| Fixes applied | Round 1: `a3261eb` (21 Dec 2026). Round 2: this commit (21 Dec 2026). |
-| Status | **Round 2 fixes complete; awaiting re-review.** Milestone 2 is on hold until then. |
+| Fixes applied | Round 1: `a3261eb` (21 Dec 2026). Round 2: `41995c8` (21 Dec 2026). Round 3: this commit (22 Dec 2026). |
+| Status | **Round 3 fixes complete; awaiting sign-off.** Milestone 2 is on hold until then. |
 
 ## Review findings and fixes
 
@@ -28,6 +28,15 @@
 | R2-2 | Confidence H could not prove independent evidence: type codes (A + T) show two evidence *types*, not two independent sources | High | Adopted the reviewer's preferred option. Scores now cite **evidence-log ids** (`evidence_refs`). Each record has a source type and an **origin** (the system, document or group of people it comes from). H requires **two records from different origins, at least one objective**; M requires one objective record or an interview; L means perception only. Cited ids must exist and belong to the same unit or `All`. New blank template: `templates/evidence-log.csv`. Limitation: the tool checks *declared* origins; true independence is assessor judgement, checked in calibration. | ✅ |
 | R2-3 | Unit names could break or inject into the Markdown heatmap | Medium | Unit names are validated: letters (any script), digits, spaces and `. , & ( ) / ' -`, up to 60 characters. A pipe, line break, Markdown markup or control character is rejected. | ✅ |
 
+## Round 3 findings and fixes (ChatGPT review of `41995c8`, 21 Dec 2026)
+
+| # | Finding | Fix | Status |
+| --- | --- | --- | --- |
+| R3-1 | `DATE_RE` checked only the shape, so impossible dates passed | After the format check, the date is parsed with `datetime.date.fromisoformat`. 2026-19-42, 2026-02-30 and non-ISO forms are rejected; leap days are accepted. | ✅ |
+| R3-2 | Origin labels compared with `strip().lower()` | Origins are compared after Unicode **NFKC** normalisation, **case-folding** and **whitespace collapsing** (e.g. "STRASSE" = "straße"; full-width = ASCII; repeated spaces). The docs state that origin identity is an assessor judgement, not machine-verifiable. | ✅ |
+| R3-3 | Malformed CSV parser errors were not handled deliberately | Parsing uses `csv.reader(strict=True)`. `csv.Error` is caught and reported as a validation error with its line number; NUL characters are rejected. The CLI exits 2 with no output file and no traceback. | ✅ |
+| R3-4 | The review record said CI was pending while the board said it succeeded | Reconciled below with exact run ids. | ✅ |
+
 **Migration check:** the ExampleCo workbook and the smoke fixture were converted to evidence ids with an evidence log. Both heatmaps came out **identical** to the round-1 outputs (only a warning's wording changed from "row" to "workbook line"). The contract change did not alter any score.
 
 ## Issues the new checks found in our own material
@@ -40,7 +49,17 @@
 
 ## Validation performed
 
-**Round 2 (this commit), run in the authoring environment:**
+**CI (GitHub Actions, "Deploy to GitHub Pages" workflow, `pull_request` event: lint, type-check, build; no deploy):**
+
+| Commit | Run | Result |
+| --- | --- | --- |
+| `a3261eb` (round 1) | [50693486039](https://github.com/ranahammad/ranahammad.github.io/actions/runs/50693486039) | success |
+| `41995c8` (round 2) | [50870597103](https://github.com/ranahammad/ranahammad.github.io/actions/runs/50870597103), completed 2026-12-21 18:34 UTC | success |
+| Round 3 commit | Reported on the review board after the run completes (a commit cannot record its own CI result) | — |
+
+**Round 3 (this commit), run in the authoring environment:** `python3 -m unittest discover -s docs/ai-native-engineering-transformation/tools/tests`: **60 tests pass**. New regression tests: impossible and non-ISO dates rejected, leap day accepted; equivalent origin labels (case, ß/SS, full-width, spacing) treated as one origin; malformed quoting, an unclosed quote and NUL characters rejected; the CLI exits 2 on malformed CSV with no output file and no traceback. Golden files unchanged.
+
+**Round 2 (`41995c8`), run in the authoring environment:**
 - `python3 -m unittest discover -s docs/ai-native-engineering-transformation/tools/tests`: **53 tests pass**. New regression tests:
   - duplicate header (workbook and evidence log), unexpected extra column, row with an extra field, row with a missing field, empty evidence log;
   - unknown evidence id, evidence from another unit, duplicate evidence id, invalid source type, formula injection in the evidence log;
@@ -49,7 +68,6 @@
   - free column order; the evidence-log template has exactly the documented columns;
   - the CLI exits 2 with no output file for a missing row, a duplicate header, an extra field and a pipe in a unit name.
 - `tools/build_assessment.py --check` passes; internal links: 0 broken.
-- The CI result for this commit is reported in the review thread once GitHub Actions completes.
 
 **Round 1 (`a3261eb`):**
 - `python3 -m unittest discover -s docs/ai-native-engineering-transformation/tools/tests`: **34 tests pass**. They cover:

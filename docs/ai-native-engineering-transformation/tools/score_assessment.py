@@ -12,10 +12,14 @@ Scoring contract (Book 02, chapter 1, section 5; constants in assessment_model.p
   Files. Both CSVs must have EXACTLY the documented columns (any order, no duplicates,
   no extras), and every row must have exactly as many fields as the header.
   Comma, semicolon or tab separated; an optional UTF-8 byte-order mark is accepted.
+  Malformed quoting or NUL characters are validation errors. Evidence dates must be real
+  calendar dates (YYYY-MM-DD).
 
   Evidence. Each applicable row cites evidence records by id (evidence_refs). Each record
   in the evidence log has a source type and an ORIGIN: the system, document or group of
-  people it comes from. Records that share an origin are not independent.
+  people it comes from. Records that share an origin are not independent. Origins are compared
+  after Unicode NFKC normalisation, case-folding and whitespace collapsing; declared origins
+  do not prove independence, which remains an assessor judgement checked in calibration.
     A artefact review, T telemetry ............ objective
     I interview ............................... corroborating
     S anonymous survey, SA self-assessment .... perception
@@ -40,11 +44,13 @@ Scoring contract (Book 02, chapter 1, section 5; constants in assessment_model.p
 """
 import argparse
 import csv
+import datetime
 import io
 import math
 import re
 import statistics
 import sys
+import unicodedata
 from collections import OrderedDict
 from pathlib import Path
 
@@ -83,10 +89,15 @@ def read_csv(text, columns, label):
     lines = text.splitlines()
     if not lines or not lines[0].strip():
         return [], [f"{label}: the file is empty or has no header row"]
+    if "\x00" in text:
+        return [], [f"{label}: the file contains NUL characters; re-save it as CSV UTF-8"]
     first = lines[0]
     delim = max([",", ";", "\t"], key=first.count)
-    reader = csv.reader(io.StringIO(text), delimiter=delim)
-    header = [h.strip() for h in next(reader)]
+    reader = csv.reader(io.StringIO(text), delimiter=delim, strict=True)
+    try:
+        header = [h.strip() for h in next(reader)]
+    except csv.Error as e:
+        return [], [f"{label} line {reader.line_num}: malformed CSV ({e}); check quotation marks"]
     dupes = sorted({h for h in header if header.count(h) > 1})
     if dupes:
         errors.append(f"{label}: duplicate column(s): {', '.join(dupes)}")
@@ -100,7 +111,14 @@ def read_csv(text, columns, label):
     if errors:
         return [], errors
     rows = []
-    for fields in reader:
+    while True:
+        try:
+            fields = next(reader)
+        except StopIteration:
+            break
+        except csv.Error as e:
+            errors.append(f"{label} line {reader.line_num}: malformed CSV ({e}); check quotation marks")
+            break
         line = reader.line_num
         if not fields or all(not f.strip() for f in fields):
             continue
@@ -157,10 +175,26 @@ def validate_evidence(rows):
             errors.append(f"evidence log line {line} ({eid}): origin is required")
         if not r["observation"]:
             errors.append(f"evidence log line {line} ({eid}): observation is required")
-        if not DATE_RE.match(r["date"]):
-            errors.append(f"evidence log line {line} ({eid}): date must be YYYY-MM-DD")
-        log[eid] = {"unit": r["unit"], "type": st, "origin": r["origin"].strip().lower()}
+        if not valid_date(r["date"]):
+            errors.append(f"evidence log line {line} ({eid}): date must be a real date written YYYY-MM-DD")
+        log[eid] = {"unit": r["unit"], "type": st, "origin": normalise_origin(r["origin"])}
     return log, errors
+
+
+def valid_date(value):
+    if not DATE_RE.match(value):
+        return False
+    try:
+        datetime.date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def normalise_origin(value):
+    """Compare origin labels by meaning of the text, not its form: Unicode NFKC, case-folded,
+    whitespace collapsed. Whether two origins are truly independent stays an assessor judgement."""
+    return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
 
 
 def allowed_confidence(records):

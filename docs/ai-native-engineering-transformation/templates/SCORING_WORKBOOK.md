@@ -36,9 +36,9 @@ Each file must have **exactly** these columns: no duplicates, no extra columns, 
 | `evidence_id` | Unique id, e.g. `EV-014` (letters, digits, `-`, `_`, `.`) |
 | `unit` | The unit the record is about, or `All` for organisation-wide evidence such as a company policy |
 | `source_type` | `A` artefact review · `T` telemetry · `I` interview · `S` anonymous survey · `SA` self-assessment |
-| `origin` | **The system, document or group of people the record comes from**, e.g. "Unit 2 repositories and CI", "release dashboard", "Unit 2 engineering leaders". Records sharing an origin are not independent. |
+| `origin` | **The system, document or group of people the record comes from**, e.g. "Unit 2 repositories and CI", "release dashboard", "Unit 2 engineering leaders". Records sharing an origin are not independent. Labels are compared ignoring case, accents of form and extra spaces, so write each origin the same way every time. |
 | `observation` | What was observed, e.g. "Branch protection requires 1 reviewer on 9 of 12 repos". No code, credentials, personal or client-confidential text. |
-| `date` | `YYYY-MM-DD` |
+| `date` | A real calendar date, written `YYYY-MM-DD` |
 | `collected_by` | Assessor initials or role |
 
 ## Quick reference: confidence
@@ -68,7 +68,7 @@ It never produces an overall score. Scoring rules: [Book 02, chapter 1, section 
 
 ## Spreadsheet tips
 
-- **Save as CSV UTF-8.** Comma-, semicolon- and tab-separated files are all accepted, as is the byte-order mark Excel adds.
+- **Save as CSV UTF-8.** Comma-, semicolon- and tab-separated files are all accepted, as is the byte-order mark Excel adds. Broken quotation marks or NUL characters are reported as errors.
 - **Formula safety:** a free-text cell starting with `=`, `+`, `-` or `@` is rejected, because spreadsheets can run it as a formula. Rephrase it, or start it with an apostrophe (`'`).
 - Keep both files in the engagement's agreed storage location, not on personal devices ([method, section 5](../books/02-ai-maturity-assessment/chapters/03-assessment-method.md#5-confidentiality-and-evidence-handling)).
 

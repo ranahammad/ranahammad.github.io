@@ -125,7 +125,7 @@ These rules are the **scoring contract**. [`tools/score_assessment.py`](../../..
 
 Scores cite **evidence records**, not just evidence types. Every record is a row in the evidence log, with an id, the unit it concerns (or `All`), its **source type**, its **origin**, the observation, the date and who collected it.
 
-**Origin** is the underlying system, document or group of people the record comes from. Records that share an origin are **not independent**: two screenshots of the same dashboard, a repository review and CI telemetry drawn from the same pipeline configuration, or an interview and a self-assessment from the same manager. Write the origin consistently (it is compared case-insensitively).
+**Origin** is the underlying system, document or group of people the record comes from. Records that share an origin are **not independent**: two screenshots of the same dashboard, a repository review and CI telemetry drawn from the same pipeline configuration, or an interview and a self-assessment from the same manager. Write the origin consistently. Labels are compared after Unicode normalisation, case-folding and whitespace collapsing, so "Release Dashboard" and "release  dashboard" count as one origin.
 
 Source types:
 
@@ -147,7 +147,7 @@ If the assessor was *shown* the thing during an interview, such as a repository 
 | **M** | At least one objective record, **or** at least one interview record |
 | **L** | Perception records only (S and/or SA) |
 
-The scorer can only check *declared* origins. Whether two records are genuinely independent is the assessor's judgement, which calibration checks.
+The scorer can only compare *declared* origin labels. Origin identity is **not machine-verifiable**: whether two records are genuinely independent is the assessor's judgement, which calibration checks.
 
 The assessor may record a *lower* confidence than allowed, e.g. when sources disagree. Recording a *higher* confidence is a validation error.
 
@@ -156,7 +156,8 @@ The assessor may record a *lower* confidence than allowed, e.g. when sources dis
 1. **Fail closed.** The scorer validates the workbook *and* the evidence log before calculating anything. Any of the following stops it, with no heatmap produced:
    - **structure:** a missing, duplicate or unexpected column (each file must have exactly its documented columns, in any order), or a row with too many or too few fields;
    - **workbook rows:** a blank, placeholder or unsafe unit name; unknown or duplicate sub-capability rows; missing rows for a unit; edited pre-filled columns; an applicable row without a score; an N/A row without a reason or with a score; invalid values; cited evidence ids that are missing from the log or belong to another unit; confidence higher than the cited records allow;
-   - **evidence log:** duplicate or invalid ids, unknown source types, a missing origin, observation or date;
+   - **evidence log:** duplicate or invalid ids, unknown source types, a missing origin or observation, or a date that is not a real calendar date;
+   - **parsing:** malformed quoting or NUL characters;
    - **safety:** a free-text cell starting with a formula character.
 2. **N/A is not unscored.** N/A is a deliberate judgement with a reason. An applicable sub-capability without a score is an error, never shown as N/A.
 3. **Evidence threshold.** A score of 3 or more needs at least one cited **objective** record (A or T). Otherwise the row is *unsupported* and that dimension is capped at L2 for that unit until objective evidence is found. Interviews and surveys alone cannot establish L3 or higher.
