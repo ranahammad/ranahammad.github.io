@@ -90,9 +90,7 @@ Google Flow became another experiment worth testing for short-form video product
 
 Professional learning remained part of the picture.
 
-The learning directions explored included a wider certification roadmap involving AI and project delivery.
-
-The more useful idea was to connect learning to practical work: recommendation systems, cloud infrastructure, model training, deployment and monitoring.
+The useful part was connecting learning to practical work: recommendation systems, cloud infrastructure, model training, deployment and monitoring.
 
 A certificate can structure a learning journey. A working project demonstrates whether the concepts have actually stuck.
 
