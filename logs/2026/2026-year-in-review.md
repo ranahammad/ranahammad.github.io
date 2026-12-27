@@ -90,7 +90,7 @@ Google Flow became another experiment worth testing for short-form video product
 
 Professional learning remained part of the picture.
 
-The Google Professional Machine Learning Engineer path was one of the learning directions explored, alongside a wider certification roadmap involving AI and project delivery.
+The learning directions explored included a wider certification roadmap involving AI and project delivery.
 
 The more useful idea was to connect learning to practical work: recommendation systems, cloud infrastructure, model training, deployment and monitoring.
 
