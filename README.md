@@ -35,9 +35,13 @@ ranahammad.github.io/
 │   ├── recommendations/    # LinkedIn recommendations
 │   ├── ai-engineering/     # AI engineering work and projects
 │   ├── certifications/     # Certifications, training and awards
+│   ├── journal/            # Journal: landing, /[year]/, /[year]/[slug]/, /category/[category]/, feed.xml
 │   └── globals.css         # Tailwind entry point and theme tokens
 ├── components/             # Reusable React components
 ├── data/                   # Typed portfolio content (experience, projects, …)
+├── lib/journal.ts          # Reads, validates and renders the Markdown in logs/
+├── logs/                   # Journal entries as Markdown, plus templates (see logs/README.md)
+├── assets/fonts/           # Geist TTFs (OFL) for generated link-preview images
 ├── public/                 # Static files copied as-is to the site root
 │   ├── images/
 │   ├── icons/
@@ -166,6 +170,19 @@ All content lives in typed modules in `data/`; pages and components only read fr
 | `data/projects.ts` | Personal projects for the AI Engineering and home pages. Only `published: true` projects appear (with their GitHub link); keep `false` while a repo is private |
 | `data/certifications.ts` | Credentials grouped by type; empty groups and groups marked `hidden` (such as "In progress") are left off the site |
 | `data/expertise.ts` | Expertise groups on the Experience page |
+| `data/journal.ts` | Journal title, intro and the five categories |
+| `logs/<year>/*.md` | Journal entries: one Markdown file per monthly log or yearly review |
+
+### Journal
+
+The journal at `/journal/` is generated from Markdown: adding `logs/2027/2027-01.md` publishes `/journal/2027/01/` with no page code. The landing page, year archives, category pages, sitemap, RSS feed (`/journal/feed.xml`) and link-preview image all pick it up automatically.
+
+1. Copy `logs/templates/monthly-log.md` (or `yearly-review.md`) to `logs/<year>/<year>-<month>.md` (or `<year>-year-in-review.md`).
+2. Fill in the front matter and write the entry. Leave `draft: true` while writing; drafts show only in `npm run dev`.
+3. Put screenshots in `public/images/journal/<year>/` and embed them on their own line as `![alt text](/images/journal/<year>/file.webp "Caption")`.
+4. Set `draft: false`, then run `npm run check` and `npm run build` and push.
+
+`logs/README.md` has the full front-matter reference. The build fails with a message naming the file if front matter is missing, a category is unknown, template placeholders remain, or an image is missing or has no alt text. Categories live in `data/journal.ts`; adding one there gives it a page.
 
 **Refreshing recommendations:** export your data from LinkedIn (Settings → Data privacy → Get a copy of your data → Recommendations), then regenerate `data/recommendations.ts` from the new CSV. Keep `categories`, `featured` and `relationship` edits by hand, and leave out the 2008 recommendation from Rana Omer Hussain (hidden on purpose).
 
@@ -173,6 +190,7 @@ All content lives in typed modules in `data/`; pages and components only read fr
 
 - **`public/images/`**: photos and certificate scans (`public/images/certificates/`). Use web-optimised JPEGs at display size, because images are served unoptimised.
 - **`public/og/`**: 1200×630 link-preview images, one per page type and case study.
+- **`public/images/journal/<year>/`**: journal screenshots, as WebP about 1,600 px wide at most. Genuine captures only, cropped and captioned.
 - Reference public assets with root-relative paths, for example `/images/profile.webp`.
 
 ### Privacy
@@ -189,4 +207,5 @@ Indexing is controlled by `indexable` in `data/site.ts`, which drives both the r
 - **CV (Markdown):** after changing `cv/cv.html`, run `python3 scripts/cv-to-markdown.py` (needs [pandoc](https://pandoc.org)) to regenerate `public/rana-hammad-hussain-cv.md`, and commit it.
 - **Profile (Markdown):** `public/rana-hammad-hussain-profile.md` is generated from `data/` by `scripts/generate-profile.mjs`, which runs before every build (`npm run profile` runs it on its own). Commit the regenerated file with any content change so the copy on GitHub stays current. Unpublished projects are left out.
 - **Download menu:** the files offered by the Download buttons are listed in `downloads` in `data/site.ts`.
+- **Journal link previews:** `scripts/generate-journal-og.mjs` draws `public/og/journal.png` and one `public/og/journal/<year>-<slug>.png` per entry before every build and dev server start. They are git-ignored, so there is nothing to regenerate by hand.
 - **Link previews:** `public/og/default.png` (home and pages without their own), `public/og/<case-study-slug>.png` (one per case study) and `public/og/{recommendations,ai-engineering,certifications}.png` are 1200×630 images referenced from page metadata. Regenerate them whenever titles or summaries change.

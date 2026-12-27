@@ -8,6 +8,7 @@ const nav: NavItem[] = [
   { href: "/experience/", label: "Experience" },
   { href: "/recommendations/", label: "Recommendations" },
   { href: "/ai-engineering/", label: "AI Engineering" },
+  { href: "/journal/", label: "Journal" },
   { href: "/#contact", label: "Contact" },
 ];
 

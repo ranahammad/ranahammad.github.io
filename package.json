@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node --no-warnings scripts/generate-journal-og.mjs",
     "dev": "next dev",
-    "prebuild": "node --no-warnings scripts/generate-profile.mjs",
+    "prebuild": "node --no-warnings scripts/generate-profile.mjs && node --no-warnings scripts/generate-journal-og.mjs",
     "build": "next build",
     "postbuild": "node -e \"require('fs').copyFileSync('CNAME','out/CNAME')\"",
     "lint": "eslint",
@@ -14,6 +15,9 @@
     "profile": "node --no-warnings scripts/generate-profile.mjs"
   },
   "dependencies": {
+    "gray-matter": "4.0.3",
+    "image-size": "2.4.0",
+    "marked": "16.4.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
