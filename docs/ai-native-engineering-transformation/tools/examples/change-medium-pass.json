@@ -1,0 +1,34 @@
+{
+  "change_id": "EX-101",
+  "summary": "Make the invoice reminder interval configurable (fictional example)",
+  "author": {
+    "type": "agent",
+    "id": "reminders-agent"
+  },
+  "delegated_by": "Dev A",
+  "declared_risk_class": "medium",
+  "risk_factors": {
+    "impact": "medium",
+    "data_sensitivity": "internal",
+    "reversibility": "easy",
+    "external_exposure": "none"
+  },
+  "changed_paths": [
+    "src/reminders/schedule.py",
+    "tests/test_schedule.py"
+  ],
+  "client_systems": false,
+  "client_approval": null,
+  "checks": {
+    "tests": "pass",
+    "security_scan": "pass"
+  },
+  "approvals": [
+    {
+      "approver": "Dev B",
+      "type": "human",
+      "role": "engineer",
+      "date": "2027-01-14"
+    }
+  ]
+}

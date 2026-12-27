@@ -231,6 +231,21 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 - **Evidence class:** E1.
 - **Last checked:** 20 Dec 2026.
 
+## Sources added in Milestone 2 (Book 03)
+
+### R22. MCP security best practices
+
+- **URL:** <https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices>. The page as retrieved refers to the 2025-11-25 authorisation specification; check for a newer revision alongside the 2026-07-28 specification ([R13](#r13-model-context-protocol-mcp)).
+- **What it is:** the MCP project's own guidance on attacks and mitigations for MCP implementations: confused deputy (proxy servers with static client IDs), token passthrough (explicitly forbidden), server-side request forgery during OAuth discovery, session hijacking, local server compromise, OAuth authorisation URL validation, stdio proxy escalation, and scope minimisation.
+- **Why it matters:** it is the primary source for the tool-connection controls in Book 03, chapter 6, section 2.
+- **Used in:** Book 03, chapter 6.
+- **Evidence class:** E2 (project guidance for an evolving specification).
+- **Last checked:** 27 Dec 2026 (stored copy, retrieved by the fetch tool on 28 Oct 2026).
+
+### R11 update: OWASP Agentic Top 10 category names
+
+The first three categories are confirmed on OWASP's own page (<https://genai.owasp.org/ai-security-initiative/top-10-for-agentic-applications/>, checked 27 Dec 2026): **ASI01 Agent Goal Hijack, ASI02 Tool Misuse and Exploitation, ASI03 Identity and Privilege Abuse.** Book 03 cites only these three by name; the remaining categories should be read from the OWASP document.
+
 ## Research gaps (to be filled in later phases)
 
 | Gap | Needed for | Plan |

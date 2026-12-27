@@ -1,0 +1,15 @@
+{
+  "sensitive_paths": [
+    "src/auth/",
+    "src/payments/",
+    "migrations/",
+    "infra/",
+    ".github/workflows/"
+  ],
+  "senior_roles": [
+    "senior_engineer",
+    "tech_lead",
+    "architect",
+    "security"
+  ]
+}
