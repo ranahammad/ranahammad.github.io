@@ -12,6 +12,12 @@ Reusable, public-safe working templates. Copy them into a private engagement fol
 | [PRIORITISATION_MATRIX.md](PRIORITISATION_MATRIX.md) | Gap prioritisation and transformation backlog | ✅ |
 | [PILOT_CHARTER.md](PILOT_CHARTER.md) | Defining and approving pilots | ✅ |
 | [EXECUTIVE_READOUT.md](EXECUTIVE_READOUT.md) | Readout slide outline and decision record | ✅ |
+| [AGENT_INSTRUCTIONS_TEMPLATE.md](AGENT_INSTRUCTIONS_TEMPLATE.md) | Repository instruction file for agents (Book 03) | ✅ |
+| [FEATURE_SPEC.md](FEATURE_SPEC.md) | Agent-implementable, verifiable specification (Book 03) | ✅ |
+| [AGENT_TASK_BRIEF.md](AGENT_TASK_BRIEF.md) | One agent task, one PR (Book 03) | ✅ |
+| [AI_PR_CHECKLIST.md](AI_PR_CHECKLIST.md) | AI-assistance disclosure and verification (Book 03) | ✅ |
+| [TOOL_ACCESS_REGISTER.md](TOOL_ACCESS_REGISTER.md) | Tool and MCP access governance (Book 03) | ✅ |
+| [AGENT_INCIDENT_REVIEW.md](AGENT_INCIDENT_REVIEW.md) | Blameless agent incident review (Book 03) | ✅ |
 | `RACI_TEMPLATE.md` | Programme and governance roles | ⬜ Milestone 4 (Books 01/08) |
 | `RISK_REGISTER.md` | Programme risk register | ⬜ Milestone 4 |
 | `KPI_SCORECARD.md` | Outcome measurement | ⬜ Milestone 3 (Book 06) |

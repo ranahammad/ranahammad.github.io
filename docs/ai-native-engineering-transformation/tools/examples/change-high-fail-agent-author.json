@@ -1,0 +1,33 @@
+{
+  "change_id": "EX-103",
+  "summary": "Agent-authored change to the login flow (fictional)",
+  "author": {
+    "type": "agent",
+    "id": "reminders-agent"
+  },
+  "delegated_by": "Dev A",
+  "declared_risk_class": "medium",
+  "risk_factors": {
+    "impact": "medium",
+    "data_sensitivity": "internal",
+    "reversibility": "easy",
+    "external_exposure": "none"
+  },
+  "changed_paths": [
+    "src/auth/session.py"
+  ],
+  "client_systems": false,
+  "client_approval": null,
+  "checks": {
+    "tests": "pass",
+    "security_scan": "pass"
+  },
+  "approvals": [
+    {
+      "approver": "Dev B",
+      "type": "human",
+      "role": "engineer",
+      "date": "2027-01-14"
+    }
+  ]
+}
