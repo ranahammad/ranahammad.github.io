@@ -5,6 +5,8 @@ import { useState, useSyncExternalStore } from "react";
 import { site } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
 import { DrawerHeading, EdgeDrawer, drawerItem as item } from "./edge-drawer";
+import { useLook } from "./look";
+import { defaultLook, looks } from "@/data/looks";
 import { LinkedInIcon, LinkIcon, MailIcon, ShareIcon, WhatsAppIcon, XIcon } from "./icons";
 
 const noSubscribe = () => () => {};
@@ -15,7 +17,9 @@ const noSubscribe = () => () => {};
  */
 export function ShareDrawer() {
   const pathname = usePathname();
-  const url = `${site.url}${pathname}`;
+  const look = useLook();
+  // Shared links carry the visitor's chosen look, so the recipient sees the same design.
+  const url = `${site.url}${pathname}${look === defaultLook ? "" : `?look=${look}`}`;
   const [copied, setCopied] = useState(false);
   const canShare = useSyncExternalStore(
     noSubscribe,
@@ -57,6 +61,9 @@ export function ShareDrawer() {
       {(close) => (
         <>
           <DrawerHeading>Share this page</DrawerHeading>
+          {look === defaultLook ? null : (
+            <p className="px-3 pb-1 text-xs text-muted">Shared in the {looks.find((l) => l.id === look)?.label} style</p>
+          )}
           <ul>
             {targets.map((t) => (
               <li key={t.name}>

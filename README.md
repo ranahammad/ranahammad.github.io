@@ -171,8 +171,26 @@ All content lives in typed modules in `data/`; pages and components only read fr
 | `data/certifications.ts` | Credentials grouped by type; empty groups and groups marked `hidden` (such as "In progress") are left off the site |
 | `data/expertise.ts` | Expertise groups on the Experience page |
 | `data/navigation.ts` | Header links (`mainNav`) and the left-edge Explore drawer (`exploreNav`); Contact, Share and CV are drawers on the right edge (`components/side-rails.tsx`) |
+| `data/looks.ts` | The site styles offered by the Style switcher (see "Styles" below) |
 | `data/journal.ts` | Journal title, intro and the five categories |
 | `logs/<year>/*.md` | Journal entries: one Markdown file per monthly log or yearly review |
+
+### Styles
+
+The **Style** button in the header switches the whole site between designs: Original, Futuristic, Matrix, Anime, Cyberfunk, Old West, Space, Hero comic and Noir comic. Each one changes the colours, fonts and background, and masks the portrait (and any `<img class="photo">`) to match.
+
+- The choice is saved in the browser and applied before the first paint (`lookScript` in `components/look.tsx`), so pages don't flash the default.
+- Links from the Share drawer carry the style as `?look=<id>`, so the person you send it to sees the same design. Opening such a link also saves that style for them.
+- Fonts used by a style are not preloaded. A browser downloads them only when that style is switched on.
+- Animated backgrounds (code rain, petals, black hole, rain) are switched off for visitors who prefer reduced motion.
+
+To add a style:
+1. Add an entry to `looks` in `data/looks.ts`: id, label, description and three swatch colours.
+2. Add an `html[data-look="<id>"]` block to `app/globals.css`. Override the colour tokens (`--background`, `--surface`, `--surface-2`, `--border`, `--foreground`, `--muted`, `--accent`, `--accent-2`), the fonts (`--font-geist-sans` / `--font-geist-mono`, or `font-family` on headings), and `img:is(.portrait, .photo)` for the photo mask.
+3. For a new font, load it in `app/layout.tsx` with `preload: false` and add its variable to `lookFonts`.
+4. For an animated background, add a component to `components/look-effects.tsx`.
+
+The Hero comic and Noir comic styles are original designs. Don't use publishers' names, logos, characters or signature styling.
 
 ### Journal
 

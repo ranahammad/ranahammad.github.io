@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { Container } from "./container";
 import { NavLinks } from "./nav-links";
+import { LookSwitcher } from "./look";
 
 
 export function SiteHeader() {
@@ -14,9 +15,12 @@ export function SiteHeader() {
           </span>
           <span className="hidden text-sm font-medium min-[360px]:inline">{site.name}</span>
         </Link>
-        <nav aria-label="Main">
-          <NavLinks />
-        </nav>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <nav aria-label="Main">
+            <NavLinks />
+          </nav>
+          <LookSwitcher />
+        </div>
       </Container>
     </header>
   );

@@ -233,3 +233,409 @@ body {
 .journal-prose tr:last-child td {
   border-bottom: 0;
 }
+
+/* ------------------------------------------------------------------------------
+   Looks: alternative site designs chosen with the Style switcher (data/looks.ts).
+   Each look overrides the colour tokens and fonts, and masks photos (img.photo,
+   which includes the portrait) to suit the design. Plain CSS outside Tailwind's
+   layers, so these rules win over utility classes.
+   ------------------------------------------------------------------------------ */
+
+.look-effect {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+img.portrait,
+img.photo {
+  transition: filter 0.4s ease, border-radius 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+/* Matrix: phosphor green on black, monospace everywhere, code rain behind. */
+html[data-look="matrix"] {
+  color-scheme: dark;
+  --background: #000000;
+  --surface: #020d05;
+  --surface-2: #05180a;
+  --border: #0d3a1a;
+  --foreground: #c4ffd2;
+  --muted: #4cae69;
+  --accent: #00ff66;
+  --accent-2: #7dffb0;
+  --font-geist-sans: var(--font-geist-mono);
+}
+html[data-look="matrix"] .look-rain {
+  opacity: 0.16;
+}
+html[data-look="matrix"] :is(h1, h2) {
+  text-shadow: 0 0 18px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+html[data-look="matrix"] img:is(.portrait, .photo) {
+  filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(5) contrast(1.25) brightness(0.85);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 40px color-mix(in oklab, var(--accent) 35%, transparent);
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 2px, rgb(0 0 0 / 0.68) 2px 4px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 2px, rgb(0 0 0 / 0.68) 2px 4px);
+}
+
+/* Anime: neon night palette, rounded type, halftone and drifting petals. */
+html[data-look="anime"] {
+  color-scheme: dark;
+  --background: #170d22;
+  --surface: #22132f;
+  --surface-2: #2d1a3d;
+  --border: #45285c;
+  --foreground: #fff2f8;
+  --muted: #c9a9dc;
+  --accent: #ff6fb5;
+  --accent-2: #6fd3ff;
+  --font-geist-sans: var(--font-m-plus-rounded);
+}
+html[data-look="anime"] :is(h1, h2) {
+  font-weight: 800;
+  text-shadow: 3px 3px 0 color-mix(in oklab, var(--accent-2) 45%, transparent);
+}
+html[data-look="anime"] .bg-grid {
+  background-image: radial-gradient(color-mix(in oklab, var(--accent) 40%, transparent) 1.3px, transparent 1.7px);
+  background-size: 14px 14px;
+}
+html[data-look="anime"] img:is(.portrait, .photo) {
+  filter: saturate(1.45) contrast(1.08) brightness(1.06);
+  border-radius: 9999px;
+  border-color: transparent;
+  box-shadow:
+    0 0 0 5px var(--background),
+    0 0 0 9px var(--accent),
+    10px 10px 0 9px var(--accent-2);
+}
+.look-petals span {
+  position: absolute;
+  top: -2rem;
+  width: 0.9rem;
+  height: 0.7rem;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #ffd1e8, #ff8cc6);
+  opacity: 0.55;
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-3rem, 55vh, 0) rotate(200deg); }
+  100% { transform: translate3d(2rem, 110vh, 0) rotate(400deg); }
+}
+
+/* Old West: sepia parchment, saloon-sign headings, typewriter labels, wanted posters. */
+html[data-look="west"] {
+  color-scheme: light;
+  --background: #efe2c4;
+  --surface: #e7d4ad;
+  --surface-2: #dcc698;
+  --border: #b99a6a;
+  --foreground: #2b1d10;
+  --muted: #6b5233;
+  --accent: #9a3b12;
+  --accent-2: #6b4a1f;
+  --font-geist-sans: var(--font-libre-baskerville);
+  --font-geist-mono: var(--font-special-elite);
+}
+html[data-look="west"] body {
+  background-image:
+    radial-gradient(ellipse at center, transparent 55%, rgb(91 60 25 / 0.22) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+html[data-look="west"] :is(h1, h2) {
+  font-family: var(--font-rye), serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+html[data-look="west"] .bg-grid {
+  display: none;
+}
+html[data-look="west"] .text-gradient {
+  background: none;
+  color: var(--accent);
+}
+html[data-look="west"] img:is(.portrait, .photo) {
+  filter: sepia(0.85) contrast(1.15) brightness(0.95) saturate(0.8);
+  border-radius: 2px;
+  border: 3px solid var(--foreground);
+  padding: 8px;
+  background: #e9d6ab;
+  box-shadow: 6px 6px 0 rgb(43 29 16 / 0.25);
+  transform: rotate(-2deg);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 72%, rgb(0 0 0 / 0.75) 100%);
+  mask-image: radial-gradient(ellipse at center, #000 72%, rgb(0 0 0 / 0.75) 100%);
+}
+/* Fixed colours that assume a dark page, for the light looks. */
+html:is([data-look="west"], [data-look="comic"]) :is(.text-emerald-200, .text-emerald-200\/70) {
+  color: #2f5d2a;
+}
+html:is([data-look="west"], [data-look="comic"]) .bg-emerald-400 {
+  background-color: #3f7a36;
+}
+html:is([data-look="west"], [data-look="comic"]) .text-amber-300 {
+  color: #8a5a00;
+}
+
+/* Futuristic: deep navy glass, cyan hologram light, a horizon grid in the hero. */
+html[data-look="futuristic"] {
+  color-scheme: dark;
+  --background: #040914;
+  --surface: #0a1426;
+  --surface-2: #0f1d36;
+  --border: #1b3252;
+  --foreground: #e8f6ff;
+  --muted: #86a3c2;
+  --accent: #3ee6ff;
+  --accent-2: #9fb4ff;
+}
+html[data-look="futuristic"] :is(h1, h2) {
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+html[data-look="futuristic"] h1 {
+  text-shadow: 0 0 24px color-mix(in oklab, var(--accent) 40%, transparent);
+}
+html[data-look="futuristic"] .bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--accent) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent) 30%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(600px) rotateX(55deg) scale(2.2);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 10%, transparent 75%);
+}
+html[data-look="futuristic"] [class*="bg-surface"] {
+  backdrop-filter: blur(10px);
+}
+html[data-look="futuristic"] img:is(.portrait, .photo) {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+  border-radius: 0;
+  filter: saturate(0.7) contrast(1.1) brightness(1.05) drop-shadow(0 0 0 transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 70%, rgb(0 0 0 / 0.55));
+  mask-image: linear-gradient(to bottom, #000 0 70%, rgb(0 0 0 / 0.55));
+  background: var(--accent);
+}
+
+/* Cyberfunk: acid yellow and magenta on violet-black, angular type, glitch shadows. */
+html[data-look="cyberfunk"] {
+  color-scheme: dark;
+  --background: #0b0614;
+  --surface: #150a24;
+  --surface-2: #1f0f33;
+  --border: #3b1d57;
+  --foreground: #f6f0ff;
+  --muted: #b49bd0;
+  --accent: #fcee0a;
+  --accent-2: #ff2bd6;
+  --font-geist-sans: var(--font-chakra-petch);
+}
+html[data-look="cyberfunk"] :is(h1, h2) {
+  font-weight: 700;
+  text-transform: uppercase;
+  text-shadow: -2px 0 0 #00f0ff, 2px 0 0 var(--accent-2);
+}
+html[data-look="cyberfunk"] body {
+  background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
+}
+html[data-look="cyberfunk"] .bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--accent-2) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent-2) 35%, transparent) 1px, transparent 1px);
+}
+html[data-look="cyberfunk"] img:is(.portrait, .photo) {
+  clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%);
+  border-radius: 0;
+  filter: grayscale(1) contrast(1.35) brightness(1.05) sepia(1) hue-rotate(250deg) saturate(3.2);
+  box-shadow: 8px 8px 0 var(--accent);
+}
+
+/* Space: starfield with a black hole and its accretion disc behind the page. */
+html[data-look="space"] {
+  color-scheme: dark;
+  --background: #02010a;
+  --surface: #0b0918;
+  --surface-2: #131026;
+  --border: #251f45;
+  --foreground: #f1eefe;
+  --muted: #9d97c4;
+  --accent: #ffb347;
+  --accent-2: #8b7bff;
+  --font-geist-sans: var(--font-space-grotesk);
+}
+html[data-look="space"] .bg-grid {
+  display: none;
+}
+html[data-look="space"] h1 {
+  text-shadow: 0 0 30px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+.look-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 51% 34%, #ffe9c2 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 84%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 12%, #cfd2ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 24% 46%, #cfd2ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 74% 40%, #fff 50%, transparent 51%);
+  background-size: 420px 420px;
+  opacity: 0.8;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+.look-blackhole {
+  position: absolute;
+  right: -18rem;
+  top: -20rem;
+  width: 46rem;
+  height: 46rem;
+  opacity: 0.5;
+}
+.look-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ffb347, #ff6a3d, #8b7bff 35%, transparent 50%, #ffb347 70%, #ffe2a8 85%, #ffb347);
+  -webkit-mask-image: radial-gradient(circle, transparent 30%, #000 33%, #000 40%, transparent 62%);
+  mask-image: radial-gradient(circle, transparent 30%, #000 33%, #000 40%, transparent 62%);
+  filter: blur(6px);
+  transform: scaleY(0.38) rotate(-12deg);
+  animation: spin 40s linear infinite;
+}
+.look-horizon {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 60px 18px rgb(255 179 71 / 0.35), 0 0 0 2px rgb(255 226 168 / 0.5);
+}
+@keyframes spin {
+  to { transform: scaleY(0.38) rotate(348deg); }
+}
+@keyframes twinkle {
+  to { opacity: 0.45; }
+}
+html[data-look="space"] img:is(.portrait, .photo) {
+  border-radius: 9999px;
+  border-color: transparent;
+  filter: contrast(1.08) saturate(0.9);
+  box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--accent), 0 0 50px 10px color-mix(in oklab, var(--accent) 35%, transparent);
+  -webkit-mask-image: radial-gradient(circle, #000 64%, rgb(0 0 0 / 0.6) 71%);
+  mask-image: radial-gradient(circle, #000 64%, rgb(0 0 0 / 0.6) 71%);
+}
+
+/* Hero comic: an original bright comic-book style (not any publisher's). Ink outlines,
+   offset panel shadows, halftone dots and primary colours on newsprint. */
+html[data-look="comic"] {
+  color-scheme: light;
+  --background: #fff6df;
+  --surface: #ffffff;
+  --surface-2: #fff0c2;
+  --border: #141414;
+  --foreground: #141414;
+  --muted: #4a4a4a;
+  --accent: #e3262f;
+  --accent-2: #1e5cff;
+  --font-geist-sans: var(--font-comic-neue);
+}
+html[data-look="comic"] body {
+  background-image: radial-gradient(rgb(30 92 255 / 0.16) 1.4px, transparent 1.8px);
+  background-size: 12px 12px;
+}
+html[data-look="comic"] :is(h1, h2, h3) {
+  font-family: var(--font-bangers), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+html[data-look="comic"] h1 {
+  color: #ffd400;
+  -webkit-text-stroke: 2px #141414;
+  text-shadow: 5px 5px 0 var(--accent);
+}
+html[data-look="comic"] :is(.rounded-xl, .rounded-2xl)[class*="bg-surface"] {
+  border-width: 2px;
+  box-shadow: 5px 5px 0 #141414;
+}
+html[data-look="comic"] .bg-grid {
+  display: none;
+}
+html[data-look="comic"] img:is(.portrait, .photo) {
+  border-radius: 4px;
+  border: 4px solid #141414;
+  filter: saturate(1.5) contrast(1.25);
+  box-shadow: 8px 8px 0 var(--accent-2);
+  transform: rotate(2deg);
+  -webkit-mask-image: radial-gradient(#000 1.8px, rgb(0 0 0 / 0.82) 2.2px);
+  -webkit-mask-size: 5px 5px;
+  mask-image: radial-gradient(#000 1.8px, rgb(0 0 0 / 0.82) 2.2px);
+  mask-size: 5px 5px;
+}
+
+/* Noir comic: an original hard-boiled style. Ink black, grey rain, one red. */
+html[data-look="noir"] {
+  color-scheme: dark;
+  --background: #0b0b0b;
+  --surface: #151515;
+  --surface-2: #1e1e1e;
+  --border: #353535;
+  --foreground: #ececec;
+  --muted: #9a9a9a;
+  --accent: #e11d2e;
+  --accent-2: #f2f2f2;
+}
+html[data-look="noir"] :is(h1, h2) {
+  font-family: var(--font-bebas-neue), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+html[data-look="noir"] .bg-grid {
+  background-image: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 9px);
+  background-size: auto;
+}
+.look-noir-rain {
+  background-image: repeating-linear-gradient(105deg, transparent 0 22px, rgb(255 255 255 / 0.05) 22px 23px);
+  background-size: 200px 200px;
+  animation: rain 0.6s linear infinite;
+}
+@keyframes rain {
+  to { background-position: -50px 200px; }
+}
+html[data-look="noir"] img:is(.portrait, .photo) {
+  border-radius: 0;
+  border: 3px solid #ececec;
+  filter: grayscale(1) contrast(1.6) brightness(0.9);
+  box-shadow: 10px 10px 0 var(--accent);
+  -webkit-mask-image: linear-gradient(115deg, #000 55%, rgb(0 0 0 / 0.55) 55% 62%, #000 62%);
+  mask-image: linear-gradient(115deg, #000 55%, rgb(0 0 0 / 0.55) 55% 62%, #000 62%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .look-stars,
+  .look-disc,
+  .look-noir-rain {
+    animation: none;
+  }
+  .look-petals {
+    display: none;
+  }
+  img.portrait,
+  img.photo {
+    transition: none;
+  }
+}
+
+@media print {
+  .look-effect {
+    display: none;
+  }
+}
