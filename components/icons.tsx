@@ -137,15 +137,6 @@ export function EyeIcon({ className = "size-5" }: IconProps) {
   );
 }
 
-export function ChatIcon({ className = "size-5" }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
-      <path d="M8 9.5h8M8 12.5h5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function SendIcon({ className = "size-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>

@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { chat } from "@/data/chat";
-import { contact, site } from "@/data/site";
+import { contact } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
-import { ChatIcon, CloseIcon, MailIcon, SendIcon } from "./icons";
+import { ChatAvatar } from "./chat-avatar";
+import { CloseIcon, MailIcon, SendIcon } from "./icons";
 
 type Message = { role: "user" | "assistant"; content: string; error?: boolean };
 
@@ -101,7 +102,7 @@ function Chat() {
           className="fixed inset-x-2 bottom-2 flex max-h-[min(36rem,calc(100dvh-5rem))] flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl shadow-black/30 sm:inset-x-auto sm:bottom-4 sm:left-4 sm:w-[23rem]"
         >
           <header className="flex items-center gap-3 border-b border-border px-4 py-3">
-            <Avatar />
+            <ChatAvatar className="size-10" ink="var(--background)" paper="var(--accent)" />
             <div className="min-w-0 flex-1">
               <h2 className="text-sm font-semibold">{chat.title}</h2>
               <p className="truncate text-xs text-muted">{preview && !live ? "Preview · sample replies only" : chat.subtitle}</p>
@@ -194,25 +195,14 @@ function Chat() {
           }}
           aria-expanded={false}
           aria-controls="chat-panel"
-          className="flex items-center gap-2 rounded-full border border-border bg-surface py-1.5 pl-1.5 pr-4 text-sm font-medium shadow-lg shadow-black/20 transition-colors hover:border-accent/60"
+          className="chat-launcher flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-sm font-semibold"
         >
-          <Avatar small />
+          <ChatAvatar className="size-9" ink="var(--accent)" paper="var(--background)" />
           <span className="hidden sm:inline">{chat.title}</span>
           <span className="sm:hidden">Ask</span>
-          <ChatIcon className="size-4 text-accent" />
         </button>
       )}
     </div>
-  );
-}
-
-function Avatar({ small = false }: { small?: boolean }) {
-  return (
-    <span className={`relative shrink-0 ${small ? "size-8" : "size-10"}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is */}
-      <img src={site.photo} alt="" width={80} height={80} className="size-full rounded-full border border-border object-cover" />
-      <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-surface bg-emerald-400" aria-hidden="true" />
-    </span>
   );
 }
 

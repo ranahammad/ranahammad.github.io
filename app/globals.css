@@ -835,3 +835,26 @@ html.look-changing::view-transition-new(root) {
 html[data-look="gaming"] .portrait-frame:has(.portrait-hud) {
   margin-bottom: 2.6rem;
 }
+
+/* ---------- Ask about Rana: the floating launcher and avatar ---------- */
+/* Filled with the style's accent so it stands out from the page as it scrolls past,
+   with a soft glow and the same blur as the header behind it. */
+.chat-launcher {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2)));
+  color: var(--background);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--foreground) 14%, transparent),
+    0 10px 30px -6px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 4px 12px rgb(0 0 0 / 0.25);
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: chat-float 4s ease-in-out infinite;
+}
+.chat-launcher:hover { transform: translateY(-2px); animation-play-state: paused; }
+.chat-launcher:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+@keyframes chat-float { 50% { translate: 0 -3px; } }
+.chat-avatar-eyes { animation: chat-blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes chat-blink { 0%, 94%, 100% { scale: 1 1; } 96% { scale: 1 0.1; } }
+@media (prefers-reduced-motion: reduce) {
+  .chat-launcher, .chat-avatar-eyes { animation: none; }
+}
