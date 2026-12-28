@@ -2,7 +2,7 @@
 
 Verified sources that the playbook relies on. Each entry records what the source is, why it matters, how the playbook uses it, and when it was last checked.
 
-**Last verification:** 18 December 2026 for R1–R19; 20 December 2026 for R20–R21.
+**Last verification:** 18 December 2026 for R1–R19; 20 December 2026 for R20–R21; 27 December 2026 for R22; 28 December 2026 for R16, R17, R23 and R24.
 
 **What "verified" means here:** the page was opened, or its content was confirmed through search results, on the date shown. It does **not** mean a full audit of every claim in each source, and **legal interpretations have not been reviewed by counsel.** A formal link-by-link and legal audit is pending; it will be recorded in `reviews/RESEARCH_VALIDATION.md` at the final quality gate. Quantified claims are tracked in the [Claim register](CLAIM_REGISTER.md).
 
@@ -176,18 +176,20 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 
 - **URL:** <https://www.anthropic.com/engineering/building-effective-agents>
 - **Why it matters:** It distinguishes predefined workflows from autonomous agents and recommends the simplest pattern that works. The playbook uses that principle for agent design.
-- **Used in:** Book 03, Book 05.
+- **Key content used (verified 28 Dec 2026):** workflows are "systems where LLMs and tools are orchestrated through predefined code paths"; agents are systems where LLMs "dynamically direct their own processes and tool usage". Five workflow patterns: prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer. "Agentic systems often trade latency and cost for better task performance." Three principles: simplicity, transparency (show the agent's planning steps), and a carefully designed agent-computer interface. Published 19 December 2024; the page notes that much of the tooling it describes has since changed.
+- **Used in:** Book 03 (chapters 1 and 2), Book 05.
 - **Evidence class:** E2.
-- **Last checked:** 18 Dec 2026 (referenced from R15).
+- **Last checked:** 28 Dec 2026 (page opened; stored copy).
 
 ### R17. GitHub Spec Kit: spec-driven development
 
 - **URLs:** <https://github.com/github/spec-kit>; <https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/>
 - **What it is:** An open-source toolkit (September 2025) that puts specifications at the centre of agent-driven development. It works with several coding agents, including Copilot, Claude Code and Gemini CLI.
 - **Why it matters:** It is a concrete, tool-neutral example of specification-driven development.
-- **Used in:** Book 03.
+- **Phases (verified 28 Dec 2026 on the quick-start guide, <https://github.github.io/spec-kit/quickstart.html>):** constitution, specify, clarify, plan, checklist, tasks, analyze (read-only consistency check), implement, converge (check the code against spec, plan and tasks). Command names may change between releases; Book 03 chapter 4 maps the *phases*, not the command names.
+- **Used in:** Book 03 (chapter 4).
 - **Evidence class:** E2.
-- **Last checked:** 18 Dec 2026.
+- **Last checked:** 28 Dec 2026 (quick-start guide opened; stored copy).
 
 ## Author's own published material
 
@@ -245,6 +247,27 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 ### R11 update: OWASP Agentic Top 10 category names
 
 The first three categories are confirmed on OWASP's own page (<https://genai.owasp.org/ai-security-initiative/top-10-for-agentic-applications/>, checked 27 Dec 2026): **ASI01 Agent Goal Hijack, ASI02 Tool Misuse and Exploitation, ASI03 Identity and Privilege Abuse.** Book 03 cites only these three by name; the remaining categories should be read from the OWASP document.
+
+## Sources added in Milestone 2, PR B1 (Book 03 chapters 1, 2 and 4)
+
+### R23. How we built our multi-agent research system (Anthropic, 2025)
+
+- **URL:** <https://www.anthropic.com/engineering/multi-agent-research-system>
+- **What it is:** Anthropic's engineering account of the multi-agent system behind its research feature (a lead agent delegating to parallel sub-agents). Published 13 June 2025.
+- **Key content used:** agents typically use about 4× more tokens than chat interactions, and multi-agent systems about 15× more ([C-12](CLAIM_REGISTER.md)). Domains that require all agents to share the same context, or involve many dependencies between agents, are "not a good fit for multi-agent systems today"; "most coding tasks involve fewer truly parallelizable tasks than research".
+- **Not used:** the page's internal-evaluation comparison with a single agent, because it is a vendor's own evaluation on research tasks and does not transfer to coding.
+- **Used in:** Book 03, chapter 2.
+- **Evidence class:** E2 (vendor engineering account; figures are the vendor's own).
+- **Last checked:** 28 Dec 2026 (page opened).
+
+### R24. Don't Build Multi-Agents (Cognition, 2025)
+
+- **URL:** <https://cognition.com/blog/dont-build-multi-agents> (formerly cognition.ai)
+- **What it is:** a practitioner argument by Walden Yan (Cognition), published 12 June 2025, against multi-agent architectures for agents that must act reliably over long tasks.
+- **Key content used:** two principles: "Share context, and share full agent traces, not just individual messages"; "Actions carry implicit decisions, and conflicting decisions carry bad results". The simplest way to follow both is a single-threaded linear agent.
+- **Used in:** Book 03, chapter 2.
+- **Evidence class:** E2 (practitioner argument from a coding-agent vendor; not an experiment).
+- **Last checked:** 28 Dec 2026 (page opened).
 
 ## Research gaps (to be filled in later phases)
 
