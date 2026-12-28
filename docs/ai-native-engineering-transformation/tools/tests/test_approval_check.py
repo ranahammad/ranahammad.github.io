@@ -164,10 +164,46 @@ class Requirements(unittest.TestCase):
         self.assertIn("client systems without a recorded client approval", out)
 
     def test_custom_policy(self):
-        policy = {"sensitive_paths": ["src/reminders/"], "senior_roles": ["tech_lead"]}
+        policy = {"sensitive_paths": ["src/reminders/"], "security_sensitive_paths": [], "senior_roles": ["tech_lead"]}
         code, out = run(BASE, policy)
         self.assertEqual(code, 1)
         self.assertIn("sensitive path", out)
+
+
+class SecuritySensitivePaths(unittest.TestCase):
+    """Review of PR A, finding 1: security sign-off is enforced, not just promised."""
+
+    def high_human(self, paths, approvals):
+        return rec(author={"type": "human", "id": "Dev C"}, delegated_by=None, declared_risk_class="high",
+                   risk_factors=factors(impact="low"), changed_paths=paths, approvals=approvals)
+
+    def test_security_path_without_security_approver_fails(self):
+        code, out = run(self.high_human(["src/auth/login.py"],
+                                        [human("Lead D", "tech_lead"), human("Arch E", "architect")]))
+        self.assertEqual(code, 1)
+        self.assertIn("need at least one independent approval from the 'security' role", out)
+
+    def test_security_path_with_security_approver_passes(self):
+        code, out = run(self.high_human(["src/auth/login.py"],
+                                        [human("Dev B"), human("Sec F", "security")]))
+        self.assertEqual(code, 0, out)
+
+    def test_security_only_path_is_high(self):
+        r = rec(risk_factors=factors(impact="low"), declared_risk_class="low", changed_paths=["src/security/keys.py"])
+        ac.validate_record(r)
+        self.assertEqual(ac.classify(r, ac.DEFAULT_POLICY)[0], "high")
+
+    def test_general_high_path_needs_no_security_approver(self):
+        code, out = run(self.high_human(["src/payments/charge.py"],
+                                        [human("Dev B"), human("Lead D", "tech_lead")]))
+        self.assertEqual(code, 0, out)
+
+    def test_author_cannot_be_the_security_approver(self):
+        r = self.high_human(["src/auth/login.py"], [human("Dev B"), human("Sec F", "security")])
+        r["author"] = {"type": "human", "id": "Sec F"}
+        code, out = run(r)
+        self.assertEqual(code, 1)
+        self.assertIn("'security' role", out)
 
 
 class FailClosed(unittest.TestCase):
@@ -228,7 +264,13 @@ class FailClosed(unittest.TestCase):
     def test_invalid_policy(self):
         self.assertInvalid(json.dumps(BASE), "policy", json.dumps({"sensitive_paths": "src/"}))
         self.assertInvalid(json.dumps(BASE), "senior_roles",
-                           json.dumps({"sensitive_paths": [], "senior_roles": ["boss"]}))
+                           json.dumps({"sensitive_paths": [], "security_sensitive_paths": [],
+                                       "senior_roles": ["boss"]}))
+        self.assertInvalid(json.dumps(BASE), "missing key(s): security_sensitive_paths",
+                           json.dumps({"sensitive_paths": [], "senior_roles": ["tech_lead"]}))
+        self.assertInvalid(json.dumps(BASE), "policy.security_sensitive_paths",
+                           json.dumps({"sensitive_paths": [], "security_sensitive_paths": "src/auth/",
+                                       "senior_roles": ["tech_lead"]}))
 
     def test_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as d:

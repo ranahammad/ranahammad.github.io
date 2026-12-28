@@ -6,6 +6,11 @@
     "infra/",
     ".github/workflows/"
   ],
+  "security_sensitive_paths": [
+    "src/auth/",
+    "src/security/",
+    ".github/workflows/"
+  ],
   "senior_roles": [
     "senior_engineer",
     "tech_lead",

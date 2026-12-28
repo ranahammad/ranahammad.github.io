@@ -248,7 +248,7 @@ Autonomy is granted by risk class, not by enthusiasm. A change's risk class depe
 | --- | --- | --- | --- |
 | **Low** | Docs, tests, copy, dependency patches with passing CI | Draft and open PRs | Automated gates plus 1 human approval (a human merges) |
 | **Medium** | Feature code in well-tested modules, refactors | Draft PRs | 1 independent named reviewer (not the author or the delegator) |
-| **High** | Auth, payments, data migrations, infrastructure, CI/CD workflows, security config | Propose and analyse only; a human authors the change | 2 independent human approvals, at least one senior; security sign-off where relevant |
+| **High** | Auth, payments, data migrations, infrastructure, CI/CD workflows, security config | Propose and analyse only; a human authors the change | 2 independent human approvals, at least one senior; at least one from security when security-sensitive paths are touched (enforced by the approval check) |
 | **Restricted** | Production data access, secrets, client code, data or systems without the client's recorded approval | No agent access | Not delegated |
 
 Book 03, [chapter 6](books/03-agentic-engineering/chapters/06-security-tools-and-approval-gates.md#3-human-approval-gates) turns this table into exact classification rules and approval requirements, enforced by a fail-closed check (`tools/approval_check.py`).

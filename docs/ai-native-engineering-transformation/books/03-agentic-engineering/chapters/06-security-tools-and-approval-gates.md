@@ -113,6 +113,7 @@ A change's risk class depends on four factors plus two context checks, never on 
 | Reversibility | `easy` · `hard` · `irreversible` |
 | External exposure | `none` · `internal_users` · `external` |
 | Touches a sensitive path? | Derived from the changed paths and the sensitive-path policy (e.g. auth, payments, migrations, infrastructure, CI workflows) |
+| Touches a security-sensitive path? | Derived from a separate security-sensitive-path policy (e.g. authentication, secrets and key handling, CI workflows). A path can be in both lists |
 | Touches client code, data, systems or environments? | Yes or no; if yes, a recorded client approval is required |
 
 **Rules, evaluated in order; the first match wins:**
@@ -120,9 +121,11 @@ A change's risk class depends on four factors plus two context checks, never on 
 | Order | Class | Rule |
 | --- | --- | --- |
 | 1 | **Restricted** | Data sensitivity is `restricted`, OR it touches client systems without a recorded client approval |
-| 2 | **High** | Impact `high`, OR reversibility `irreversible`, OR data sensitivity `confidential`, OR it touches a sensitive path, OR (exposure `external` AND (impact `medium` OR reversibility `hard`)) |
+| 2 | **High** | Impact `high`, OR reversibility `irreversible`, OR data sensitivity `confidential`, OR it touches a sensitive or security-sensitive path, OR (exposure `external` AND (impact `medium` OR reversibility `hard`)) |
 | 3 | **Medium** | Impact `medium`, OR reversibility `hard`, OR exposure is not `none` |
 | 4 | **Low** | Everything else |
+
+**The external-exposure boundary is a policy choice.** Under rule 3, any change exposed to users (internal or external) is at least Medium, even when impact is low and the change is easy to reverse. For example, a low-impact, easily reversed copy change on a customer-facing page is Medium, so it needs an independent reviewer rather than any approver. This is a deliberately conservative choice made by this playbook, not an industry standard. It costs some extra review effort on small user-facing changes. An organisation can relax it, but it should record the decision and the reason.
 
 The author may declare a **higher** class than the computed one (stricter is allowed). Declaring a **lower** class fails the check.
 
@@ -132,13 +135,16 @@ The author may declare a **higher** class than the computed one (stricter is all
 | --- | --- | --- |
 | **Low** | Author the change | Tests and security scan pass; **1** human approval from someone other than the author |
 | **Medium** | Author the change | Tests and security scan pass; **1** human approval from someone who is neither the author nor the person who delegated the task (independent review) |
-| **High** | Analyse and propose only: **the change must be authored by a human** | Tests and security scan pass; **2** independent human approvals, at least one from a senior role (senior engineer, tech lead, architect or security) |
+| **High** | Analyse and propose only: **the change must be authored by a human** | Tests and security scan pass; **2** independent human approvals, at least one from a senior role (senior engineer, tech lead, architect or security). **If it touches a security-sensitive path, at least one of the approvals must come from the security role** |
 | **Restricted** | Nothing: no agent access | Not handled by this workflow. Use the organisation's restricted-change process. The check always fails. |
 
 Rules for every class:
 - Only humans approve. An AI review is advisory and **never counts** as an approval.
 - Each approver counts once. Approvals have a real date.
 - A change touching client systems needs the client approval reference, approver and date on record, whatever its class.
+- A change touching a security-sensitive path needs at least one independent approval from the security role, whatever else it needs. In practice such a change is always at least High.
+
+> **Limitation: client approval is checked for presence, not verified.** The check confirms that a client approval record exists and is well formed. It cannot tell whether the reference is genuine or whether the person who approved had the authority to do so. Before any agent is given access to client code, data, systems or environments, a named human must verify the approval against the client's authoritative record (for example the client's ticketing or change system) and note that they did so.
 
 ```mermaid
 flowchart TD
@@ -156,7 +162,7 @@ flowchart TD
 
 ```bash
 python3 docs/ai-native-engineering-transformation/tools/approval_check.py change.json
-# optional: --policy policy.json to set sensitive paths and senior roles
+# optional: --policy policy.json to set sensitive paths, security-sensitive paths and senior roles
 ```
 
 - **Exit 0, PASS:** the requirements for the class are met.
@@ -168,7 +174,8 @@ The change record format and worked examples are in [`tools/examples/`](../../..
 ### 3.4 Approval gates checklist
 
 - [ ] Every agent task brief states the declared risk class and the four factors
-- [ ] The sensitive-path policy is written down and enforced with CODEOWNERS or branch rules
+- [ ] The sensitive-path and security-sensitive-path policies are written down and enforced with CODEOWNERS or branch rules (security owns the security-sensitive paths)
+- [ ] Any client approval has been verified by a named human against the client's authoritative record, not just recorded
 - [ ] Agents cannot approve; AI review is configured as advisory
 - [ ] High-risk changes are authored by humans; agents only analyse and propose
 - [ ] Restricted data and unapproved client systems are unreachable from agent environments

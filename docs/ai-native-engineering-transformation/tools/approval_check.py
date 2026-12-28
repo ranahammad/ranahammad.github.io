@@ -31,7 +31,7 @@ Change record (JSON object, exactly these keys):
 Classification (first match wins):
   1 restricted  data_sensitivity restricted, OR client_systems without a valid client_approval
   2 high        impact high, OR reversibility irreversible, OR data_sensitivity confidential,
-                OR a changed path is under a sensitive path,
+                OR a changed path is under a sensitive or security-sensitive path,
                 OR (exposure external AND (impact medium OR reversibility hard))
   3 medium      impact medium, OR reversibility hard, OR exposure not none
   4 low         otherwise
@@ -44,7 +44,16 @@ Requirements:
   medium   >= 1 human approval from someone other than the author and the delegator
   high     author must be a human; >= 2 independent human approvals (not author, not delegator),
            at least one from a senior role
+  security-sensitive paths  additionally need >= 1 independent approval with role "security"
   restricted  always FAIL: not handled by this workflow
+
+Limitations (by design):
+  * client_approval is checked for PRESENCE AND SHAPE ONLY. The tool cannot tell whether the
+    reference is genuine or whether the approver had authority. A human must verify the approval
+    against the client's authoritative record before any agent is given access.
+  * All risk factors are declared by people; reviewers must challenge implausible classifications.
+  * Exposure to external users classifies as at least Medium even for a low-impact, easily
+    reversible change. This is a conservative policy choice of this playbook, not an industry standard.
 """
 import argparse
 import datetime
@@ -67,6 +76,9 @@ CHECK_VALUES = ["pass", "fail", "not_run"]
 DEFAULT_POLICY = {
     # Path prefixes whose changes are at least High risk. Adapt to the repository.
     "sensitive_paths": ["src/auth/", "src/payments/", "migrations/", "infra/", ".github/workflows/"],
+    # Path prefixes that are SECURITY-sensitive: at least High risk, AND at least one independent
+    # approval must come from the "security" role. A path may be in both lists.
+    "security_sensitive_paths": ["src/auth/", "src/security/", ".github/workflows/"],
     # Roles that satisfy the senior-approval requirement for High-risk changes.
     "senior_roles": ["senior_engineer", "tech_lead", "architect", "security"],
 }
@@ -121,10 +133,12 @@ def _enum(value, allowed, where, errors):
 
 def validate_policy(policy):
     errors = []
-    if _exact_keys(policy, ["sensitive_paths", "senior_roles"], "policy", errors):
-        sp, sr = policy["sensitive_paths"], policy["senior_roles"]
-        if not isinstance(sp, list) or not all(isinstance(p, str) and p.strip() for p in sp):
-            errors.append("policy.sensitive_paths must be a list of non-empty strings")
+    if _exact_keys(policy, ["sensitive_paths", "security_sensitive_paths", "senior_roles"], "policy", errors):
+        sr = policy["senior_roles"]
+        for key in ("sensitive_paths", "security_sensitive_paths"):
+            v = policy[key]
+            if not isinstance(v, list) or not all(isinstance(p, str) and p.strip() for p in v):
+                errors.append(f"policy.{key} must be a list of non-empty strings")
         if not isinstance(sr, list) or not sr or not all(r in ROLES for r in sr):
             errors.append(f"policy.senior_roles must be a non-empty list drawn from: {', '.join(ROLES)}")
     if errors:
@@ -187,6 +201,19 @@ def _norm(name):
     return " ".join(name.casefold().split())
 
 
+def _norm_path(path):
+    return posixpath.normpath(path.replace("\\", "/")).lstrip("/")
+
+
+def matching_paths(paths, prefixes):
+    pre = [_norm_path(x).rstrip("/") + "/" for x in prefixes]
+    return [p for p in paths if any((_norm_path(p) + "/").startswith(x) for x in pre)]
+
+
+def security_paths(rec, policy):
+    return matching_paths(rec["changed_paths"], policy["security_sensitive_paths"])
+
+
 def classify(rec, policy):
     f = rec["risk_factors"]
     client_ok = rec["client_approval"] is not None
@@ -194,11 +221,8 @@ def classify(rec, policy):
         return "restricted", "restricted data"
     if rec["client_systems"] and not client_ok:
         return "restricted", "client systems without a recorded client approval"
-    def norm(path):
-        return posixpath.normpath(path.replace("\\", "/")).lstrip("/")
-    prefixes = [norm(sp).rstrip("/") + "/" for sp in policy["sensitive_paths"]]
-    sensitive = [p for p in rec["changed_paths"]
-                 if any((norm(p) + "/").startswith(pre) for pre in prefixes)]
+    sensitive = sorted(set(matching_paths(rec["changed_paths"], policy["sensitive_paths"]))
+                       | set(security_paths(rec, policy)))
     if f["impact"] == "high":
         return "high", "high impact"
     if f["reversibility"] == "irreversible":
@@ -269,6 +293,10 @@ def evaluate(rec, policy):
         if not any(role in policy["senior_roles"] for _, role in independent):
             failures.append(f"high risk needs at least one independent approval from a senior role "
                             f"({', '.join(policy['senior_roles'])})")
+    sec = security_paths(rec, policy)
+    if sec and not any(role == "security" for _, role in independent):
+        failures.append(f"security-sensitive path(s) {', '.join(sec)} need at least one independent "
+                        "approval from the 'security' role")
     return ("FAIL" if failures else "PASS"), effective, why, failures
 
 
