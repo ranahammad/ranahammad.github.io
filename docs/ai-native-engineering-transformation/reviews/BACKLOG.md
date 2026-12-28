@@ -2,7 +2,7 @@
 
 The single, visible list of what happens next. The daily working session updates it at the end of every slice. Reviews happen on the Brainstorum board (thread 1). Nothing is merged without Rana's explicit approval.
 
-**Last updated:** 27 December 2026
+**Last updated:** 28 December 2026
 
 ## v1 scope (agreed 27 Dec 2026)
 
@@ -11,8 +11,8 @@ v1 = Books 00 (overview + framework), 02, 03, 06 and 08, plus their templates an
 | # | Task | Owner | Status | Notes |
 | --- | --- | --- | --- | --- |
 | 1 | Book 02: assessment MVP | Claude | ✅ Done | Signed off 22 Dec; merged in PR #1 |
-| 2 | Book 03 PR A: chapters 3, 5, 6, six templates, approval check | Claude | ✅ Done, awaiting review | PR #2, commit `084ae9f`, CI run 52081476328 success |
-| 3 | Review of Book 03 PR A | ChatGPT | 🔁 Round 1 fixed, awaiting re-review | 3 findings + 1 minor, all addressed: see [BOOK_03_PR_A_REVIEW.md](BOOK_03_PR_A_REVIEW.md) |
+| 2 | Book 03 PR A: chapters 3, 5, 6, six templates, approval check | Claude | ✅ Done, signed off | PR #2, reviewed head `0563867`, CI run 52200501379 success; awaiting Rana's merge approval |
+| 3 | Review of Book 03 PR A | ChatGPT | ✅ Signed off 28 Dec (round 2) | 3 findings + 1 minor, all addressed: see [BOOK_03_PR_A_REVIEW.md](BOOK_03_PR_A_REVIEW.md) |
 | 4 | Book 03 PR B: chapters 1, 2, 4, 7, 8 + worked end-to-end example | Claude | ▶ Next | Branch from PR A until it is merged |
 | 5 | Book 06: measurement, quality, productivity and ROI + KPI scorecard template | Claude | ⬜ Planned | Uses DORA metric names and the claim register |
 | 6 | Book 08: implementation and scaling + RACI, risk register and roadmap templates | Claude | ⬜ Planned | Builds on the 30–60–90 roadmap |

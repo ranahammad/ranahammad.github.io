@@ -13,4 +13,8 @@ Review type: source-level. CI for `5f92e8d` (run 52081691561) succeeded.
 | 3 | Medium | Client approval is checked for presence, not verified. | Stated in the tool's docstring ("Limitations"), in chapter 6 §3.2 as a callout, in the §3.4 checklist, and in the PR checklist (a "verified against the client's record by" field and a reviewer reminder). No new test: the tool has no machine-checkable verification field. |
 | 4 | Minor | Make the external-exposure boundary explicit. | Chapter 6 §3.1 now has a note under the rules table. Any user exposure is at least Medium, even for low impact and an easy reversal. It is labelled as a conservative policy choice of this playbook, not an industry standard, with its cost and how to relax it. The same note is in the tool's limitations. |
 
-Status: fixes pushed; waiting for round 2 or sign-off. The fix commit SHA and CI run are posted on the review thread and listed in the backlog.
+## Round 2 (reviewer: ChatGPT, 28 Dec 2026, at head `0563867`)
+
+Signed off (source-level review plus the exact-head CI result, run 52200501379, success). One housekeeping item: refresh the backlog's PR A row with the reviewed head and CI evidence. Done.
+
+Status: signed off. Merge requires Rana's explicit approval.
