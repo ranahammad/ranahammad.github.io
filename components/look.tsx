@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { defaultLook, isLook, lookIds, looks } from "@/data/looks";
 import { trackEvent } from "@/lib/analytics";
-import { ChevronDownIcon, PaletteIcon } from "./icons";
+import { EyeIcon } from "./icons";
 
 const STORAGE_KEY = "look";
 const EVENT = "lookchange";
@@ -49,93 +50,66 @@ export function setLook(id: string) {
   trackEvent(`look-${id}`);
 }
 
-/** The "Style" button in the header and its list of looks. */
+/**
+ * The eye button in the header. Each tap jumps to a random other look; the new design
+ * spreads out from the button while the old one dissolves, where the browser supports
+ * view transitions (and the visitor hasn't asked for reduced motion).
+ */
 export function LookSwitcher() {
   const current = useLook();
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
+  const [announce, setAnnounce] = useState<string | null>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        button.current?.focus();
-      }
-    };
-    const onPointer = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
-    };
-  }, [open]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const onClick = () => {
+    const others = looks.filter((l) => l.id !== current);
+    const next = others[Math.floor(Math.random() * others.length)];
+    const root = document.documentElement;
+    const apply = () => flushSync(() => setLook(next.id));
+
+    const r = button.current?.getBoundingClientRect();
+    if (r) {
+      root.style.setProperty("--look-x", `${r.left + r.width / 2}px`);
+      root.style.setProperty("--look-y", `${r.top + r.height / 2}px`);
+    }
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof document.startViewTransition !== "function") {
+      apply();
+    } else {
+      root.classList.add("look-changing");
+      const t = document.startViewTransition(apply);
+      t.finished.finally(() => root.classList.remove("look-changing"));
+    }
+
+    setAnnounce(next.label);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAnnounce(null), 2200);
+  };
 
   const active = looks.find((l) => l.id === current) ?? looks[0];
 
   return (
-    <div ref={root} className="relative">
+    <div className="relative">
       <button
         ref={button}
         type="button"
-        aria-expanded={open}
-        aria-controls="look-menu"
-        onClick={() => setOpen((o) => !o)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm font-medium transition-colors hover:border-accent/60 lg:min-h-9"
+        onClick={onClick}
+        title="Surprise me with another style"
+        className="group grid size-11 place-items-center rounded-full border border-border bg-surface text-accent transition-colors hover:border-accent/60 lg:size-10"
       >
-        <PaletteIcon className="size-4 text-accent" />
-        <span className="sr-only sm:not-sr-only">Style</span>
-        <span className="sr-only">: {active.label}</span>
-        <ChevronDownIcon className="hidden size-4 sm:block" />
+        <EyeIcon className="size-5 transition-transform duration-300 group-hover:scale-110 group-active:scale-90" />
+        <span className="sr-only">Change the site style at random. Current style: {active.label}</span>
       </button>
-      <div
-        id="look-menu"
-        hidden={!open}
-        className="absolute right-0 top-full z-50 mt-2 max-h-[calc(100dvh-5rem)] w-72 overflow-y-auto rounded-xl border border-border bg-background p-1.5 shadow-2xl shadow-black/50"
+      <p
+        aria-live="polite"
+        className={`pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap rounded-full border border-border bg-background px-3 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-accent shadow-lg shadow-black/40 transition-opacity duration-300 ${
+          announce ? "opacity-100" : "opacity-0"
+        }`}
       >
-        <p className="px-3 pb-1 pt-2 font-mono text-xs uppercase tracking-[0.2em] text-muted">Choose a style</p>
-        <ul>
-          {looks.map((l) => {
-            const selected = l.id === current;
-            return (
-              <li key={l.id}>
-                <button
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => {
-                    setLook(l.id);
-                    setOpen(false);
-                  }}
-                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-surface-2 focus-visible:bg-surface-2 ${
-                    selected ? "bg-surface-2" : ""
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-lg border border-border"
-                    style={{ background: l.swatch[0] }}
-                  >
-                    <span
-                      className="size-4 rounded-full"
-                      style={{ background: `linear-gradient(135deg, ${l.swatch[1]}, ${l.swatch[2]})` }}
-                    />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className={`block text-sm ${selected ? "text-accent" : "text-foreground"}`}>{l.label}</span>
-                    <span className="block text-xs text-muted">{l.description}</span>
-                  </span>
-                  {selected ? <span className="font-mono text-[0.65rem] uppercase tracking-wider text-accent">On</span> : null}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="border-t border-border px-3 pb-1.5 pt-2.5 text-xs text-muted">Links you share keep the style you picked.</p>
-      </div>
+        {announce ? `Style: ${announce}` : ""}
+      </p>
     </div>
   );
 }

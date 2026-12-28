@@ -6,12 +6,15 @@ import { useLook } from "./look";
 /**
  * Extra layers over the portrait for some looks: in Matrix the photo is redrawn as an
  * animated face of code glyphs (built from the real portrait, in the browser); in Old
- * West a hat sits on the frame and a sheriff's star is pinned to its corner.
+ * West a hat sits on the frame and a sheriff's star is pinned to its corner; in Gaming the
+ * photo becomes an 8-bit player with a HUD; in Shōnen a power-up aura flares behind it.
  */
 export function PortraitOverlay() {
   const look = useLook();
   if (look === "matrix") return <GlyphFace />;
   if (look === "west") return <WestFrame />;
+  if (look === "gaming") return <PixelPlayer />;
+  if (look === "shonen") return <Aura />;
   return null;
 }
 
@@ -135,5 +138,77 @@ function WestFrame() {
         </text>
       </svg>
     </>
+  );
+}
+
+/** The visible portrait image inside the same frame as `el`. */
+function visiblePortrait(el: HTMLElement | null) {
+  const frame = el?.parentElement;
+  return frame ? Array.from(frame.querySelectorAll<HTMLImageElement>("img.portrait")).find((i) => i.offsetParent !== null) : undefined;
+}
+
+/** The portrait at 8-bit resolution with a limited palette, plus a player HUD. */
+function PixelPlayer() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const el = canvas.current;
+    const img = visiblePortrait(el);
+    const ctx = el?.getContext("2d", { willReadFrequently: true });
+    if (!el || !img || !ctx) return;
+    const draw = () => {
+      const size = 48;
+      el.width = size;
+      el.height = size;
+      el.style.width = `${img.clientWidth}px`;
+      el.style.height = `${img.clientHeight}px`;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(img, 0, 0, size, size);
+      const frame = ctx.getImageData(0, 0, size, size);
+      const d = frame.data;
+      // Four levels per channel, with a slight push towards the arcade palette.
+      const q = (v: number) => Math.round(v / 85) * 85;
+      for (let i = 0; i < d.length; i += 4) {
+        d[i] = q(d[i] * 1.05);
+        d[i + 1] = q(d[i + 1]);
+        d[i + 2] = q(Math.min(255, d[i + 2] * 1.15));
+      }
+      ctx.putImageData(frame, 0, 0);
+    };
+    if (img.complete && img.naturalWidth) draw();
+    else img.addEventListener("load", draw, { once: true });
+    return () => img.removeEventListener("load", draw);
+  }, []);
+
+  return (
+    <>
+      <canvas ref={canvas} aria-hidden="true" className="portrait-pixels" />
+      <div aria-hidden="true" className="portrait-hud">
+        <span>P1</span>
+        <span>HP</span>
+        <span className="hp" />
+      </div>
+    </>
+  );
+}
+
+/** A jagged burst of energy behind the portrait. */
+function Aura() {
+  const points = Array.from({ length: 28 }, (_, i) => {
+    const a = (i / 28) * Math.PI * 2;
+    const r = i % 2 ? 34 : 50;
+    return `${(50 + Math.cos(a) * r).toFixed(1)},${(50 + Math.sin(a) * r).toFixed(1)}`;
+  }).join(" ");
+  return (
+    <svg aria-hidden="true" viewBox="0 0 100 100" className="portrait-aura">
+      <defs>
+        <radialGradient id="aura-fill">
+          <stop offset="0.35" stopColor="#fff3b0" />
+          <stop offset="0.7" stopColor="#ffc93c" />
+          <stop offset="1" stopColor="#ff3b3b" />
+        </radialGradient>
+      </defs>
+      <polygon points={points} fill="url(#aura-fill)" stroke="#000" strokeWidth="1.2" strokeLinejoin="round" />
+    </svg>
   );
 }

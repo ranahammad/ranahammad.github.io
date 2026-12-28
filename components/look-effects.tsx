@@ -10,7 +10,8 @@ import { useLook } from "./look";
 export function LookEffects() {
   const look = useLook();
   if (look === "matrix") return <CodeRain />;
-  if (look === "anime") return <Petals />;
+  if (look === "shonen") return <div aria-hidden="true" className="look-effect look-speedlines" />;
+  if (look === "sunset") return <Sunset />;
   if (look === "space") return <BlackHole />;
   if (look === "noir") return <div aria-hidden="true" className="look-effect look-noir-rain" />;
   return null;
@@ -64,21 +65,25 @@ function CodeRain() {
   return <canvas ref={canvas} aria-hidden="true" className="look-effect look-rain" />;
 }
 
-// Fixed positions and timings, so nothing random is rendered.
-const PETALS = [
-  [4, 0, 14], [12, 6, 17], [21, 2, 13], [29, 9, 19], [37, 4, 15], [46, 11, 18],
-  [54, 1, 14], [62, 7, 20], [70, 3, 16], [78, 10, 13], [86, 5, 18], [94, 8, 15],
-];
-
-function Petals() {
+/** The sun setting into a rolling sea, with its glint on the water. */
+function Sunset() {
+  const wave = (
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M0 20 Q 75 6 150 20 T 300 20 T 450 20 T 600 20 T 750 20 T 900 20 T 1050 20 T 1200 20 V40 H0Z"
+        fill="rgb(255 170 110 / 0.18)"
+      />
+    </svg>
+  );
   return (
-    <div aria-hidden="true" className="look-effect look-petals">
-      {PETALS.map(([left, delay, duration], i) => (
-        <span
-          key={i}
-          style={{ left: `${left}%`, animationDelay: `-${delay}s`, animationDuration: `${duration}s` }}
-        />
-      ))}
+    <div aria-hidden="true" className="look-effect look-sunset">
+      <div className="look-sun" />
+      <div className="look-sea">
+        <div className="look-glint" />
+        {wave}
+        {wave}
+        {wave}
+      </div>
     </div>
   );
 }

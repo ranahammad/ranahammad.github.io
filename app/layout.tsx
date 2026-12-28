@@ -2,13 +2,15 @@ import type { Metadata, Viewport } from "next";
 import {
   Bangers,
   Bebas_Neue,
-  Chakra_Petch,
   Comic_Neue,
+  Dela_Gothic_One,
+  Fraunces,
   Geist,
   Geist_Mono,
   Libre_Baskerville,
-  M_PLUS_Rounded_1c,
   Orbitron,
+  Pixelify_Sans,
+  Press_Start_2P,
   Rye,
   Space_Grotesk,
   Special_Elite,
@@ -40,14 +42,16 @@ const geistMono = Geist_Mono({
 const rye = Rye({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-rye" });
 const specialElite = Special_Elite({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-special-elite" });
 const libreBaskerville = Libre_Baskerville({ weight: ["400", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-libre-baskerville" });
-const mPlusRounded = M_PLUS_Rounded_1c({ weight: ["400", "700", "800"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-m-plus-rounded" });
 const orbitron = Orbitron({ weight: ["500", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-orbitron" });
-const chakraPetch = Chakra_Petch({ weight: ["400", "600", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-chakra-petch" });
 const spaceGrotesk = Space_Grotesk({ weight: ["400", "600", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-space-grotesk" });
 const bangers = Bangers({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-bangers" });
 const comicNeue = Comic_Neue({ weight: ["400", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-comic-neue" });
 const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-bebas-neue" });
-const lookFonts = [rye, specialElite, libreBaskerville, mPlusRounded, orbitron, chakraPetch, spaceGrotesk, bangers, comicNeue, bebasNeue].map((f) => f.variable).join(" ");
+const delaGothic = Dela_Gothic_One({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-dela-gothic" });
+const pixelify = Pixelify_Sans({ weight: ["500", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-pixelify" });
+const pressStart = Press_Start_2P({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-press-start" });
+const fraunces = Fraunces({ weight: ["500", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-fraunces" });
+const lookFonts = [rye, specialElite, libreBaskerville, orbitron, spaceGrotesk, bangers, comicNeue, bebasNeue, delaGothic, pixelify, pressStart, fraunces].map((f) => f.variable).join(" ");
 
 const defaultTitle = `${site.name} | ${site.role}, AI & Product Engineering`;
 

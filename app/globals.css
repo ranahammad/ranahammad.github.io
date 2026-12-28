@@ -280,52 +280,61 @@ html[data-look="matrix"] img:is(.portrait, .photo) {
   mask-image: repeating-linear-gradient(to bottom, #000 0 2px, rgb(0 0 0 / 0.68) 2px 4px);
 }
 
-/* Anime: neon night palette, rounded type, halftone and drifting petals. */
-html[data-look="anime"] {
+/* Shōnen: an original action-anime style (no series' characters, symbols or logos).
+   Ink-black panels, heavy headings, speed lines and a power-up aura. */
+html[data-look="shonen"] {
   color-scheme: dark;
-  --background: #170d22;
-  --surface: #22132f;
-  --surface-2: #2d1a3d;
-  --border: #45285c;
-  --foreground: #fff2f8;
-  --muted: #c9a9dc;
-  --accent: #ff6fb5;
-  --accent-2: #6fd3ff;
-  --font-geist-sans: var(--font-m-plus-rounded);
+  --background: #120b0a;
+  --surface: #1c1210;
+  --surface-2: #271814;
+  --border: #45291f;
+  --foreground: #fff4ea;
+  --muted: #cfae98;
+  --accent: #ff3b3b;
+  --accent-2: #ffc93c;
 }
-html[data-look="anime"] :is(h1, h2) {
-  font-weight: 800;
-  text-shadow: 3px 3px 0 color-mix(in oklab, var(--accent-2) 45%, transparent);
+html[data-look="shonen"] :is(h1, h2) {
+  font-family: var(--font-dela-gothic), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
-html[data-look="anime"] .bg-grid {
-  background-image: radial-gradient(color-mix(in oklab, var(--accent) 40%, transparent) 1.3px, transparent 1.7px);
-  background-size: 14px 14px;
+html[data-look="shonen"] h1 {
+  color: #fff;
+  -webkit-text-stroke: 1.5px #000;
+  text-shadow: 4px 4px 0 var(--accent), 8px 8px 0 #000;
 }
-html[data-look="anime"] img:is(.portrait, .photo) {
-  filter: saturate(1.45) contrast(1.08) brightness(1.06);
-  border-radius: 9999px;
-  border-color: transparent;
-  box-shadow:
-    0 0 0 5px var(--background),
-    0 0 0 9px var(--accent),
-    10px 10px 0 9px var(--accent-2);
+html[data-look="shonen"] .bg-grid {
+  background-image: repeating-linear-gradient(100deg, color-mix(in oklab, var(--accent-2) 18%, transparent) 0 2px, transparent 2px 26px);
+  background-size: auto;
 }
-.look-petals span {
+.look-speedlines {
+  background: repeating-conic-gradient(from 0deg at 70% 35%, rgb(255 255 255 / 0.06) 0deg 1.2deg, transparent 1.2deg 7deg);
+  -webkit-mask-image: radial-gradient(circle at 70% 35%, transparent 18%, #000 60%);
+  mask-image: radial-gradient(circle at 70% 35%, transparent 18%, #000 60%);
+  animation: speed-pulse 1.6s steps(2) infinite;
+}
+@keyframes speed-pulse {
+  50% { transform: rotate(1.5deg) scale(1.02); }
+}
+html[data-look="shonen"] .portrait-frame {
+  isolation: isolate;
+}
+html[data-look="shonen"] img:is(.portrait, .photo) {
+  border-radius: 6px;
+  border: 4px solid #000;
+  filter: contrast(1.35) saturate(1.35) brightness(1.03);
+  box-shadow: 7px 7px 0 var(--accent);
+  transform: rotate(-3deg);
+}
+.portrait-aura {
   position: absolute;
-  top: -2rem;
-  width: 0.9rem;
-  height: 0.7rem;
-  border-radius: 100% 0 100% 0;
-  background: linear-gradient(135deg, #ffd1e8, #ff8cc6);
-  opacity: 0.55;
-  animation-name: petal-fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  inset: -28%;
+  z-index: -1;
+  pointer-events: none;
+  animation: aura 1.4s ease-in-out infinite alternate;
 }
-@keyframes petal-fall {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(-3rem, 55vh, 0) rotate(200deg); }
-  100% { transform: translate3d(2rem, 110vh, 0) rotate(400deg); }
+@keyframes aura {
+  to { transform: scale(1.06) rotate(4deg); }
 }
 
 /* Old West: sepia parchment, saloon-sign headings, typewriter labels, wanted posters. */
@@ -423,37 +432,161 @@ html[data-look="futuristic"] img:is(.portrait, .photo) {
   background: var(--accent);
 }
 
-/* Cyberfunk: acid yellow and magenta on violet-black, angular type, glitch shadows. */
-html[data-look="cyberfunk"] {
+/* Gaming: an original arcade style (not any one game). Pixel type, CRT scanlines and a
+   HUD around the player. */
+html[data-look="gaming"] {
   color-scheme: dark;
-  --background: #0b0614;
-  --surface: #150a24;
-  --surface-2: #1f0f33;
-  --border: #3b1d57;
-  --foreground: #f6f0ff;
-  --muted: #b49bd0;
-  --accent: #fcee0a;
-  --accent-2: #ff2bd6;
-  --font-geist-sans: var(--font-chakra-petch);
+  --background: #0a0a1a;
+  --surface: #12122a;
+  --surface-2: #1a1a3a;
+  --border: #2e2e5e;
+  --foreground: #ecebff;
+  --muted: #9d9bd0;
+  --accent: #4dd8ff;
+  --accent-2: #ffcc00;
+  --font-geist-mono: var(--font-press-start);
 }
-html[data-look="cyberfunk"] :is(h1, h2) {
+html[data-look="gaming"] :is(h1, h2, h3) {
+  font-family: var(--font-pixelify), monospace;
   font-weight: 700;
-  text-transform: uppercase;
-  text-shadow: -2px 0 0 #00f0ff, 2px 0 0 var(--accent-2);
 }
-html[data-look="cyberfunk"] body {
-  background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
+html[data-look="gaming"] h1 {
+  text-shadow: 4px 4px 0 #ff3df2, 0 0 24px color-mix(in oklab, var(--accent) 50%, transparent);
 }
-html[data-look="cyberfunk"] .bg-grid {
+html[data-look="gaming"] .font-mono {
+  font-size: 0.62rem;
+  line-height: 1.7;
+}
+html[data-look="gaming"] body {
+  background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px);
+}
+html[data-look="gaming"] .bg-grid {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--accent-2) 35%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--accent-2) 35%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, var(--accent) 22%, transparent) 2px, transparent 2px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent) 22%, transparent) 2px, transparent 2px);
+  background-size: 32px 32px;
 }
-html[data-look="cyberfunk"] img:is(.portrait, .photo) {
-  clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%);
+html[data-look="gaming"] :is(.rounded-lg, .rounded-xl, .rounded-2xl) {
   border-radius: 0;
-  filter: grayscale(1) contrast(1.35) brightness(1.05) sepia(1) hue-rotate(250deg) saturate(3.2);
-  box-shadow: 8px 8px 0 var(--accent);
+}
+.portrait-pixels {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+  border: 4px solid var(--foreground);
+  box-shadow: 0 0 0 4px #000, 0 0 30px color-mix(in oklab, var(--accent) 40%, transparent);
+  background: #000;
+}
+html[data-look="gaming"] .portrait-frame:has(.portrait-pixels) img.portrait {
+  visibility: hidden;
+}
+.portrait-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-press-start), monospace;
+  font-size: 0.55rem;
+  color: var(--accent-2);
+}
+.portrait-hud .hp {
+  flex: 1;
+  height: 0.7rem;
+  border: 2px solid var(--foreground);
+  background: linear-gradient(to right, #39ff14 0 92%, transparent 92%);
+}
+
+/* Sunset: golden hour over a rolling ocean, drawn behind the page. */
+html[data-look="sunset"] {
+  color-scheme: dark;
+  --background: #1b1030;
+  --surface: #24163a;
+  --surface-2: #2e1c47;
+  --border: #4a2e5e;
+  --foreground: #fff2e8;
+  --muted: #d9b8c8;
+  --accent: #ff9a4d;
+  --accent-2: #ff5e8a;
+}
+html[data-look="sunset"] :is(h1, h2) {
+  font-family: var(--font-fraunces), serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+html[data-look="sunset"] .bg-grid {
+  display: none;
+}
+html[data-look="sunset"] [class*="bg-surface"] {
+  backdrop-filter: blur(8px);
+}
+.look-sunset {
+  background: linear-gradient(to bottom, #1b1030 0%, #2c1745 40%, #6b2a5c 62%, #c4466b 73%, #ff9a4d 80%);
+  opacity: 0.75;
+}
+.look-sun {
+  position: absolute;
+  left: 84%;
+  top: 80%;
+  width: 22vmin;
+  height: 22vmin;
+  border-radius: 50%;
+  transform: translate(-50%, -42%);
+  background: radial-gradient(circle, #ffe3a3 0 45%, #ffb35c 60%, rgb(255 154 77 / 0) 72%);
+}
+.look-sea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 80%;
+  bottom: 0;
+  background: linear-gradient(to bottom, #3a2250, #14203a 45%, #0c1426);
+  overflow: hidden;
+}
+.look-sea svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200%;
+  height: 2.5rem;
+  animation: waves 14s linear infinite;
+}
+.look-sea svg:nth-of-type(2) {
+  top: 35%;
+  opacity: 0.6;
+  animation-duration: 20s;
+  animation-direction: reverse;
+}
+.look-sea svg:nth-of-type(3) {
+  top: 65%;
+  opacity: 0.4;
+  animation-duration: 26s;
+}
+.look-glint {
+  position: absolute;
+  left: 84%;
+  top: 0;
+  width: 16vmin;
+  height: 100%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(to bottom, rgb(255 200 120 / 0.5) 0 2px, transparent 2px 9px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  animation: glint 3s ease-in-out infinite alternate;
+}
+@keyframes waves {
+  to { transform: translateX(-50%); }
+}
+@keyframes glint {
+  to { opacity: 0.5; transform: translateX(-50%) scaleX(1.3); }
+}
+html[data-look="sunset"] img:is(.portrait, .photo) {
+  border-radius: 9999px;
+  border-color: transparent;
+  filter: sepia(0.25) saturate(1.25) hue-rotate(-8deg) brightness(1.04);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 70%, transparent), 0 0 60px 8px rgb(255 154 77 / 0.35);
 }
 
 /* Space: starfield with a black hole and its accretion disc behind the page. */
@@ -622,11 +755,12 @@ html[data-look="noir"] img:is(.portrait, .photo) {
 @media (prefers-reduced-motion: reduce) {
   .look-stars,
   .look-disc,
-  .look-noir-rain {
+  .look-noir-rain,
+  .look-speedlines,
+  .look-sea svg,
+  .look-glint,
+  .portrait-aura {
     animation: none;
-  }
-  .look-petals {
-    display: none;
   }
   img.portrait,
   img.photo {
@@ -675,4 +809,29 @@ html[data-look="west"] .portrait-frame img:is(.portrait, .photo) {
   transform: rotate(12deg);
   filter: drop-shadow(0 3px 2px rgb(43 29 16 / 0.4));
   pointer-events: none;
+}
+
+/* Changing style: the new design spreads out from the eye button in a widening circle
+   while the old one dissolves (View Transitions API, where the browser supports it). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.look-changing::view-transition-old(root) {
+  animation: look-dissolve 1s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+html.look-changing::view-transition-new(root) {
+  animation: look-reveal 1s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes look-reveal {
+  0% { clip-path: circle(0 at var(--look-x, 100%) var(--look-y, 0)); filter: blur(10px) saturate(2) brightness(1.6); }
+  55% { filter: blur(2px) saturate(1.3) brightness(1.15); }
+  100% { clip-path: circle(150vmax at var(--look-x, 100%) var(--look-y, 0)); filter: none; }
+}
+@keyframes look-dissolve {
+  100% { transform: scale(0.94); filter: blur(6px) hue-rotate(120deg) contrast(1.4); opacity: 0.4; }
+}
+html[data-look="gaming"] .portrait-frame:has(.portrait-hud) {
+  margin-bottom: 2.6rem;
 }

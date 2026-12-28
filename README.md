@@ -177,13 +177,13 @@ All content lives in typed modules in `data/`; pages and components only read fr
 
 ### Styles
 
-The **Style** button in the header switches the whole site between designs: Original, Futuristic, Matrix, Anime, Cyberfunk, Old West, Space, Hero comic and Noir comic. Each one changes the colours, fonts and background, and masks the portrait (and any `<img class="photo">`) to match.
+The **eye** button at the top right switches the whole site to a random other design: Original, Futuristic, Matrix, Shōnen, Gaming, Old West, Sunset, Space, Hero comic or Noir comic. The new design spreads out from the button while the old one dissolves (View Transitions API; browsers without it, and visitors who prefer reduced motion, switch instantly). Each one changes the colours, fonts and background, and masks the portrait (and any `<img class="photo">`) to match.
 
 - The choice is saved in the browser and applied before the first paint (`lookScript` in `components/look.tsx`), so pages don't flash the default.
 - Links from the Share drawer carry the style as `?look=<id>`, so the person you send it to sees the same design. Opening such a link also saves that style for them.
 - Fonts used by a style are not preloaded. A browser downloads them only when that style is switched on.
-- Animated backgrounds (code rain, petals, black hole, rain) are switched off for visitors who prefer reduced motion.
-- In Matrix the portrait is redrawn as an animated face of code glyphs, sampled from the real photo in the browser. In Old West an original hat and sheriff's star sit on the poster frame (`components/portrait-overlay.tsx`).
+- Animated backgrounds (code rain, speed lines, ocean, black hole, rain) are switched off for visitors who prefer reduced motion.
+- In Matrix the portrait is redrawn as an animated face of code glyphs, sampled from the real photo in the browser. In Old West an original hat and sheriff's star sit on the poster frame; in Gaming the photo becomes an 8-bit player with a HUD; in Shōnen an energy burst flares behind it (`components/portrait-overlay.tsx`).
 
 To add a style:
 1. Add an entry to `looks` in `data/looks.ts`: id, label, description and three swatch colours.
@@ -191,7 +191,7 @@ To add a style:
 3. For a new font, load it in `app/layout.tsx` with `preload: false` and add its variable to `lookFonts`.
 4. For an animated background, add a component to `components/look-effects.tsx`.
 
-The Hero comic and Noir comic styles are original designs. Don't use publishers' names, logos, characters or signature styling.
+Shōnen, Gaming, Hero comic and Noir comic are original designs. Don't use any series', game's or publisher's names, logos, characters or signature styling.
 
 ### Journal
 

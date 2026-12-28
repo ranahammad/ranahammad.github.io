@@ -1,5 +1,5 @@
 /**
- * Site designs ("looks") offered by the switcher in the header. The chosen look is
+ * Site designs ("looks"). The eye button in the header jumps to a random one. The chosen look is
  * stored in the browser and set as <html data-look="…"> before first paint.
  * Links shared from the Share drawer carry it as ?look=<id>.
  *
@@ -22,9 +22,10 @@ export const looks: Look[] = [
   { id: "original", label: "Original", description: "The everyday dark studio", swatch: ["#07090d", "#5eead4", "#a78bfa"] },
   { id: "futuristic", label: "Futuristic", description: "Holographic glass and a horizon grid", swatch: ["#040914", "#3ee6ff", "#9fb4ff"] },
   { id: "matrix", label: "Matrix", description: "Green code rain on black", swatch: ["#000000", "#00ff66", "#7dffb0"] },
-  { id: "anime", label: "Anime", description: "Neon night, sakura and halftone", swatch: ["#170d22", "#ff6fb5", "#6fd3ff"] },
-  { id: "cyberfunk", label: "Cyberfunk", description: "Acid yellow, hot magenta, glitch", swatch: ["#0b0614", "#fcee0a", "#ff2bd6"] },
+  { id: "shonen", label: "Shōnen", description: "Ink, speed lines and a power-up aura", swatch: ["#120b0a", "#ff3b3b", "#ffc93c"] },
+  { id: "gaming", label: "Gaming", description: "Pixel HUD, CRT glow and an 8-bit player", swatch: ["#0a0a1a", "#4dd8ff", "#ffcc00"] },
   { id: "west", label: "Old West", description: "Sepia parchment and wanted posters", swatch: ["#efe2c4", "#9a3b12", "#6b4a1f"] },
+  { id: "sunset", label: "Sunset", description: "Golden hour over a rolling ocean", swatch: ["#1b1030", "#ff9a4d", "#ff5e8a"] },
   { id: "space", label: "Space", description: "Starfield and a black hole on the horizon", swatch: ["#02010a", "#ffb347", "#8b7bff"] },
   { id: "comic", label: "Hero comic", description: "Bold panels, halftone and primary colours", swatch: ["#fff6df", "#e3262f", "#1e5cff"] },
   { id: "noir", label: "Noir comic", description: "Ink black, rain and a single red", swatch: ["#0b0b0b", "#e11d2e", "#f2f2f2"] },
