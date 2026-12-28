@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { PortraitOverlay } from "./portrait-overlay";
 
 /**
  * Shows one portrait per browser session. `portraitScript` (inlined in <head>) picks an index
@@ -8,7 +9,7 @@ import { site } from "@/data/site";
  */
 export function Portrait({ className = "" }: { className?: string }) {
   return (
-    <>
+    <div className="portrait-frame relative w-fit">
       <style>{portraitCss}</style>
       {site.portraits.map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is
@@ -24,7 +25,8 @@ export function Portrait({ className = "" }: { className?: string }) {
           className={`portrait ${className}`}
         />
       ))}
-    </>
+      <PortraitOverlay />
+    </div>
   );
 }
 

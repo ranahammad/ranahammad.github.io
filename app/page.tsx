@@ -1,17 +1,16 @@
 import Link from "next/link";
 import { CaseStudyCard } from "@/components/case-study-card";
 import { ContactLinks } from "@/components/contact-links";
-import { DownloadMenu } from "@/components/download-menu";
 import { Portrait } from "@/components/portrait";
 import { Container } from "@/components/container";
-import { ArrowRightIcon, LinkedInIcon } from "@/components/icons";
+import { ArrowRightIcon } from "@/components/icons";
 import { RecommendationCard } from "@/components/recommendation-card";
 import { Section } from "@/components/section";
 import { caseStudies, featuredSlugs, getCaseStudy } from "@/data/case-studies";
 import { experience } from "@/data/experience";
 import { publishedProjects as projects } from "@/data/projects";
 import { recommendations } from "@/data/recommendations";
-import { contact, keyMetrics, site } from "@/data/site";
+import { keyMetrics, site } from "@/data/site";
 
 const featured = featuredSlugs.map((slug) => getCaseStudy(slug)).filter((c) => c !== undefined);
 /** Recommendations shown on the home page, in this order. */
@@ -32,11 +31,6 @@ function noBreak(text: string) {
     ),
   );
 }
-
-const button =
-  "inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 text-sm font-medium transition-colors";
-const primary = `${button} border-accent bg-accent text-background hover:bg-accent/90`;
-const secondary = `${button} border-border bg-surface text-foreground hover:border-accent/60`;
 
 function MoreLink({ href, children }: { href: string; children: string }) {
   return (
@@ -94,28 +88,6 @@ export default function Home() {
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <ul className="mt-10 flex flex-wrap gap-3">
-                <li>
-                  <Link href="/work/" className={primary}>
-                    View my work
-                    <ArrowRightIcon />
-                  </Link>
-                </li>
-                <li>
-                  <DownloadMenu className={secondary}>Download CV</DownloadMenu>
-                </li>
-                <li>
-                  <a href="#contact" className={secondary}>
-                    Contact me
-                  </a>
-                </li>
-                <li>
-                  <a href={contact.linkedin} target="_blank" rel="me noopener" className={secondary}>
-                    <LinkedInIcon />
-                    LinkedIn
-                  </a>
-                </li>
-              </ul>
             </div>
           </div>
 

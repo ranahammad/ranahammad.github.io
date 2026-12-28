@@ -233,3 +233,628 @@ body {
 .journal-prose tr:last-child td {
   border-bottom: 0;
 }
+
+/* ------------------------------------------------------------------------------
+   Looks: alternative site designs chosen with the Style switcher (data/looks.ts).
+   Each look overrides the colour tokens and fonts, and masks photos (img.photo,
+   which includes the portrait) to suit the design. Plain CSS outside Tailwind's
+   layers, so these rules win over utility classes.
+   ------------------------------------------------------------------------------ */
+
+.look-effect {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+img.portrait,
+img.photo {
+  transition: filter 0.4s ease, border-radius 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+/* Matrix: phosphor green on black, monospace everywhere, code rain behind. */
+html[data-look="matrix"] {
+  color-scheme: dark;
+  --background: #000000;
+  --surface: #020d05;
+  --surface-2: #05180a;
+  --border: #0d3a1a;
+  --foreground: #c4ffd2;
+  --muted: #4cae69;
+  --accent: #00ff66;
+  --accent-2: #7dffb0;
+  --font-geist-sans: var(--font-geist-mono);
+}
+html[data-look="matrix"] .look-rain {
+  opacity: 0.16;
+}
+html[data-look="matrix"] :is(h1, h2) {
+  text-shadow: 0 0 18px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+html[data-look="matrix"] img:is(.portrait, .photo) {
+  filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(5) contrast(1.25) brightness(0.85);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 40px color-mix(in oklab, var(--accent) 35%, transparent);
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 2px, rgb(0 0 0 / 0.68) 2px 4px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 2px, rgb(0 0 0 / 0.68) 2px 4px);
+}
+
+/* Shōnen: an original action-anime style (no series' characters, symbols or logos).
+   Ink-black panels, heavy headings, speed lines and a power-up aura. */
+html[data-look="shonen"] {
+  color-scheme: dark;
+  --background: #120b0a;
+  --surface: #1c1210;
+  --surface-2: #271814;
+  --border: #45291f;
+  --foreground: #fff4ea;
+  --muted: #cfae98;
+  --accent: #ff3b3b;
+  --accent-2: #ffc93c;
+}
+html[data-look="shonen"] :is(h1, h2) {
+  font-family: var(--font-dela-gothic), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+html[data-look="shonen"] h1 {
+  color: #fff;
+  -webkit-text-stroke: 1.5px #000;
+  text-shadow: 4px 4px 0 var(--accent), 8px 8px 0 #000;
+}
+html[data-look="shonen"] .bg-grid {
+  background-image: repeating-linear-gradient(100deg, color-mix(in oklab, var(--accent-2) 18%, transparent) 0 2px, transparent 2px 26px);
+  background-size: auto;
+}
+.look-speedlines {
+  background: repeating-conic-gradient(from 0deg at 70% 35%, rgb(255 255 255 / 0.06) 0deg 1.2deg, transparent 1.2deg 7deg);
+  -webkit-mask-image: radial-gradient(circle at 70% 35%, transparent 18%, #000 60%);
+  mask-image: radial-gradient(circle at 70% 35%, transparent 18%, #000 60%);
+  animation: speed-pulse 1.6s steps(2) infinite;
+}
+@keyframes speed-pulse {
+  50% { transform: rotate(1.5deg) scale(1.02); }
+}
+html[data-look="shonen"] .portrait-frame {
+  isolation: isolate;
+}
+html[data-look="shonen"] img:is(.portrait, .photo) {
+  border-radius: 6px;
+  border: 4px solid #000;
+  filter: contrast(1.35) saturate(1.35) brightness(1.03);
+  box-shadow: 7px 7px 0 var(--accent);
+  transform: rotate(-3deg);
+}
+.portrait-aura {
+  position: absolute;
+  inset: -28%;
+  z-index: -1;
+  pointer-events: none;
+  animation: aura 1.4s ease-in-out infinite alternate;
+}
+@keyframes aura {
+  to { transform: scale(1.06) rotate(4deg); }
+}
+
+/* Old West: sepia parchment, saloon-sign headings, typewriter labels, wanted posters. */
+html[data-look="west"] {
+  color-scheme: light;
+  --background: #efe2c4;
+  --surface: #e7d4ad;
+  --surface-2: #dcc698;
+  --border: #b99a6a;
+  --foreground: #2b1d10;
+  --muted: #6b5233;
+  --accent: #9a3b12;
+  --accent-2: #6b4a1f;
+  --font-geist-sans: var(--font-libre-baskerville);
+  --font-geist-mono: var(--font-special-elite);
+}
+html[data-look="west"] body {
+  background-image:
+    radial-gradient(ellipse at center, transparent 55%, rgb(91 60 25 / 0.22) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+html[data-look="west"] :is(h1, h2) {
+  font-family: var(--font-rye), serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+html[data-look="west"] .bg-grid {
+  display: none;
+}
+html[data-look="west"] .text-gradient {
+  background: none;
+  color: var(--accent);
+}
+html[data-look="west"] img:is(.portrait, .photo) {
+  filter: sepia(0.85) contrast(1.15) brightness(0.95) saturate(0.8);
+  border-radius: 2px;
+  border: 3px solid var(--foreground);
+  padding: 8px;
+  background: #e9d6ab;
+  box-shadow: 6px 6px 0 rgb(43 29 16 / 0.25);
+  transform: rotate(-2deg);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 72%, rgb(0 0 0 / 0.75) 100%);
+  mask-image: radial-gradient(ellipse at center, #000 72%, rgb(0 0 0 / 0.75) 100%);
+}
+/* Fixed colours that assume a dark page, for the light looks. */
+html:is([data-look="west"], [data-look="comic"]) :is(.text-emerald-200, .text-emerald-200\/70) {
+  color: #2f5d2a;
+}
+html:is([data-look="west"], [data-look="comic"]) .bg-emerald-400 {
+  background-color: #3f7a36;
+}
+html:is([data-look="west"], [data-look="comic"]) .text-amber-300 {
+  color: #8a5a00;
+}
+
+/* Futuristic: deep navy glass, cyan hologram light, a horizon grid in the hero. */
+html[data-look="futuristic"] {
+  color-scheme: dark;
+  --background: #040914;
+  --surface: #0a1426;
+  --surface-2: #0f1d36;
+  --border: #1b3252;
+  --foreground: #e8f6ff;
+  --muted: #86a3c2;
+  --accent: #3ee6ff;
+  --accent-2: #9fb4ff;
+}
+html[data-look="futuristic"] :is(h1, h2) {
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+html[data-look="futuristic"] h1 {
+  text-shadow: 0 0 24px color-mix(in oklab, var(--accent) 40%, transparent);
+}
+html[data-look="futuristic"] .bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--accent) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent) 30%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(600px) rotateX(55deg) scale(2.2);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 10%, transparent 75%);
+}
+html[data-look="futuristic"] [class*="bg-surface"] {
+  backdrop-filter: blur(10px);
+}
+html[data-look="futuristic"] img:is(.portrait, .photo) {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+  border-radius: 0;
+  filter: saturate(0.7) contrast(1.1) brightness(1.05) drop-shadow(0 0 0 transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 70%, rgb(0 0 0 / 0.55));
+  mask-image: linear-gradient(to bottom, #000 0 70%, rgb(0 0 0 / 0.55));
+  background: var(--accent);
+}
+
+/* Gaming: an original arcade style (not any one game). Pixel type, CRT scanlines and a
+   HUD around the player. */
+html[data-look="gaming"] {
+  color-scheme: dark;
+  --background: #0a0a1a;
+  --surface: #12122a;
+  --surface-2: #1a1a3a;
+  --border: #2e2e5e;
+  --foreground: #ecebff;
+  --muted: #9d9bd0;
+  --accent: #4dd8ff;
+  --accent-2: #ffcc00;
+  --font-geist-mono: var(--font-press-start);
+}
+html[data-look="gaming"] :is(h1, h2, h3) {
+  font-family: var(--font-pixelify), monospace;
+  font-weight: 700;
+}
+html[data-look="gaming"] h1 {
+  text-shadow: 4px 4px 0 #ff3df2, 0 0 24px color-mix(in oklab, var(--accent) 50%, transparent);
+}
+html[data-look="gaming"] .font-mono {
+  font-size: 0.62rem;
+  line-height: 1.7;
+}
+html[data-look="gaming"] body {
+  background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px);
+}
+html[data-look="gaming"] .bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--accent) 22%, transparent) 2px, transparent 2px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent) 22%, transparent) 2px, transparent 2px);
+  background-size: 32px 32px;
+}
+html[data-look="gaming"] :is(.rounded-lg, .rounded-xl, .rounded-2xl) {
+  border-radius: 0;
+}
+.portrait-pixels {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+  border: 4px solid var(--foreground);
+  box-shadow: 0 0 0 4px #000, 0 0 30px color-mix(in oklab, var(--accent) 40%, transparent);
+  background: #000;
+}
+html[data-look="gaming"] .portrait-frame:has(.portrait-pixels) img.portrait {
+  visibility: hidden;
+}
+.portrait-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-press-start), monospace;
+  font-size: 0.55rem;
+  color: var(--accent-2);
+}
+.portrait-hud .hp {
+  flex: 1;
+  height: 0.7rem;
+  border: 2px solid var(--foreground);
+  background: linear-gradient(to right, #39ff14 0 92%, transparent 92%);
+}
+
+/* Sunset: golden hour over a rolling ocean, drawn behind the page. */
+html[data-look="sunset"] {
+  color-scheme: dark;
+  --background: #1b1030;
+  --surface: #24163a;
+  --surface-2: #2e1c47;
+  --border: #4a2e5e;
+  --foreground: #fff2e8;
+  --muted: #d9b8c8;
+  --accent: #ff9a4d;
+  --accent-2: #ff5e8a;
+}
+html[data-look="sunset"] :is(h1, h2) {
+  font-family: var(--font-fraunces), serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+html[data-look="sunset"] .bg-grid {
+  display: none;
+}
+html[data-look="sunset"] [class*="bg-surface"] {
+  backdrop-filter: blur(8px);
+}
+.look-sunset {
+  background: linear-gradient(to bottom, #1b1030 0%, #2c1745 40%, #6b2a5c 62%, #c4466b 73%, #ff9a4d 80%);
+  opacity: 0.75;
+}
+.look-sun {
+  position: absolute;
+  left: 84%;
+  top: 80%;
+  width: 22vmin;
+  height: 22vmin;
+  border-radius: 50%;
+  transform: translate(-50%, -42%);
+  background: radial-gradient(circle, #ffe3a3 0 45%, #ffb35c 60%, rgb(255 154 77 / 0) 72%);
+}
+.look-sea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 80%;
+  bottom: 0;
+  background: linear-gradient(to bottom, #3a2250, #14203a 45%, #0c1426);
+  overflow: hidden;
+}
+.look-sea svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200%;
+  height: 2.5rem;
+  animation: waves 14s linear infinite;
+}
+.look-sea svg:nth-of-type(2) {
+  top: 35%;
+  opacity: 0.6;
+  animation-duration: 20s;
+  animation-direction: reverse;
+}
+.look-sea svg:nth-of-type(3) {
+  top: 65%;
+  opacity: 0.4;
+  animation-duration: 26s;
+}
+.look-glint {
+  position: absolute;
+  left: 84%;
+  top: 0;
+  width: 16vmin;
+  height: 100%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(to bottom, rgb(255 200 120 / 0.5) 0 2px, transparent 2px 9px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  animation: glint 3s ease-in-out infinite alternate;
+}
+@keyframes waves {
+  to { transform: translateX(-50%); }
+}
+@keyframes glint {
+  to { opacity: 0.5; transform: translateX(-50%) scaleX(1.3); }
+}
+html[data-look="sunset"] img:is(.portrait, .photo) {
+  border-radius: 9999px;
+  border-color: transparent;
+  filter: sepia(0.25) saturate(1.25) hue-rotate(-8deg) brightness(1.04);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 70%, transparent), 0 0 60px 8px rgb(255 154 77 / 0.35);
+}
+
+/* Space: starfield with a black hole and its accretion disc behind the page. */
+html[data-look="space"] {
+  color-scheme: dark;
+  --background: #02010a;
+  --surface: #0b0918;
+  --surface-2: #131026;
+  --border: #251f45;
+  --foreground: #f1eefe;
+  --muted: #9d97c4;
+  --accent: #ffb347;
+  --accent-2: #8b7bff;
+  --font-geist-sans: var(--font-space-grotesk);
+}
+html[data-look="space"] .bg-grid {
+  display: none;
+}
+html[data-look="space"] h1 {
+  text-shadow: 0 0 30px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+.look-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 51% 34%, #ffe9c2 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 84%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 12%, #cfd2ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 24% 46%, #cfd2ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 74% 40%, #fff 50%, transparent 51%);
+  background-size: 420px 420px;
+  opacity: 0.8;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+.look-blackhole {
+  position: absolute;
+  right: -18rem;
+  top: -20rem;
+  width: 46rem;
+  height: 46rem;
+  opacity: 0.5;
+}
+.look-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ffb347, #ff6a3d, #8b7bff 35%, transparent 50%, #ffb347 70%, #ffe2a8 85%, #ffb347);
+  -webkit-mask-image: radial-gradient(circle, transparent 30%, #000 33%, #000 40%, transparent 62%);
+  mask-image: radial-gradient(circle, transparent 30%, #000 33%, #000 40%, transparent 62%);
+  filter: blur(6px);
+  transform: scaleY(0.38) rotate(-12deg);
+  animation: spin 40s linear infinite;
+}
+.look-horizon {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 60px 18px rgb(255 179 71 / 0.35), 0 0 0 2px rgb(255 226 168 / 0.5);
+}
+@keyframes spin {
+  to { transform: scaleY(0.38) rotate(348deg); }
+}
+@keyframes twinkle {
+  to { opacity: 0.45; }
+}
+html[data-look="space"] img:is(.portrait, .photo) {
+  border-radius: 9999px;
+  border-color: transparent;
+  filter: contrast(1.08) saturate(0.9);
+  box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--accent), 0 0 50px 10px color-mix(in oklab, var(--accent) 35%, transparent);
+  -webkit-mask-image: radial-gradient(circle, #000 64%, rgb(0 0 0 / 0.6) 71%);
+  mask-image: radial-gradient(circle, #000 64%, rgb(0 0 0 / 0.6) 71%);
+}
+
+/* Hero comic: an original bright comic-book style (not any publisher's). Ink outlines,
+   offset panel shadows, halftone dots and primary colours on newsprint. */
+html[data-look="comic"] {
+  color-scheme: light;
+  --background: #fff6df;
+  --surface: #ffffff;
+  --surface-2: #fff0c2;
+  --border: #141414;
+  --foreground: #141414;
+  --muted: #4a4a4a;
+  --accent: #e3262f;
+  --accent-2: #1e5cff;
+  --font-geist-sans: var(--font-comic-neue);
+}
+html[data-look="comic"] body {
+  background-image: radial-gradient(rgb(30 92 255 / 0.16) 1.4px, transparent 1.8px);
+  background-size: 12px 12px;
+}
+html[data-look="comic"] :is(h1, h2, h3) {
+  font-family: var(--font-bangers), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+html[data-look="comic"] h1 {
+  color: #ffd400;
+  -webkit-text-stroke: 2px #141414;
+  text-shadow: 5px 5px 0 var(--accent);
+}
+html[data-look="comic"] :is(.rounded-xl, .rounded-2xl)[class*="bg-surface"] {
+  border-width: 2px;
+  box-shadow: 5px 5px 0 #141414;
+}
+html[data-look="comic"] .bg-grid {
+  display: none;
+}
+html[data-look="comic"] img:is(.portrait, .photo) {
+  border-radius: 4px;
+  border: 4px solid #141414;
+  filter: saturate(1.5) contrast(1.25);
+  box-shadow: 8px 8px 0 var(--accent-2);
+  transform: rotate(2deg);
+  -webkit-mask-image: radial-gradient(#000 1.8px, rgb(0 0 0 / 0.82) 2.2px);
+  -webkit-mask-size: 5px 5px;
+  mask-image: radial-gradient(#000 1.8px, rgb(0 0 0 / 0.82) 2.2px);
+  mask-size: 5px 5px;
+}
+
+/* Noir comic: an original hard-boiled style. Ink black, grey rain, one red. */
+html[data-look="noir"] {
+  color-scheme: dark;
+  --background: #0b0b0b;
+  --surface: #151515;
+  --surface-2: #1e1e1e;
+  --border: #353535;
+  --foreground: #ececec;
+  --muted: #9a9a9a;
+  --accent: #e11d2e;
+  --accent-2: #f2f2f2;
+}
+html[data-look="noir"] :is(h1, h2) {
+  font-family: var(--font-bebas-neue), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+html[data-look="noir"] .bg-grid {
+  background-image: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 9px);
+  background-size: auto;
+}
+.look-noir-rain {
+  background-image: repeating-linear-gradient(105deg, transparent 0 22px, rgb(255 255 255 / 0.05) 22px 23px);
+  background-size: 200px 200px;
+  animation: rain 0.6s linear infinite;
+}
+@keyframes rain {
+  to { background-position: -50px 200px; }
+}
+html[data-look="noir"] img:is(.portrait, .photo) {
+  border-radius: 0;
+  border: 3px solid #ececec;
+  filter: grayscale(1) contrast(1.6) brightness(0.9);
+  box-shadow: 10px 10px 0 var(--accent);
+  -webkit-mask-image: linear-gradient(115deg, #000 55%, rgb(0 0 0 / 0.55) 55% 62%, #000 62%);
+  mask-image: linear-gradient(115deg, #000 55%, rgb(0 0 0 / 0.55) 55% 62%, #000 62%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .look-stars,
+  .look-disc,
+  .look-noir-rain,
+  .look-speedlines,
+  .look-sea svg,
+  .look-glint,
+  .portrait-aura {
+    animation: none;
+  }
+  img.portrait,
+  img.photo {
+    transition: none;
+  }
+}
+
+@media print {
+  .look-effect {
+    display: none;
+  }
+}
+
+/* Portrait overlays (components/portrait-overlay.tsx). */
+.portrait-glyphs {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 40px color-mix(in oklab, var(--accent) 35%, transparent);
+  background: #000;
+}
+html[data-look="matrix"] .portrait-frame:has(.portrait-glyphs) img.portrait {
+  visibility: hidden;
+}
+html[data-look="west"] .portrait-frame {
+  transform: rotate(-2deg);
+}
+html[data-look="west"] .portrait-frame img:is(.portrait, .photo) {
+  transform: none;
+}
+.portrait-hat {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 70%;
+  transform: translate(-50%, -62%) rotate(-6deg);
+  filter: drop-shadow(0 4px 2px rgb(43 29 16 / 0.35));
+  pointer-events: none;
+}
+.portrait-star {
+  position: absolute;
+  right: -10%;
+  bottom: -10%;
+  width: 34%;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 3px 2px rgb(43 29 16 / 0.4));
+  pointer-events: none;
+}
+
+/* Changing style: the new design spreads out from the eye button in a widening circle
+   while the old one dissolves (View Transitions API, where the browser supports it). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.look-changing::view-transition-old(root) {
+  animation: look-dissolve 1s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+html.look-changing::view-transition-new(root) {
+  animation: look-reveal 1s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes look-reveal {
+  0% { clip-path: circle(0 at var(--look-x, 100%) var(--look-y, 0)); filter: blur(10px) saturate(2) brightness(1.6); }
+  55% { filter: blur(2px) saturate(1.3) brightness(1.15); }
+  100% { clip-path: circle(150vmax at var(--look-x, 100%) var(--look-y, 0)); filter: none; }
+}
+@keyframes look-dissolve {
+  100% { transform: scale(0.94); filter: blur(6px) hue-rotate(120deg) contrast(1.4); opacity: 0.4; }
+}
+html[data-look="gaming"] .portrait-frame:has(.portrait-hud) {
+  margin-bottom: 2.6rem;
+}
+
+/* ---------- Ask about Rana: the floating launcher and avatar ---------- */
+/* Filled with the style's accent so it stands out from the page as it scrolls past,
+   with a soft glow and the same blur as the header behind it. */
+.chat-launcher {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2)));
+  color: var(--background);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--foreground) 14%, transparent),
+    0 10px 30px -6px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 4px 12px rgb(0 0 0 / 0.25);
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: chat-float 4s ease-in-out infinite;
+}
+.chat-launcher:hover { transform: translateY(-2px); animation-play-state: paused; }
+.chat-launcher:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+@keyframes chat-float { 50% { translate: 0 -3px; } }
+.chat-avatar-eyes { animation: chat-blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes chat-blink { 0%, 94%, 100% { scale: 1 1; } 96% { scale: 1 0.1; } }
+@media (prefers-reduced-motion: reduce) {
+  .chat-launcher, .chat-avatar-eyes { animation: none; }
+}

@@ -5,14 +5,15 @@
   "scripts": {
     "predev": "node --no-warnings scripts/generate-journal-og.mjs",
     "dev": "next dev",
-    "prebuild": "node --no-warnings scripts/generate-profile.mjs && node --no-warnings scripts/generate-journal-og.mjs",
+    "prebuild": "node --no-warnings scripts/generate-profile.mjs && node --no-warnings scripts/generate-chatbot-knowledge.mjs && node --no-warnings scripts/generate-journal-og.mjs",
     "build": "next build",
     "postbuild": "node -e \"require('fs').copyFileSync('CNAME','out/CNAME')\"",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "check": "npm run lint && npm run typecheck",
     "preview": "npx --yes serve@latest out",
-    "profile": "node --no-warnings scripts/generate-profile.mjs"
+    "profile": "node --no-warnings scripts/generate-profile.mjs",
+    "chatbot:knowledge": "node --no-warnings scripts/generate-profile.mjs && node --no-warnings scripts/generate-chatbot-knowledge.mjs"
   },
   "dependencies": {
     "gray-matter": "4.0.3",

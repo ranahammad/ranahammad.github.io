@@ -1,10 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Bangers,
+  Bebas_Neue,
+  Comic_Neue,
+  Dela_Gothic_One,
+  Fraunces,
+  Geist,
+  Geist_Mono,
+  Libre_Baskerville,
+  Orbitron,
+  Pixelify_Sans,
+  Press_Start_2P,
+  Rye,
+  Space_Grotesk,
+  Special_Elite,
+} from "next/font/google";
 import { Analytics } from "@/components/analytics";
 import { OpenOnHash } from "@/components/open-on-hash";
-import { ShareDrawer } from "@/components/share-drawer";
+import { SideRails } from "@/components/side-rails";
+import { ChatPanel } from "@/components/chat-panel";
 import { SiteFooter } from "@/components/site-footer";
 import { portraitScript } from "@/components/portrait";
+import { lookScript } from "@/components/look";
+import { LookEffects } from "@/components/look-effects";
 import { SiteHeader } from "@/components/site-header";
 import { education } from "@/data/experience";
 import { contact, site } from "@/data/site";
@@ -19,6 +37,22 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+// Fonts used only by the alternative looks (data/looks.ts). Not preloaded: a browser
+// downloads them only once a look that uses them is switched on.
+const rye = Rye({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-rye" });
+const specialElite = Special_Elite({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-special-elite" });
+const libreBaskerville = Libre_Baskerville({ weight: ["400", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-libre-baskerville" });
+const orbitron = Orbitron({ weight: ["500", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-orbitron" });
+const spaceGrotesk = Space_Grotesk({ weight: ["400", "600", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-space-grotesk" });
+const bangers = Bangers({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-bangers" });
+const comicNeue = Comic_Neue({ weight: ["400", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-comic-neue" });
+const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-bebas-neue" });
+const delaGothic = Dela_Gothic_One({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-dela-gothic" });
+const pixelify = Pixelify_Sans({ weight: ["500", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-pixelify" });
+const pressStart = Press_Start_2P({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-press-start" });
+const fraunces = Fraunces({ weight: ["500", "700"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-fraunces" });
+const lookFonts = [rye, specialElite, libreBaskerville, orbitron, spaceGrotesk, bangers, comicNeue, bebasNeue, delaGothic, pixelify, pressStart, fraunces].map((f) => f.variable).join(" ");
 
 const defaultTitle = `${site.name} | ${site.role}, AI & Product Engineering`;
 
@@ -95,11 +129,13 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${lookFonts} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: portraitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: lookScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
+        <LookEffects />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
@@ -111,7 +147,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
-        <ShareDrawer />
+        <SideRails />
+        <ChatPanel />
         <OpenOnHash />
         <script
           type="application/ld+json"

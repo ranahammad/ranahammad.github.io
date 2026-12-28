@@ -1,52 +1,31 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { site } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
+import { DrawerHeading, EdgeDrawer, drawerItem as item } from "./edge-drawer";
+import { useLook } from "./look";
+import { defaultLook, looks } from "@/data/looks";
 import { LinkedInIcon, LinkIcon, MailIcon, ShareIcon, WhatsAppIcon, XIcon } from "./icons";
 
 const noSubscribe = () => () => {};
 
 /**
- * A "Share" tab fixed to the right edge of every page. It pulls out a drawer with
- * LinkedIn, WhatsApp, X, email, copy link and, where the browser offers it, the
- * system share sheet. Closes on Escape, outside click and navigation.
+ * The "Share" tab on the right edge: LinkedIn, WhatsApp, X, email, copy link and,
+ * where the browser offers it, the system share sheet.
  */
 export function ShareDrawer() {
   const pathname = usePathname();
-  const url = `${site.url}${pathname}`;
-  // The drawer belongs to the page it was opened on, so it closes when the page changes.
-  const [openOn, setOpenOn] = useState<string | null>(null);
-  const open = openOn === pathname;
+  const look = useLook();
+  // Shared links carry the visitor's chosen look, so the recipient sees the same design.
+  const url = `${site.url}${pathname}${look === defaultLook ? "" : `?look=${look}`}`;
   const [copied, setCopied] = useState(false);
   const canShare = useSyncExternalStore(
     noSubscribe,
     () => typeof navigator.share === "function",
     () => false,
   );
-  const root = useRef<HTMLDivElement>(null);
-  const tab = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpenOn(null);
-        tab.current?.focus();
-      }
-    };
-    const onPointer = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpenOn(null);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
-    };
-  }, [open]);
-
   const enc = encodeURIComponent;
   // Fixed text, so the links rendered at build time match the ones rendered in the browser.
   const text = `${site.name}, ${site.role}`;
@@ -77,68 +56,50 @@ export function ShareDrawer() {
     }
   };
 
-  const item =
-    "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-foreground transition-colors hover:bg-surface-2 focus-visible:bg-surface-2";
-
   return (
-    <div
-      ref={root}
-      className={`fixed bottom-20 right-0 z-30 flex items-end transition-transform sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:items-start duration-300 ease-out motion-reduce:transition-none print:hidden ${
-        open ? "translate-x-0" : "translate-x-60"
-      }`}
-    >
-      <button
-        ref={tab}
-        type="button"
-        aria-expanded={open}
-        aria-controls="share-drawer"
-        onClick={() => setOpenOn(open ? null : pathname)}
-        className="flex w-9 flex-col items-center gap-2 rounded-l-xl border border-r-0 border-border bg-surface/95 py-3 text-xs font-medium text-muted shadow-lg shadow-black/40 backdrop-blur transition-colors hover:text-accent aria-expanded:text-accent"
-      >
-        <ShareIcon className="size-4" />
-        <span className="[writing-mode:vertical-rl] rotate-180 tracking-wide">Share</span>
-      </button>
-      <div
-        id="share-drawer"
-        inert={!open}
-        className="w-60 rounded-tl-xl border sm:rounded-tl-none sm:rounded-bl-xl border-r-0 border-border bg-background p-2 shadow-2xl shadow-black/50"
-      >
-        <p className="px-3 pb-1 pt-2 font-mono text-xs uppercase tracking-[0.2em] text-muted">Share this page</p>
-        <ul>
-          {targets.map((t) => (
-            <li key={t.name}>
-              <a
-                href={t.href}
-                target={t.name === "Email" ? undefined : "_blank"}
-                rel="noopener noreferrer"
-                onClick={() => {
-                  trackEvent(`share-${t.name.toLowerCase()}`);
-                  setOpenOn(null);
-                }}
-                className={item}
-              >
-                <t.icon className="size-4 text-muted" />
-                {t.name}
-                {t.name === "Email" ? null : <span className="sr-only"> (opens in a new tab)</span>}
-              </a>
-            </li>
-          ))}
-          <li>
-            <button type="button" onClick={onCopy} className={item}>
-              <LinkIcon className="size-4 text-muted" />
-              <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
-            </button>
-          </li>
-          {canShare ? (
+    <EdgeDrawer id="share-drawer" label="Share" icon={ShareIcon} side="right" upOnPhones>
+      {(close) => (
+        <>
+          <DrawerHeading>Share this page</DrawerHeading>
+          {look === defaultLook ? null : (
+            <p className="px-3 pb-1 text-xs text-muted">Shared in the {looks.find((l) => l.id === look)?.label} style</p>
+          )}
+          <ul>
+            {targets.map((t) => (
+              <li key={t.name}>
+                <a
+                  href={t.href}
+                  target={t.name === "Email" ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    trackEvent(`share-${t.name.toLowerCase()}`);
+                    close();
+                  }}
+                  className={item}
+                >
+                  <t.icon className="size-4 text-muted" />
+                  {t.name}
+                  {t.name === "Email" ? null : <span className="sr-only"> (opens in a new tab)</span>}
+                </a>
+              </li>
+            ))}
             <li>
-              <button type="button" onClick={onNative} className={item}>
-                <ShareIcon className="size-4 text-muted" />
-                More options…
+              <button type="button" onClick={onCopy} className={item}>
+                <LinkIcon className="size-4 text-muted" />
+                <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
               </button>
             </li>
-          ) : null}
-        </ul>
-      </div>
-    </div>
+            {canShare ? (
+              <li>
+                <button type="button" onClick={onNative} className={item}>
+                  <ShareIcon className="size-4 text-muted" />
+                  More options…
+                </button>
+              </li>
+            ) : null}
+          </ul>
+        </>
+      )}
+    </EdgeDrawer>
   );
 }

@@ -36,13 +36,11 @@ That led to a more structured view of agentic development:
 
 ---
 
-## 2. The entertainment lab: BingeRadarHub and RadarClip
+## 2. The entertainment lab: RadarClip
 
 The creative side of the year had a very different soundtrack: anime, movies, streaming shows and short-form video.
 
-**BingeRadarHub** explored a sharp entertainment voice, built around the promise: “We watch the trash so you don't have to.” The format leaned into concise reviews, rankings, hot takes and fast-moving Shorts.
-
-The idea then connected to **RadarClip**, a project exploring how AI could help take a video from an idea towards a finished short-form production.
+That interest led to **RadarClip**, a project exploring how AI could help take a video from an idea towards a finished short-form production.
 
 ![RadarClip Studio's Ideas board, with video ideas in columns for Ideas, Scripted, Approved, In production, Ready to post and Published, each card showing a score such as “86% Bingeworthy”.](/images/journal/2026/radarclip-ideas-board.webp "RadarClip Studio's idea board: each video moves from idea to published, one column at a time. Screenshot from the RadarClip user manual, with sample titles.")
 
@@ -92,9 +90,7 @@ Google Flow became another experiment worth testing for short-form video product
 
 Professional learning remained part of the picture.
 
-The Google Professional Machine Learning Engineer path was one of the learning directions explored, alongside a wider certification roadmap involving AI and project delivery.
-
-The more useful idea was to connect learning to practical work: recommendation systems, cloud infrastructure, model training, deployment and monitoring.
+The useful part was connecting learning to practical work: recommendation systems, cloud infrastructure, model training, deployment and monitoring.
 
 A certificate can structure a learning journey. A working project demonstrates whether the concepts have actually stuck.
 

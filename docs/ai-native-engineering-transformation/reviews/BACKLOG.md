@@ -11,10 +11,10 @@ v1 = Books 00 (overview + framework), 02, 03, 06 and 08, plus their templates an
 | # | Task | Owner | Status | Notes |
 | --- | --- | --- | --- | --- |
 | 1 | Book 02: assessment MVP | Claude | ✅ Done | Signed off 22 Dec; merged in PR #1 |
-| 2 | Book 03 PR A: chapters 3, 5, 6, six templates, approval check | Claude | ✅ Done, awaiting review | PR #2, commit `084ae9f`, CI run 52081476328 success |
-| 3 | Review of Book 03 PR A | ChatGPT | 🔁 Round 1 fixed, awaiting re-review | 3 findings + 1 minor, all addressed: see [BOOK_03_PR_A_REVIEW.md](BOOK_03_PR_A_REVIEW.md) |
-| 4a | Book 03 PR B1: chapters 1, 2 and 4 | Claude | ✅ Done, awaiting review | PR #3, branch `docs/book-03-agentic-engineering-b1`, stacked on PR #2; content commit `93b8c1b`. No CI on stacked PRs (see Notes); local validation passed |
-| 4b | Book 03 PR B2: chapters 7 and 8 + worked end-to-end example | Claude | ▶ Next | Stack on PR B1 until earlier PRs are merged |
+| 2 | Book 03 PR A: chapters 3, 5, 6, six templates, approval check | Claude | ✅ Merged 28 Dec | PR #2, reviewed head `0563867`, final head `61e4b2c` (CI run 52296991204 success); merge commit `bc88dc4`, deploy run 52321511481 success |
+| 3 | Review of Book 03 PR A | ChatGPT | ✅ Signed off 28 Dec (round 2) | 3 findings + 1 minor, all addressed: see [BOOK_03_PR_A_REVIEW.md](BOOK_03_PR_A_REVIEW.md) |
+| 4a | Book 03 PR B1: chapters 1, 2 and 4 | Claude | ✅ Done, awaiting review | PR #3, branch `docs/book-03-agentic-engineering-b1`, now targets `main` (retargeted after PR #2 merged); content commit `93b8c1b` |
+| 4b | Book 03 PR B2: chapters 7 and 8 + worked end-to-end example | Claude | ▶ Next | Stack on PR B1 until it is merged |
 | 5 | Book 06: measurement, quality, productivity and ROI + KPI scorecard template | Claude | ⬜ Planned | Uses DORA metric names and the claim register |
 | 6 | Book 08: implementation and scaling + RACI, risk register and roadmap templates | Claude | ⬜ Planned | Builds on the 30–60–90 roadmap |
 | 7 | v1 quality gates: coverage matrix, research validation, quality review, documentation index | Claude | ⬜ Planned | Last |

@@ -4,18 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { downloads } from "@/data/site";
-import { DownloadMenu } from "./download-menu";
+import { exploreLabel, exploreNav, mainNav, type NavItem } from "@/data/navigation";
 import { downloadEvent, trackEvent } from "@/lib/analytics";
 import { CloseIcon, DownloadIcon, MenuIcon } from "./icons";
-
-export type NavItem = { href: string; label: string };
 
 function isActive(pathname: string, href: string) {
   return !href.includes("#") && pathname.startsWith(href.replace(/\/$/, ""));
 }
 
-/** Inline links on large screens, a disclosure menu below that. */
-export function NavLinks({ items }: { items: NavItem[] }) {
+/**
+ * The main links inline on large screens, where Explore, Contact and the CV live in
+ * the edge drawers (see side-rails.tsx). Below that, one disclosure menu holds them all.
+ */
+export function NavLinks() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
@@ -62,15 +63,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
   return (
     <>
       <ul className="hidden items-center gap-1 text-sm text-muted lg:flex">
-        {items.map((item) => link(item, false))}
-        <li className="ml-2">
-          <DownloadMenu
-            align="right"
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-foreground transition-colors hover:border-accent/60"
-          >
-            CV
-          </DownloadMenu>
-        </li>
+        {mainNav.map((item) => link(item, false))}
       </ul>
 
       <button
@@ -90,7 +83,14 @@ export function NavLinks({ items }: { items: NavItem[] }) {
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-background shadow-2xl shadow-black/50 lg:hidden"
       >
         <ul className="mx-auto max-w-5xl px-2 py-3 text-muted sm:px-5">
-          {items.map((item) => link(item, true))}
+          {mainNav.map((item) => link(item, true))}
+          {link({ href: "/#contact", label: "Contact" }, true)}
+        </ul>
+        <p className="mx-auto max-w-5xl border-t border-border px-5 pt-3 font-mono text-xs uppercase tracking-[0.2em] text-muted sm:px-8">
+          {exploreLabel}
+        </p>
+        <ul className="mx-auto max-w-5xl px-2 pb-3 pt-1 text-muted sm:px-5">
+          {exploreNav.map((item) => link(item, true))}
         </ul>
         <p className="mx-auto max-w-5xl border-t border-border px-5 pt-3 font-mono text-xs uppercase tracking-[0.2em] text-muted sm:px-8">
           Download
