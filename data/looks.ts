@@ -1,5 +1,6 @@
 /**
- * Site designs ("looks"). The eye button in the header jumps to a random one. The chosen look is
+ * Site designs ("looks"). The eye button in the header jumps to a random one; the arrow
+ * beside it lists them all. The chosen look is
  * stored in the browser and set as <html data-look="…"> before first paint.
  * Links shared from the Share drawer carry it as ?look=<id>.
  *

@@ -178,7 +178,7 @@ All content lives in typed modules in `data/`; pages and components only read fr
 
 ### Styles
 
-The **eye** button at the top right switches the whole site to a random other design: Original, Futuristic, Matrix, Shōnen, Gaming, Old West, Sunset, Space, Hero comic or Noir comic. The new design spreads out from the button while the old one dissolves (View Transitions API; browsers without it, and visitors who prefer reduced motion, switch instantly). Each one changes the colours, fonts and background, and masks the portrait (and any `<img class="photo">`) to match.
+The **eye** button at the top right switches the whole site to a random other design, and the small arrow beside it opens a list to pick one: Original, Futuristic, Matrix, Shōnen, Gaming, Old West, Sunset, Space, Hero comic or Noir comic. The new design spreads out from the button while the old one dissolves (View Transitions API; browsers without it, and visitors who prefer reduced motion, switch instantly). Each one changes the colours, fonts and background, and masks the portrait (and any `<img class="photo">`) to match.
 
 - The choice is saved in the browser and applied before the first paint (`lookScript` in `components/look.tsx`), so pages don't flash the default.
 - The **RH** logo always goes back to the top of the home page and switches the design back to Original.
