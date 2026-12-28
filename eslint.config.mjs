@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Private, git-ignored career materials (not part of the site):
     "career-materials/**",
+    // The chat Worker has its own toolchain (chatbot/worker):
+    "chatbot/**",
   ]),
 ]);
 

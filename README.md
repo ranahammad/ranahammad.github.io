@@ -172,6 +172,7 @@ All content lives in typed modules in `data/`; pages and components only read fr
 | `data/expertise.ts` | Expertise groups on the Experience page |
 | `data/navigation.ts` | Header links (`mainNav`) and the left-edge Explore drawer (`exploreNav`); Contact, Share and CV are drawers on the right edge (`components/side-rails.tsx`) |
 | `data/looks.ts` | The site styles offered by the Style switcher (see "Styles" below) |
+| `data/chat.ts` | The AI assistant's switch, endpoint, greeting and suggested questions |
 | `data/journal.ts` | Journal title, intro and the five categories |
 | `logs/<year>/*.md` | Journal entries: one Markdown file per monthly log or yearly review |
 
@@ -180,6 +181,7 @@ All content lives in typed modules in `data/`; pages and components only read fr
 The **eye** button at the top right switches the whole site to a random other design: Original, Futuristic, Matrix, Shōnen, Gaming, Old West, Sunset, Space, Hero comic or Noir comic. The new design spreads out from the button while the old one dissolves (View Transitions API; browsers without it, and visitors who prefer reduced motion, switch instantly). Each one changes the colours, fonts and background, and masks the portrait (and any `<img class="photo">`) to match.
 
 - The choice is saved in the browser and applied before the first paint (`lookScript` in `components/look.tsx`), so pages don't flash the default.
+- The **RH** logo always goes back to the top of the home page and switches the design back to Original.
 - Links from the Share drawer carry the style as `?look=<id>`, so the person you send it to sees the same design. Opening such a link also saves that style for them.
 - Fonts used by a style are not preloaded. A browser downloads them only when that style is switched on.
 - Animated backgrounds (code rain, speed lines, ocean, black hole, rain) are switched off for visitors who prefer reduced motion.
@@ -192,6 +194,10 @@ To add a style:
 4. For an animated background, add a component to `components/look-effects.tsx`.
 
 Shōnen, Gaming, Hero comic and Noir comic are original designs. Don't use any series', game's or publisher's names, logos, characters or signature styling.
+
+### Ask about Rana (AI assistant)
+
+A chat panel at the bottom left answers visitors' questions from the public site content and suggests emailing Rana for more. It is switched off in `data/chat.ts` until its Cloudflare Worker is deployed. For what it knows, how it works and how to go live, see [chatbot/README.md](chatbot/README.md).
 
 ### Journal
 

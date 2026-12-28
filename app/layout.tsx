@@ -18,6 +18,7 @@ import {
 import { Analytics } from "@/components/analytics";
 import { OpenOnHash } from "@/components/open-on-hash";
 import { SideRails } from "@/components/side-rails";
+import { ChatPanel } from "@/components/chat-panel";
 import { SiteFooter } from "@/components/site-footer";
 import { portraitScript } from "@/components/portrait";
 import { lookScript } from "@/components/look";
@@ -147,6 +148,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <SideRails />
+        <ChatPanel />
         <OpenOnHash />
         <script
           type="application/ld+json"
