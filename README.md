@@ -170,6 +170,7 @@ All content lives in typed modules in `data/`; pages and components only read fr
 | `data/projects.ts` | Personal projects for the AI Engineering and home pages. Only `published: true` projects appear (with their GitHub link); keep `false` while a repo is private |
 | `data/certifications.ts` | Credentials grouped by type; empty groups and groups marked `hidden` (such as "In progress") are left off the site |
 | `data/expertise.ts` | Expertise groups on the Experience page |
+| `data/navigation.ts` | Header links (`mainNav`) and the left-edge Explore drawer (`exploreNav`); Contact, Share and CV are drawers on the right edge (`components/side-rails.tsx`) |
 | `data/journal.ts` | Journal title, intro and the five categories |
 | `logs/<year>/*.md` | Journal entries: one Markdown file per monthly log or yearly review |
 

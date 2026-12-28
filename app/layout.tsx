@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@/components/analytics";
 import { OpenOnHash } from "@/components/open-on-hash";
-import { ShareDrawer } from "@/components/share-drawer";
+import { SideRails } from "@/components/side-rails";
 import { SiteFooter } from "@/components/site-footer";
 import { portraitScript } from "@/components/portrait";
 import { SiteHeader } from "@/components/site-header";
@@ -111,7 +111,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
-        <ShareDrawer />
+        <SideRails />
         <OpenOnHash />
         <script
           type="application/ld+json"

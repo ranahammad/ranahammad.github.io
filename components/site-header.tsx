@@ -1,16 +1,8 @@
 import Link from "next/link";
 import { site } from "@/data/site";
 import { Container } from "./container";
-import { NavLinks, type NavItem } from "./nav-links";
+import { NavLinks } from "./nav-links";
 
-const nav: NavItem[] = [
-  { href: "/work/", label: "Work" },
-  { href: "/experience/", label: "Experience" },
-  { href: "/recommendations/", label: "Recommendations" },
-  { href: "/ai-engineering/", label: "AI Engineering" },
-  { href: "/journal/", label: "Journal" },
-  { href: "/#contact", label: "Contact" },
-];
 
 export function SiteHeader() {
   return (
@@ -23,7 +15,7 @@ export function SiteHeader() {
           <span className="hidden text-sm font-medium min-[360px]:inline">{site.name}</span>
         </Link>
         <nav aria-label="Main">
-          <NavLinks items={nav} />
+          <NavLinks />
         </nav>
       </Container>
     </header>
