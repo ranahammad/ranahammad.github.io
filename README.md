@@ -183,6 +183,7 @@ The **Style** button in the header switches the whole site between designs: Orig
 - Links from the Share drawer carry the style as `?look=<id>`, so the person you send it to sees the same design. Opening such a link also saves that style for them.
 - Fonts used by a style are not preloaded. A browser downloads them only when that style is switched on.
 - Animated backgrounds (code rain, petals, black hole, rain) are switched off for visitors who prefer reduced motion.
+- In Matrix the portrait is redrawn as an animated face of code glyphs, sampled from the real photo in the browser. In Old West an original hat and sheriff's star sit on the poster frame (`components/portrait-overlay.tsx`).
 
 To add a style:
 1. Add an entry to `looks` in `data/looks.ts`: id, label, description and three swatch colours.
