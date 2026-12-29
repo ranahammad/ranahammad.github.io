@@ -18,6 +18,7 @@ Reusable, public-safe working templates. Copy them into a private engagement fol
 | [AI_PR_CHECKLIST.md](AI_PR_CHECKLIST.md) | AI-assistance disclosure and verification (Book 03) | ✅ |
 | [TOOL_ACCESS_REGISTER.md](TOOL_ACCESS_REGISTER.md) | Tool and MCP access governance (Book 03) | ✅ |
 | [AGENT_INCIDENT_REVIEW.md](AGENT_INCIDENT_REVIEW.md) | Blameless agent incident review (Book 03) | ✅ |
+| [AGENT_EVALUATION_PLAN.md](AGENT_EVALUATION_PLAN.md) | Evaluation set and gate for one agent workflow (Book 03) | ✅ |
 | `RACI_TEMPLATE.md` | Programme and governance roles | ⬜ Milestone 4 (Books 01/08) |
 | `RISK_REGISTER.md` | Programme risk register | ⬜ Milestone 4 |
 | `KPI_SCORECARD.md` | Outcome measurement | ⬜ Milestone 3 (Book 06) |

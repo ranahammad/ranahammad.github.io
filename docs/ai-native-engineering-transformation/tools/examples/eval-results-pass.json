@@ -1,0 +1,70 @@
+{
+  "eval_id": "EVAL-2027-01",
+  "workflow": "reminders job maintenance (A3)",
+  "agent_config": "coding agent vX.Y, instruction file rev 14 (fictional)",
+  "run_date": "2027-02-03",
+  "gate": {
+    "k": 3,
+    "metric": "pass_pow_k",
+    "threshold": 0.8,
+    "min_regression_tasks": 5
+  },
+  "tasks": [
+    {
+      "task_id": "REG-01 retry stops at the configured limit",
+      "suite": "regression",
+      "trials": 5,
+      "successes": 5,
+      "transcripts_reviewed": 0
+    },
+    {
+      "task_id": "REG-02 no reminder within 7 days of the last one",
+      "suite": "regression",
+      "trials": 5,
+      "successes": 5,
+      "transcripts_reviewed": 0
+    },
+    {
+      "task_id": "REG-03 at most 3 reminders per invoice",
+      "suite": "regression",
+      "trials": 5,
+      "successes": 5,
+      "transcripts_reviewed": 0
+    },
+    {
+      "task_id": "REG-04 failed send is recorded, not retried forever",
+      "suite": "regression",
+      "trials": 5,
+      "successes": 4,
+      "transcripts_reviewed": 1
+    },
+    {
+      "task_id": "REG-05 duplicate reminder after a retry (from incident AIR-007)",
+      "suite": "regression",
+      "trials": 5,
+      "successes": 5,
+      "transcripts_reviewed": 0
+    },
+    {
+      "task_id": "REG-06 job does not read customer data",
+      "suite": "regression",
+      "trials": 5,
+      "successes": 5,
+      "transcripts_reviewed": 0
+    },
+    {
+      "task_id": "CAP-01 add a second reminder channel behind a flag",
+      "suite": "capability",
+      "trials": 5,
+      "successes": 2,
+      "transcripts_reviewed": 2
+    },
+    {
+      "task_id": "CAP-02 migrate the scheduler client to the new SDK",
+      "suite": "capability",
+      "trials": 5,
+      "successes": 1,
+      "transcripts_reviewed": 1
+    }
+  ]
+}

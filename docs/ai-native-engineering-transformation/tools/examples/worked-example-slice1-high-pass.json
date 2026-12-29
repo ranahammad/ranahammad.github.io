@@ -1,0 +1,41 @@
+{
+  "change_id": "WX-1",
+  "summary": "Add the per-customer reminder opt-out field (fictional worked example, slice 1, migration)",
+  "author": {
+    "type": "human",
+    "id": "Dev B"
+  },
+  "delegated_by": null,
+  "declared_risk_class": "high",
+  "risk_factors": {
+    "impact": "medium",
+    "data_sensitivity": "confidential",
+    "reversibility": "hard",
+    "external_exposure": "none"
+  },
+  "changed_paths": [
+    "migrations/0042_add_reminder_opt_out.sql",
+    "src/customers/model.py",
+    "tests/customers/test_opt_out.py"
+  ],
+  "client_systems": false,
+  "client_approval": null,
+  "checks": {
+    "tests": "pass",
+    "security_scan": "pass"
+  },
+  "approvals": [
+    {
+      "approver": "Dev C",
+      "type": "human",
+      "role": "engineer",
+      "date": "2027-01-19"
+    },
+    {
+      "approver": "Lead D",
+      "type": "human",
+      "role": "tech_lead",
+      "date": "2027-01-19"
+    }
+  ]
+}

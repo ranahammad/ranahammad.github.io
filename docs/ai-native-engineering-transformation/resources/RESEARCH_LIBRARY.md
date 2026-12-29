@@ -2,7 +2,7 @@
 
 Verified sources that the playbook relies on. Each entry records what the source is, why it matters, how the playbook uses it, and when it was last checked.
 
-**Last verification:** 18 December 2026 for R1–R19; 20 December 2026 for R20–R21; 27 December 2026 for R22; 28 December 2026 for R16, R17, R23 and R24.
+**Last verification:** 18 December 2026 for R1–R19; 20 December 2026 for R20–R21; 27 December 2026 for R22; 28 December 2026 for R16, R17, R23 and R24; 29 December 2026 for R25–R28.
 
 **What "verified" means here:** the page was opened, or its content was confirmed through search results, on the date shown. It does **not** mean a full audit of every claim in each source, and **legal interpretations have not been reviewed by counsel.** A formal link-by-link and legal audit is pending; it will be recorded in `reviews/RESEARCH_VALIDATION.md` at the final quality gate. Quantified claims are tracked in the [Claim register](CLAIM_REGISTER.md).
 
@@ -268,6 +268,44 @@ The first three categories are confirmed on OWASP's own page (<https://genai.owa
 - **Used in:** Book 03, chapter 2.
 - **Evidence class:** E2 (practitioner argument from a coding-agent vendor; not an experiment).
 - **Last checked:** 28 Dec 2026 (page opened).
+
+## Sources added in Milestone 2, PR B2 (Book 03 chapters 7 and 8)
+
+### R25. Canarying releases (Google, The Site Reliability Workbook, chapter 16)
+
+- **URL:** <https://sre.google/workbook/canarying-releases/>
+- **What it is:** Google SRE guidance on canary deployments. It defines canarying as "a partial and time-limited deployment of a change in a service and its evaluation".
+- **Key content used:** keep the canary small and run one at a time; compare canary with control, not the whole service; prefer a small set of user-visible metrics attributable to the change (errors, latency) over noisy ones; roll back or escalate to a person when the canary diverges from the control.
+- **Used in:** Book 03, chapter 7.
+- **Evidence class:** E1 (established practice, documented by its originators).
+- **Last checked:** 29 Dec 2026 (stored copy, retrieved by the fetch tool on 28 Dec 2026).
+
+### R26. Postmortem culture: learning from failure (Google, Site Reliability Engineering, chapter 15)
+
+- **URL:** <https://sre.google/sre-book/postmortem-culture/>
+- **What it is:** Google SRE guidance on blameless postmortems.
+- **Key content used:** postmortem triggers defined in advance (user-visible impact beyond a threshold, any data loss, on-call intervention such as a rollback, resolution time beyond a threshold, a monitoring failure); a blameless postmortem focuses on contributing causes rather than individuals; every postmortem is reviewed and shared.
+- **Used in:** Book 03, chapter 7; the [agent incident review template](../templates/AGENT_INCIDENT_REVIEW.md).
+- **Evidence class:** E1.
+- **Last checked:** 29 Dec 2026 (stored copy, retrieved by the fetch tool on 28 Dec 2026).
+
+### R27. Demystifying evals for AI agents (Anthropic, 2026)
+
+- **URL:** <https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents>
+- **What it is:** Anthropic engineering guidance on evaluating agents, published 9 January 2026.
+- **Key content used:** vocabulary (task, trial, grader, transcript, outcome); capability evaluations (expected to start at a low pass rate) versus regression evaluations (expected to stay near 100%); code-based, model-based and human graders and their trade-offs; pass@k (at least one of k trials succeeds) versus pass^k (all k trials succeed); start with "20-50 simple tasks drawn from real failures" ([C-14](CLAIM_REGISTER.md)); read the transcripts.
+- **Used in:** Book 03, chapter 8; [`tools/eval_gate.py`](../tools/eval_gate.py).
+- **Evidence class:** E2 (vendor engineering guidance).
+- **Last checked:** 29 Dec 2026 (stored copy, retrieved by the fetch tool on 28 Dec 2026).
+
+### R28. Why we no longer evaluate SWE-bench Verified (OpenAI, 2026)
+
+- **URL:** <https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/>
+- **What it is:** OpenAI's explanation, published 23 February 2026, of why it stopped reporting scores on the SWE-bench Verified coding benchmark.
+- **Key content used:** an audit of problems that one of its models did not consistently solve found material issues in test design or problem description in most of them ([C-13](CLAIM_REGISTER.md)); frontier models could reproduce gold patches or problem details for some tasks, a sign of training exposure.
+- **Used in:** Book 03, chapter 8 (why public benchmarks are not enough).
+- **Evidence class:** E2 (a benchmark user's own audit; it is not independent of a vendor).
+- **Last checked:** 29 Dec 2026 (stored copy, retrieved by the fetch tool on 26 Dec 2026).
 
 ## Research gaps (to be filled in later phases)
 

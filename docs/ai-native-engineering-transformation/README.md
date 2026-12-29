@@ -3,7 +3,7 @@
 **From traditional software engineering to intelligent, agentic organisations**
 
 Author: Rana Hammad Hussain · <https://ranahammad.me>
-Version: 0.6 (executive draft, Book 02 assessment, Book 03 in progress) · Last updated: 28 December 2026
+Version: 0.7 (executive draft, Book 02 assessment, Book 03 draft complete) · Last updated: 29 December 2026
 
 A practical, research-backed operating method for helping software engineering organisations adopt AI, transform engineering practice, develop AI-native teams and deliver measurable business outcomes. It is designed to be reusable across enterprise software companies, technology consultancies, distributed engineering organisations and product companies.
 
@@ -43,7 +43,7 @@ A practical, research-backed operating method for helping software engineering o
 | [Book 00: Master strategy](books/00-master-strategy/README.md) | 🟡 Content in the overview and framework; chapter split pending |
 | [Book 01: Strategy and governance](books/01-enterprise-ai-strategy/README.md) | ⬜ Outline |
 | [Book 02: Maturity assessment](books/02-ai-maturity-assessment/README.md) | ✅ Assessment MVP v0.4: model, rubric, method, crosswalk, fictional sample; scoring contract hardened and tested; evidence log with independence rules; Milestone 1 signed off by independent review (uncalibrated); readiness deep-dives pending |
-| [Book 03: Agentic engineering](books/03-agentic-engineering/README.md) | 🟡 In progress: chapters 1–6, six templates and the approval check written (in review); chapters 7 and 8 next |
+| [Book 03: Agentic engineering](books/03-agentic-engineering/README.md) | 🟡 Draft complete: all eight chapters, seven templates, the approval check and the evaluation gate written; chapters 3, 5 and 6 merged, the rest in review |
 | [Book 04: People and leadership](books/04-people-and-leadership/README.md) | ⬜ Outline |
 | [Book 05: Technology and architecture](books/05-technology-and-architecture/README.md) | ⬜ Outline |
 | [Book 06: Quality, productivity and ROI](books/06-quality-productivity-and-roi/README.md) | ⬜ Outline |

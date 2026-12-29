@@ -1,0 +1,36 @@
+{
+  "change_id": "WX-5",
+  "summary": "Reminder job scheduling and retry logic on the existing scheduler (fictional worked example, slice 5)",
+  "author": {
+    "type": "agent",
+    "id": "reminders-agent"
+  },
+  "delegated_by": "Dev A",
+  "declared_risk_class": "medium",
+  "risk_factors": {
+    "impact": "medium",
+    "data_sensitivity": "internal",
+    "reversibility": "easy",
+    "external_exposure": "none"
+  },
+  "changed_paths": [
+    "src/reminders/job.py",
+    "src/reminders/retry.py",
+    "tests/reminders/test_job.py",
+    "tests/reminders/test_retry.py"
+  ],
+  "client_systems": false,
+  "client_approval": null,
+  "checks": {
+    "tests": "pass",
+    "security_scan": "pass"
+  },
+  "approvals": [
+    {
+      "approver": "Dev C",
+      "type": "human",
+      "role": "engineer",
+      "date": "2027-01-21"
+    }
+  ]
+}
