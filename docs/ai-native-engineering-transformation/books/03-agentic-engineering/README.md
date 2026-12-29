@@ -2,9 +2,9 @@
 
 **Purpose:** Explain how engineering organisations redesign software development around AI agents and human-agent collaboration.
 
-**Status:** **In progress, v0.5** (27 December 2026). PR A done: chapters 3, 5 and 6, six templates and the fail-closed approval check. PR B planned: chapters 1, 2, 4, 7 and 8, plus the worked example.
+**Status:** **In progress, v0.6** (28 December 2026). PR A: chapters 3, 5 and 6, six templates and the fail-closed approval check (in review). PR B1: chapters 1, 2 and 4 (in review). PR B2 planned: chapters 7 and 8, plus the worked end-to-end example.
 
-> **Evidence classes:** workflows, standards and approval rules are **E3, recommended**: the author's design, grounded in cited sources. The risk classification and approval requirements are **provisional** and should be calibrated in real use.
+> **Evidence classes:** workflows, standards and approval rules are **E3, recommended**. The autonomy ladder (chapter 1) is **E5, author-proposed**. Workflow patterns and multi-agent trade-offs (chapter 2) and spec-driven development (chapter 4) are **E2, emerging**, from cited vendor and project sources. Rules and standards are the author's design, grounded in cited sources. The risk classification and approval requirements are **provisional** and should be calibrated in real use.
 
 ## Executive summary
 
@@ -13,7 +13,10 @@ Agentic engineering moves the constraint from writing code to specifying and ver
 - one lifecycle for agent-produced changes, with explicit human checkpoints;
 - six practical workflows;
 - a threat model and tool governance for agents;
-- **human approval gates by risk class, enforced by a fail-closed check.**
+- **human approval gates by risk class, enforced by a fail-closed check;**
+- how the SDLC changes stage by stage, and an autonomy ladder for moving one workflow at a time;
+- a default agent arrangement (one agent per task, a human orchestrating) and a guide for when more agents are justified;
+- a spec-driven flow from idea to agent-ready task briefs.
 
 ## Minimum assumptions
 
@@ -29,14 +32,14 @@ These are restated where they matter, in [chapter 6](chapters/06-security-tools-
 
 | # | Chapter | Planned topics covered | Status |
 | --- | --- | --- | --- |
-| 1 | From traditional to agentic SDLC | 1–4 | ⬜ PR B |
-| 2 | Agent architectures, orchestration and when *not* to use multiple agents | 5–7 | ⬜ PR B |
+| 1 | [From traditional to agentic SDLC](chapters/01-from-traditional-to-agentic-sdlc.md) | 1–4 | ✅ PR B1 |
+| 2 | [Agent architectures, orchestration and when *not* to use multiple agents](chapters/02-agent-architectures-and-orchestration.md) | 5–7 | ✅ PR B1 |
 | 3 | [Context, repositories and coding standards for agents](chapters/03-context-repositories-and-standards.md) | 9, 24, 26 | ✅ |
-| 4 | Spec-driven planning, requirements and design | 10–13 | ⬜ PR B |
+| 4 | [Spec-driven planning, requirements and design](chapters/04-spec-driven-planning-requirements-and-design.md) | 10–13 | ✅ PR B1 |
 | 5 | [Build, test and review with agents](chapters/05-build-test-and-review.md) | 14–16; workflows for features, bugs, refactoring, tests, review and docs | ✅ |
 | 6 | [Security, tool access (MCP) and human approval gates](chapters/06-security-tools-and-approval-gates.md) | 8, 17, 21 | ✅ |
-| 7 | CI/CD, deployment, monitoring and failure handling (includes the incident investigation workflow) | 18–20, 23 | ⬜ PR B |
-| 8 | Evaluating agents, plus a worked end-to-end example | 22, 25, 27 | ⬜ PR B |
+| 7 | CI/CD, deployment, monitoring and failure handling (includes the incident investigation workflow) | 18–20, 23 | ⬜ PR B2 |
+| 8 | Evaluating agents, plus a worked end-to-end example | 22, 25, 27 | ⬜ PR B2 |
 
 ## Templates and tools
 

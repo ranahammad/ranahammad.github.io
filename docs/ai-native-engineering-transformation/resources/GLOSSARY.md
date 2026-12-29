@@ -14,6 +14,7 @@ Terms used consistently across the library. Definitions marked *(this library)* 
 | **AI-assisted engineering** *(this library)* | Individuals use AI tools within an unchanged process. |
 | **AI-native organisation** *(this library)* | An organisation whose operating model is designed around human-agent collaboration. |
 | **Autonomy by risk class** *(this library)* | Granting agents different permissions depending on the risk of the change. See the [framework](../TRANSFORMATION_FRAMEWORK.md#9-governance-gates-for-agent-autonomy). |
+| **Autonomy ladder** *(this library)* | Rungs A0–A4 describing how much one workflow is delegated to agents: none, suggest, draft, propose, triggered. No rung lets an agent merge or deploy. See [Book 03, chapter 1](../books/03-agentic-engineering/chapters/01-from-traditional-to-agentic-sdlc.md#5-the-autonomy-ladder-per-workflow). |
 | **Baseline** | Measurements taken before a change, used to judge its effect. |
 | **CAIO** | Chief AI Officer: the executive accountable for AI strategy and governance. |
 | **Change fail rate** | The share of deployments that need immediate intervention, such as a rollback or hotfix. A DORA instability metric. |
@@ -22,6 +23,7 @@ Terms used consistently across the library. Definitions marked *(this library)* 
 | **Context rot** | Degrading model recall as the context window fills. |
 | **Cost per successful outcome** *(this library)* | Total AI and related cost divided by the number of accepted outcomes, such as merged and accepted changes or resolved incidents. |
 | **Deployment rework rate** | The share of deployments that are unplanned and happen because of a production incident. A DORA instability metric. |
+| **Design note** *(this library)* | A short, versioned decision record: context, options, decision, consequences. See [Book 03, chapter 4](../books/03-agentic-engineering/chapters/04-spec-driven-planning-requirements-and-design.md#52-design-note-lightweight-decision-record). |
 | **DORA** | DevOps Research and Assessment: Google Cloud's research programme on software delivery performance. |
 | **Enablement hub** *(this library)* | The central team that owns AI engineering standards, tools, training and measurement. |
 | **Escaped defect** | A defect found after release rather than before. |
@@ -31,6 +33,7 @@ Terms used consistently across the library. Definitions marked *(this library)* 
 | **Human-in-the-loop (HITL)** | A step where a named human must approve, edit or reject agent output. |
 | **MCP (Model Context Protocol)** | An open protocol for connecting AI applications and agents to tools and data. See [R13](RESEARCH_LIBRARY.md#r13-model-context-protocol-mcp). |
 | **Model gateway** | A central service that routes, logs, rate-limits and controls access to model providers. |
+| **Multi-agent system** | Several LLM agents working on one goal, usually a lead agent delegating to sub-agents. See [Book 03, chapter 2](../books/03-agentic-engineering/chapters/02-agent-architectures-and-orchestration.md#4-single-agent-or-multiple-agents). |
 | **Pilot** | A time-boxed, measured experiment in a small number of teams. It is allowed to fail. |
 | **Quality gate** | An automated or human checkpoint a change must pass. |
 | **RAG (retrieval-augmented generation)** | Retrieving relevant documents and adding them to an LLM's context before it generates an answer. |

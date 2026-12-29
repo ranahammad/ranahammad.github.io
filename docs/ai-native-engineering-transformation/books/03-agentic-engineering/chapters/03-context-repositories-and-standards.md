@@ -131,4 +131,4 @@ These standards apply to **every** change produced with AI assistance, whatever 
 
 - [R14](../../../resources/RESEARCH_LIBRARY.md#r14-agentsmd) AGENTS.md convention
 - [R15](../../../resources/RESEARCH_LIBRARY.md#r15-effective-context-engineering-for-ai-agents-anthropic-2025) Effective context engineering for AI agents
-- [R17](../../../resources/RESEARCH_LIBRARY.md#r17-github-spec-kit-spec-driven-development) Spec-driven development (task context; covered in chapter 4)
+- [R17](../../../resources/RESEARCH_LIBRARY.md#r17-github-spec-kit-spec-driven-development) Spec-driven development (task context; covered in [chapter 4](04-spec-driven-planning-requirements-and-design.md))
