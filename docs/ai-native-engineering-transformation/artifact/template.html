@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-native engineering transformation</title>
-<meta name="claude:search" content="A readable, searchable edition of a playbook for moving software engineering organisations from traditional to agentic working. Read the executive overview, framework, 90-day roadmap, books, templates and sources, search the full text, and copy templates. White and vermilion cover with a five-step maturity staircase. Also: AI transformation handbook, maturity model, agentic SDLC guide.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<meta name="claude:search" content="A readable, searchable edition of a playbook for moving software engineering organisations from traditional to agentic working. Read the executive overview, framework, 90-day roadmap, books, templates and sources, search the full text, and copy templates. Calm white and pale orange design; the contents are a tree whose branches open and close. Also: AI transformation handbook, maturity model, agentic SDLC guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#0d0d0d,#f6eeea);--soft:light-dark(#5a5552,#b9aca5);--line:light-dark(#dcd8d5,#3a2f2a);--field:light-dark(#f4f2f0,#1e1613);--red:#ff4a1c;--link:light-dark(#b92e06,#ff8a66)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191512);--ink:light-dark(#2b2420,#f2e9e3);--soft:light-dark(#6d625b,#b8aaa0);--line:light-dark(#e8dfd8,#3b312a);--field:light-dark(#faf6f3,#221c18);--panel:light-dark(#ffe6d2,#33261d);--node:light-dark(#ffd8b8,#513828);--twig:light-dark(#ecbf9c,#80604a);--link:light-dark(#8f4f22,#f3bd95)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;overflow-wrap:break-word}
+h1,h2,h3{font-weight:600;line-height:1.18;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word}
 a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
 [hidden]{display:none!important}
@@ -21,51 +21,53 @@ button{min-height:44px;cursor:pointer}
 ul,ol{padding-left:1.3em}
 
 body>header{position:sticky;top:0;z-index:3;display:flex;gap:12px;align-items:center;padding:8px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
-body>header>a{font-weight:700;line-height:1.25;color:inherit;text-decoration:none;margin-right:auto;padding:2px 0}
-#menu{flex:none;white-space:nowrap;background:none;border:1px solid var(--line);border-radius:4px;padding:0 14px}
+body>header>a{font-weight:600;line-height:1.25;color:inherit;text-decoration:none;margin-right:auto;padding:2px 0}
+#menu{flex:none;white-space:nowrap;background:none;border:1px solid var(--line);border-radius:10px;padding:0 14px}
 .find{position:relative;width:min(320px,45vw)}
-#search{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--field)}
-#hits{position:absolute;right:0;top:50px;width:min(440px,calc(100vw - 32px));max-height:70vh;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:4px;box-shadow:0 12px 32px #0003}
+#search{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+#hits{position:absolute;right:0;top:50px;width:min(440px,calc(100vw - 32px));max-height:70vh;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #0002}
 #hits a{display:block;padding:10px;color:inherit;text-decoration:none}
 #hits a:hover{background:var(--field)}
 #hits small,#hits p{display:block;margin:0;color:var(--soft);font-size:14px}
 #hits p{padding:10px}
 
-.hero{display:grid;min-height:min(680px,calc(100vh - 62px));overflow:hidden}
-.hero>*{grid-area:1/1}
-.words{padding:clamp(28px,4vw,56px) max(5vw,20px);width:59%;z-index:1}
-.words h1{font-size:clamp(40px,4.6vw,52px);line-height:1;margin:0 0 16px}
-.words p{max-width:46ch;margin:0 0 18px;font-size:17px}
-.words nav{display:flex;flex-wrap:wrap;gap:10px}
-.words nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;border:2px solid var(--ink);color:var(--ink);font-weight:600;text-decoration:none}
-.words nav a:first-child{background:var(--ink);color:var(--bg)}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;margin:0;padding:0;list-style:none}
-.steps li{background:var(--red);color:#0d0d0d;padding:14px 16px;line-height:1.25}
-.steps b{display:block;font:800 clamp(30px,4vw,52px)/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
-.steps span{font-weight:600}
-.steps li:nth-child(1){height:17%}.steps li:nth-child(2){height:25%}.steps li:nth-child(3){height:35%}.steps li:nth-child(4){height:72%}.steps li:nth-child(5){height:100%}
-.shelf{padding:clamp(32px,5vw,64px) max(5vw,20px)}
-.shelf h2{font-size:36px;margin:0 0 20px}
-.shelf ol{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
-.shelf li a{display:grid;grid-template-columns:64px minmax(0,1fr) 170px;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-.shelf li a:hover strong{text-decoration:underline}
-.shelf b{font:800 34px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
-.shelf strong{display:block;font-size:19px}
-.shelf span{color:var(--soft)}.shelf strong{color:var(--ink)}
-.shelf em{font-style:normal;font-weight:600;text-align:right}
-.shelf .outline b,.shelf .outline em{color:var(--soft);font-weight:400}
-.shelf .written b,.shelf .draft b{color:var(--link)}
-.note{color:var(--soft);max-width:70ch;margin:24px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100vh - 61px)}
+.words{background:var(--panel);padding:clamp(28px,5vw,72px) max(4vw,20px)}
+.words>div{position:sticky;top:calc(61px + 5vw)}
+.words h1{font-size:clamp(34px,4vw,50px);line-height:1.08;margin:0 0 18px}
+.words p{max-width:42ch;margin:0 0 24px;font-size:17px}
+.words a.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.grow{padding:clamp(20px,4vw,56px) max(4vw,20px) 48px 0}
+.note{color:var(--soft);font-size:14px;max-width:70ch;margin:32px 0 0;padding-left:44px}
 
-.reader{display:grid;grid-template-columns:300px minmax(0,1fr)}
-#contents{position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto;padding:8px 20px 40px;background:var(--field);font-size:15px;line-height:1.35}
-#contents h2{font-size:20px;margin:22px 0 6px}
-#contents ul{list-style:none;margin:0;padding:0}
-#contents ul ul{padding-left:14px;display:none}
-#contents li.open>ul{display:block}
-#contents a{display:block;padding:7px 8px;color:inherit;text-decoration:none;border-radius:3px}
-#contents a:hover{text-decoration:underline}
-#contents a[aria-current]{background:var(--red);color:#0d0d0d;font-weight:600}
+/* The tree: each item draws its own curved twig, and the trunk down to the next item. */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{padding:2px 0 8px 22px}
+.tree li{position:relative;padding:3px 0 3px 26px}
+.tree li::before{content:"";position:absolute;left:0;top:-4px;width:20px;height:29px;border:solid var(--twig);border-width:0 0 2px 2px;border-bottom-left-radius:14px}
+.tree li:not(:last-child)::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--twig)}
+.tree a,.tree summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;width:fit-content;min-height:44px;padding:6px 14px;border-radius:22px;color:inherit;line-height:1.3;text-decoration:none;cursor:pointer}
+.tree li summary{position:relative;padding-right:40px;background:var(--panel);font-weight:500;list-style:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::after{content:"+";position:absolute;right:16px;top:calc(50% - 10px);color:var(--link);font-size:20px;line-height:1}
+.tree details[open]>summary::after{content:"\2212"}
+.tree a:hover,.tree summary:hover{background:var(--node)}
+.tree small{color:var(--soft);font-size:14px;font-weight:400}
+.tree>li>details>summary{background:var(--node);font-weight:600}
+.grow .tree>li{padding:8px 0 8px 44px}
+.grow .tree>li::before{width:38px;height:42px}
+.grow .tree>li>details>summary{min-height:52px;padding:8px 44px 8px 22px;border-radius:26px;font-size:20px}
+.grow .tree>li>details>summary small{color:inherit;font-size:15px}
+
+.reader{display:grid;grid-template-columns:340px minmax(0,1fr)}
+#contents{position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto;padding:16px 14px 40px 20px;background:var(--field);font-size:15px;line-height:1.35}
+#contents .tree ul{padding-left:10px}
+#contents .tree li{padding:1px 0 1px 18px}
+#contents .tree li::before{width:14px;height:27px}
+#contents .tree a,#contents .tree summary{padding:5px 12px}
+#contents .tree summary{padding-right:38px}
+#contents small{display:none}
+#contents a[aria-current]{background:var(--node);font-weight:600}
 article{padding:32px clamp(20px,4vw,64px) 64px;max-width:1080px}
 article>p,article>ul,article>ol,article>blockquote{max-width:70ch}
 article h1{font-size:clamp(34px,4.5vw,50px);margin:0 0 20px}
@@ -76,40 +78,40 @@ blockquote>:first-child{margin-top:0}blockquote>:last-child{margin-bottom:0}
 code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--field);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
 pre{margin:0;overflow-x:auto}
 pre code{background:none;padding:0;overflow-wrap:normal}
-.code{position:relative;margin:20px 0;background:var(--field);border-radius:4px}
+.code{position:relative;margin:20px 0;background:var(--field);border-radius:10px}
 .code pre{padding:56px 18px 18px}
-.copy{position:absolute;right:6px;top:6px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 14px;font-size:14px}
-.diagram{margin:24px 0;padding:18px;background:#fff;color:#0d0d0d;border:1px solid var(--line);border-radius:4px;overflow-x:auto}
+.copy{position:absolute;right:6px;top:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:14px}
+.diagram{margin:24px 0;padding:18px;background:#fff;color:#0d0d0d;border:1px solid var(--line);border-radius:10px;overflow-x:auto}
 .diagram svg{display:block;margin:auto;max-width:100%;height:auto}
 .diagram .today{display:none}
 .scroll{overflow-x:auto;margin:20px 0}
 table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
 table.wide{min-width:1000px}
-th{text-align:left;vertical-align:bottom;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0}
+th{text-align:left;vertical-align:bottom;border-bottom:1px solid var(--twig);padding:8px 12px 8px 0}
 td{vertical-align:top;border-bottom:1px solid var(--line);padding:9px 12px 9px 0}
 hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 li:has(>input[type=checkbox]){list-style:none;margin-left:-1.2em}
-article footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:56px;padding-top:18px;border-top:2px solid var(--ink)}
+article footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:56px;padding-top:18px;border-top:1px solid var(--twig)}
 article footer a{padding:10px 0;font-weight:600}
 
 @media(min-width:961px){body:has(.reader:not([hidden])) #menu{display:none}}
 @media(max-width:960px){
-.hero{min-height:0}.hero>*{grid-area:auto}
-.words{width:auto}
-.steps{grid-template-columns:1fr;justify-items:end}
-.steps li,.steps li:nth-child(n){height:auto;display:flex;gap:14px;align-items:baseline;padding:10px 16px}
-.steps b{font-size:30px}
-.steps li:nth-child(1){width:52%}.steps li:nth-child(2){width:64%}.steps li:nth-child(3){width:76%}.steps li:nth-child(4){width:88%}.steps li:nth-child(5){width:100%}
+.tree a,.tree summary{font-size:16px}
 .reader{display:block}
 #contents{display:none;position:fixed;inset:61px 0 0;height:auto;z-index:2}
 .menu #contents{display:block}
 }
+@media(max-width:700px){
+.hero{display:block;min-height:0}.words>div{position:static}
+.grow{padding:0 16px 40px 28px}.grow .tree{padding-top:14px}.grow .tree>li:first-child::before{top:-14px;height:52px}
+.grow .tree>li{padding-left:30px}.grow .tree>li::before{width:26px}
+.tree ul{padding-left:12px}.tree li{padding-left:20px}.tree li::before{width:16px}.tree a{padding-inline:10px}
+.note{padding-left:0}
+}
 @media(max-width:600px){
 body>header{padding:8px 16px;gap:8px}
 body>header>a{font-size:14px;line-height:1.2;padding:4px 0}
-.steps li:nth-child(1){width:74%}.steps li:nth-child(2){width:80%}.steps li:nth-child(3){width:86%}.steps li:nth-child(4){width:93%}
 .find{width:34vw}
-.shelf li a{grid-template-columns:44px minmax(0,1fr)}.shelf em{grid-column:2;text-align:left}
 table.stack{min-width:0;font-size:15px}.stack thead{display:none}
 .stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
 .stack td{display:block;border:0;padding:3px 0}
@@ -126,24 +128,20 @@ table.stack{min-width:0;font-size:15px}.stack thead{display:none}
 </header>
 <main id="home">
 <section class="hero">
-<div class="words">
+<div class="words"><div>
 <h1>AI-native engineering transformation</h1>
-<p>AI amplifies the engineering system it lands in. This playbook sets out how to redesign that system: a framework, a maturity assessment, agentic engineering practices and working templates.</p>
-<nav aria-label="Start reading"><a href="#executive-overview">Read the overview</a><a href="#transformation-framework">See the framework</a></nav>
-</div>
-<ol class="steps" aria-label="The five maturity levels">{{STEPS}}</ol>
-</section>
-<section class="shelf">
-<h2>The books</h2>
-<ol>
-{{BOOKS}}
-</ol>
+<p>AI amplifies the engineering system it lands in. This playbook shows how to redesign that system.</p>
+<a class="go" href="#executive-overview">Read the overview</a>
+</div></div>
+<div class="grow">
+<nav aria-label="The playbook as a tree">{{TREE}}</nav>
 <p class="note">Version {{VERSION}}, updated {{UPDATED}}. By Rana Hammad Hussain, <a href="https://ranahammad.me">ranahammad.me</a>. The pillars, maturity levels and lifecycle are the author's own proposals, not industry standards. All rights reserved. <a href="{{SOURCE}}">Source, scoring tools and CSV files</a>.</p>
+</div>
 </section>
 </main>
 <div class="reader" hidden>
 <nav id="contents" aria-label="Contents">
-{{NAV}}
+{{TREE}}
 </nav>
 <div id="docs">
 {{ARTICLES}}
@@ -186,7 +184,7 @@ const show = () => {
     const here = a.hash === '#' + doc.id;
     here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   });
-  $$('#contents li').forEach(li => li.classList.toggle('open', !!$('[aria-current]', li)));
+  $$('#contents details').forEach(d => d.open = !!$('[aria-current]', d));
   $$('.stack td:not([data-l])', doc).forEach(td => td.dataset.l = td.closest('table').rows[0].cells[td.cellIndex]?.textContent ?? '');
   const go = () => el === doc ? scrollTo(0, 0) : el.scrollIntoView();
   go();

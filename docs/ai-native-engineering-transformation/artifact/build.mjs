@@ -115,23 +115,13 @@ for (const [from, raw, id] of pending) if (!anchors.has(id)) problems.push(`${fr
 const readme = byPath.get("README.md").src;
 const updated = /^Version: ([\d.]+).*Last updated: (.+)$/m.exec(readme);
 if (!updated) problems.push("README.md: no 'Version: … Last updated: …' line");
-const levels = [...byPath.get("TRANSFORMATION_FRAMEWORK.md").src.matchAll(/^\| \*\*(L[1-5])\*\* \| ([^|]+) \|/gm)]
-  .map((m) => ({ level: m[1], name: m[2].trim() }));
-if (levels.length !== 5) problems.push("TRANSFORMATION_FRAMEWORK.md: expected five maturity levels in section 5");
 const states = { "✅": "Written", "🟡": "Draft", "⬜": "Outline" };
-const books = docs.filter((d) => /^book-\d\d$/.test(d.id)).map((d) => {
+const stateOf = new Map(docs.filter((d) => /^book-\d\d$/.test(d.id)).map((d) => {
   const row = readme.split("\n").find((l) => l.startsWith("| [") && l.includes(`](${d.path})`) && /[✅🟡⬜]/u.test(l));
   const mark = row && Object.keys(states).find((s) => row.includes(s));
   if (!mark) problems.push(`README.md: no status row for ${d.path}`);
-  const purpose = /^\*\*Purpose:\*\* (.+)$/m.exec(d.src);
-  const text = plain(purpose?.[1] ?? "");
-  return {
-    ...d,
-    state: states[mark] ?? "",
-    purpose: text.charAt(0).toUpperCase() + text.slice(1),
-    chapters: docs.filter((c) => c.parent === d.id && c.id.includes("-chapter-")).length,
-  };
-});
+  return [d.id, states[mark] ?? ""];
+}));
 
 if (problems.length) {
   console.error(`Cannot build the artifact:\n- ${problems.join("\n- ")}`);
@@ -140,17 +130,33 @@ if (problems.length) {
 
 // ---- Page ----
 const short = (d) => d.title.replace(/^(Book \d+|Chapter \d+): /, "").replace(/ Template$/, "");
-const link = (d, text = short(d)) => `<a href="#${d.id}">${esc(text)}</a>`;
-const number = (d) => (/^Chapter (\d+)/.exec(d.title)?.[1] ?? "");
-const nav = [...new Set(docs.map((d) => d.group))].map((g) => {
-  const items = docs.filter((d) => d.group === g && !d.parent).map((d) => {
+// Short names for the tree; anything not listed uses its own title.
+const names = {
+  about: "About this library",
+  "executive-overview": "Executive overview",
+  "transformation-framework": "The framework",
+  "roadmap-30-60-90": "30–60–90 day roadmap",
+  templates: "How to use the templates",
+};
+const hints = { "Start here": "the big picture", Books: "go deeper", Templates: "put it to work", Resources: "check the facts" };
+// Books and chapters keep their numbers, because the text refers to them by number.
+const number = (d) => /^(?:Book|Chapter) (\d+)/.exec(d.title)?.[1];
+const label = (d) => esc(names[d.id] ?? [number(d), short(d).replace(/ \([^)]*\)$/, "")].filter(Boolean).join(" "));
+const leaf = (d, text = label(d), note = "") =>
+  `<li><a href="#${d.id}">${text}${note ? `<small>${note}</small>` : ""}</a></li>`;
+const branch = (text, note, items, open) =>
+  `<li><details${open ? " open" : ""}><summary>${text}<small>${note}</small></summary><ul>\n${items.join("\n")}\n</ul></details></li>`;
+const tree = `<ul class="tree">${[...new Set(docs.map((d) => d.group))].map((g) => {
+  const top = docs.filter((d) => d.group === g && !d.parent).sort((a, b) => (b.id === "templates") - (a.id === "templates"));
+  const items = top.map((d) => {
     const kids = docs.filter((c) => c.parent === d.id);
-    const label = d.id === "about" ? "About this library" : g === "Books" ? `${d.id.slice(5)} ${short(d)}` : short(d);
-    const sub = kids.map((c) => `<li>${link(c, `${number(c)} ${short(c)}`.trim())}</li>`).join("");
-    return `<li>${link(d, label)}${sub ? `<ul>${sub}</ul>` : ""}</li>`;
+    const state = stateOf.get(d.id) ?? "";
+    return kids.length
+      ? branch(label(d), state, [leaf(d, "Introduction"), ...kids.map((c) => leaf(c))])
+      : leaf(d, label(d), state);
   });
-  return `<h2>${g}</h2><ul>${items.join("\n")}</ul>`;
-}).join("\n");
+  return branch(g, hints[g], items, g === "Start here");
+}).join("\n")}</ul>`;
 
 const articles = docs.map((d, i) => {
   const prev = docs[i - 1], next = docs[i + 1];
@@ -162,10 +168,7 @@ ${d.html}<footer>${prev ? `<a href="#${prev.id}">Previous: ${esc(short(prev))}</
 const fill = {
   VERSION: updated[1],
   UPDATED: updated[2].trim(),
-  STEPS: levels.map((l) => `<li><b>${l.level}</b><span>${esc(l.name)}</span></li>`).join(""),
-  BOOKS: books.map((b) =>
-    `<li class="${b.state.toLowerCase()}"><a href="#${b.id}"><b>${b.id.slice(5)}</b><span><strong>${esc(short(b))}</strong>${esc(b.purpose)}</span><em>${b.state}${b.chapters ? `, ${b.chapters} chapters` : ""}</em></a></li>`).join("\n"),
-  NAV: nav,
+  TREE: tree,
   ARTICLES: articles,
   SOURCE: `${github}/tree/main/${repoPath}`,
 };
