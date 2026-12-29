@@ -2,7 +2,7 @@
 
 > **Evidence classes:** the workflows and checkpoints are **E3, recommended**. They come from the author's practitioner experience (public summary: [R19](../../../resources/RESEARCH_LIBRARY.md#r19-public-case-study-making-engineering-teams-ai-native)). The risk that faster output raises instability is grounded in DORA 2025 survey findings (**E2**, correlational; [claim register C-03](../../../resources/CLAIM_REGISTER.md)).
 >
-> Covers planned topics 14 (code generation), 15 (testing and validation) and 16 (code review), plus the practical workflows for feature development, bug resolution, refactoring, test generation, code review and documentation. Incident investigation is in [chapter 7](../README.md).
+> Covers planned topics 14 (code generation), 15 (testing and validation) and 16 (code review), plus the practical workflows for feature development, bug resolution, refactoring, test generation, code review and documentation. Incident investigation is in [chapter 7](07-cicd-deployment-monitoring-and-failure-handling.md#6-incident-investigation-workflow).
 
 ## Executive summary
 
@@ -116,7 +116,7 @@ Each workflow follows the lifecycle in section 2. Only the differences are liste
 | 2 | Agent: find the root cause and propose the fix. Ask for the explanation, not just the patch. |
 | 3 | Engineer: check that the explanation matches the evidence |
 | 4 | Agent: implement the smallest fix; the failing test now passes; the full suite passes |
-| 5 | Review per risk class. Production incidents also follow [chapter 7](../README.md). |
+| 5 | Review per risk class. Production incidents also follow [chapter 7](07-cicd-deployment-monitoring-and-failure-handling.md#6-incident-investigation-workflow). |
 
 **Done when:** the regression test fails before the fix and passes after it, and the root cause is recorded in the PR.
 

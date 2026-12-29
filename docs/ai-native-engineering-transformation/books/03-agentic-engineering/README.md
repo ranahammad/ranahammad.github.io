@@ -2,9 +2,9 @@
 
 **Purpose:** Explain how engineering organisations redesign software development around AI agents and human-agent collaboration.
 
-**Status:** **In progress, v0.6** (28 December 2026). PR A: chapters 3, 5 and 6, six templates and the fail-closed approval check (in review). PR B1: chapters 1, 2 and 4 (in review). PR B2 planned: chapters 7 and 8, plus the worked end-to-end example.
+**Status:** **Draft complete, v0.7** (29 December 2026). All eight chapters are written. PR A (chapters 3, 5 and 6, six templates, the approval check) is merged. PR B1 (chapters 1, 2 and 4) is signed off and awaiting merge approval. PR B2 (chapters 7 and 8, the worked end-to-end example, the evaluation plan template and the evaluation gate) is in review.
 
-> **Evidence classes:** workflows, standards and approval rules are **E3, recommended**. The autonomy ladder (chapter 1) is **E5, author-proposed**. Workflow patterns and multi-agent trade-offs (chapter 2) and spec-driven development (chapter 4) are **E2, emerging**, from cited vendor and project sources. Rules and standards are the author's design, grounded in cited sources. The risk classification and approval requirements are **provisional** and should be calibrated in real use.
+> **Evidence classes:** workflows, standards and approval rules are **E3, recommended**. The autonomy ladder (chapter 1) is **E5, author-proposed**. Workflow patterns and multi-agent trade-offs (chapter 2) and spec-driven development (chapter 4) are **E2, emerging**, from cited vendor and project sources. Canary releases and blameless postmortems (chapter 7) are **E1, established** (Google SRE). Agent evaluation vocabulary (chapter 8) is **E2**; the evaluation gate is **E3, provisional**. The worked example (chapter 8) is **fictional and illustrative**. Rules and standards are the author's design, grounded in cited sources. The risk classification and approval requirements are **provisional** and should be calibrated in real use.
 
 ## Executive summary
 
@@ -16,7 +16,10 @@ Agentic engineering moves the constraint from writing code to specifying and ver
 - **human approval gates by risk class, enforced by a fail-closed check;**
 - how the SDLC changes stage by stage, and an autonomy ladder for moving one workflow at a time;
 - a default agent arrangement (one agent per task, a human orchestrating) and a guide for when more agents are justified;
-- a spec-driven flow from idea to agent-ready task briefs.
+- a spec-driven flow from idea to agent-ready task briefs;
+- CI/CD, release and incident rules in which agents never deploy or remediate production;
+- **an internal evaluation set per workflow, with a fail-closed evaluation gate;**
+- a worked example that follows one fictional feature through every chapter, including an incident.
 
 ## Minimum assumptions
 
@@ -38,8 +41,8 @@ These are restated where they matter, in [chapter 6](chapters/06-security-tools-
 | 4 | [Spec-driven planning, requirements and design](chapters/04-spec-driven-planning-requirements-and-design.md) | 10–13 | ✅ PR B1 |
 | 5 | [Build, test and review with agents](chapters/05-build-test-and-review.md) | 14–16; workflows for features, bugs, refactoring, tests, review and docs | ✅ |
 | 6 | [Security, tool access (MCP) and human approval gates](chapters/06-security-tools-and-approval-gates.md) | 8, 17, 21 | ✅ |
-| 7 | CI/CD, deployment, monitoring and failure handling (includes the incident investigation workflow) | 18–20, 23 | ⬜ PR B2 |
-| 8 | Evaluating agents, plus a worked end-to-end example | 22, 25, 27 | ⬜ PR B2 |
+| 7 | [CI/CD, deployment, monitoring and failure handling](chapters/07-cicd-deployment-monitoring-and-failure-handling.md) (includes the incident investigation workflow) | 18–20, 23 | ✅ PR B2 |
+| 8 | [Evaluating agents, team playbooks and a worked end-to-end example](chapters/08-evaluating-agents-and-worked-example.md) | 22, 25, 27 | ✅ PR B2 |
 
 ## Templates and tools
 
@@ -51,7 +54,9 @@ These are restated where they matter, in [chapter 6](chapters/06-security-tools-
 | [AI-assisted PR checklist](../../templates/AI_PR_CHECKLIST.md) | Disclosure and verification evidence |
 | [Tool and MCP access register](../../templates/TOOL_ACCESS_REGISTER.md) | Governance of every agent tool |
 | [Agent incident review](../../templates/AGENT_INCIDENT_REVIEW.md) | Blameless review of agent-related incidents |
+| [Agent evaluation plan](../../templates/AGENT_EVALUATION_PLAN.md) | Evaluation set and gate for one agent workflow |
 | [`tools/approval_check.py`](../../tools/approval_check.py) + [examples](../../tools/examples/README.md) | Fail-closed approval check by risk class (exit 0 pass, 1 fail, 2 invalid) |
+| [`tools/eval_gate.py`](../../tools/eval_gate.py) + [examples](../../tools/examples/README.md#evaluation-gate-examples-fictional) | Fail-closed evaluation gate on a workflow's regression suite (exit 0 pass, 1 fail, 2 invalid) |
 
 ## Relationship to the AI Engineering Playbook
 

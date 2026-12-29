@@ -48,8 +48,8 @@ The table shows, for each stage, what changes and which decision stays with a na
 | **Build** | Engineers write code | Engineers write code with completions and chat | Agents implement a briefed slice with tests, in a small diff | Whether the plan is right, before code is written | [Chapter 5](05-build-test-and-review.md#2-the-lifecycle-of-an-agent-produced-change) |
 | **Test** | Engineers and testers | AI suggests tests | Agents generate and run tests in their loop | Whether the tests express the intended behaviour | [Chapter 5](05-build-test-and-review.md#4-testing-and-validation) |
 | **Review** | Peer review | Peer review of more code | AI first-pass review on every PR, then risk-based human review | Whether the change ships; **an agent never approves** | [Chapter 5](05-build-test-and-review.md#5-code-review-at-agent-speed), [chapter 6](06-security-tools-and-approval-gates.md#3-human-approval-gates) |
-| **Integrate and deploy** | CI/CD pipeline | Unchanged | Same pipeline, with gates tuned for higher change volume | Release decisions for High-risk changes | Chapter 7 (PR B2) |
-| **Operate** | On-call engineers | AI helps read logs | Agents triage alerts, correlate signals and propose a diagnosis | Remediation in production | Chapter 7 (PR B2) |
+| **Integrate and deploy** | CI/CD pipeline | Unchanged | Same pipeline, with gates tuned for higher change volume | Release decisions for High-risk changes | [Chapter 7](07-cicd-deployment-monitoring-and-failure-handling.md#3-deployment) |
+| **Operate** | On-call engineers | AI helps read logs | Agents triage alerts, correlate signals and propose a diagnosis | Remediation in production | [Chapter 7](07-cicd-deployment-monitoring-and-failure-handling.md#6-incident-investigation-workflow) |
 
 Two patterns stand out:
 

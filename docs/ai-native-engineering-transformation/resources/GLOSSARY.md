@@ -17,6 +17,8 @@ Terms used consistently across the library. Definitions marked *(this library)* 
 | **Autonomy ladder** *(this library)* | Rungs A0–A4 describing how much one workflow is delegated to agents: none, suggest, draft, propose, triggered. No rung lets an agent merge or deploy. See [Book 03, chapter 1](../books/03-agentic-engineering/chapters/01-from-traditional-to-agentic-sdlc.md#5-the-autonomy-ladder-per-workflow). |
 | **Baseline** | Measurements taken before a change, used to judge its effect. |
 | **CAIO** | Chief AI Officer: the executive accountable for AI strategy and governance. |
+| **Canary (canarying)** | "A partial and time-limited deployment of a change in a service and its evaluation", comparing the canary population with a control before the rollout proceeds. See [R25](RESEARCH_LIBRARY.md#r25-canarying-releases-google-the-site-reliability-workbook-chapter-16) and [Book 03, chapter 7](../books/03-agentic-engineering/chapters/07-cicd-deployment-monitoring-and-failure-handling.md#32-progressive-delivery). |
+| **Capability evaluation** | An evaluation suite asking what an agent can do that it could not before; expected to start at a low pass rate. See [R27](RESEARCH_LIBRARY.md#r27-demystifying-evals-for-ai-agents-anthropic-2026). |
 | **Change fail rate** | The share of deployments that need immediate intervention, such as a rollback or hotfix. A DORA instability metric. |
 | **Change lead time** | Time from a change being committed to version control to running in production. A DORA throughput metric. Formerly "lead time for changes". |
 | **Context engineering** | Curating and maintaining the information an LLM sees during inference: instructions, tools, documents, memory. See [R15](RESEARCH_LIBRARY.md#r15-effective-context-engineering-for-ai-agents-anthropic-2025). |
@@ -28,15 +30,19 @@ Terms used consistently across the library. Definitions marked *(this library)* 
 | **Enablement hub** *(this library)* | The central team that owns AI engineering standards, tools, training and measurement. |
 | **Escaped defect** | A defect found after release rather than before. |
 | **Evaluation (evals)** | Systematic tests of model or agent output quality against defined cases and criteria. |
+| **Evaluation gate** *(this library)* | A fail-closed decision rule on a workflow's regression suite, run before changing the agent setup or the workflow's rung. See [Book 03, chapter 8](../books/03-agentic-engineering/chapters/08-evaluating-agents-and-worked-example.md#5-the-evaluation-gate) and [`tools/eval_gate.py`](../tools/eval_gate.py). |
 | **Failed deployment recovery time** | Time to recover from a deployment that fails and needs immediate intervention. A DORA throughput metric. |
 | **Guardrail** | A control that limits agent actions or checks agent output. |
 | **Human-in-the-loop (HITL)** | A step where a named human must approve, edit or reject agent output. |
 | **MCP (Model Context Protocol)** | An open protocol for connecting AI applications and agents to tools and data. See [R13](RESEARCH_LIBRARY.md#r13-model-context-protocol-mcp). |
 | **Model gateway** | A central service that routes, logs, rate-limits and controls access to model providers. |
 | **Multi-agent system** | Several LLM agents working on one goal, usually a lead agent delegating to sub-agents. See [Book 03, chapter 2](../books/03-agentic-engineering/chapters/02-agent-architectures-and-orchestration.md#4-single-agent-or-multiple-agents). |
+| **pass@k** | The likelihood that at least one of k trials of a task succeeds. See [R27](RESEARCH_LIBRARY.md#r27-demystifying-evals-for-ai-agents-anthropic-2026). |
+| **pass^k** | The probability that all k trials of a task succeed; the stricter metric, suited to unattended runs. See [R27](RESEARCH_LIBRARY.md#r27-demystifying-evals-for-ai-agents-anthropic-2026). |
 | **Pilot** | A time-boxed, measured experiment in a small number of teams. It is allowed to fail. |
 | **Quality gate** | An automated or human checkpoint a change must pass. |
 | **RAG (retrieval-augmented generation)** | Retrieving relevant documents and adding them to an LLM's context before it generates an answer. |
+| **Regression evaluation** | An evaluation suite asking whether an agent still handles tasks it handled before; expected to stay near 100%. Every agent incident should add a task. See [R27](RESEARCH_LIBRARY.md#r27-demystifying-evals-for-ai-agents-anthropic-2026). |
 | **Rework rate** *(this library)* | Distinct from DORA's deployment rework rate. The share of work that must be redone, such as changes reverted or substantially rewritten soon after merge. |
 | **Shadow AI** | Use of AI tools that the organisation has not approved. |
 | **SPACE** | A developer productivity framework covering Satisfaction and well-being, Performance, Activity, Communication and collaboration, Efficiency and flow. See [R6](RESEARCH_LIBRARY.md#r6-the-space-of-developer-productivity-2021). |
