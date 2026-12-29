@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Playbook artifact
+
+`docs/ai-native-engineering-transformation/` has a shareable claude.ai edition, generated into its `artifact/` folder. Whenever you change Markdown in that library:
+
+1. Run `npm run playbook:artifact` and commit the regenerated `artifact/index.html` with the change.
+2. After the change reaches `main`, republish the existing artifact by following `docs/ai-native-engineering-transformation/artifact/README.md`. If you have no artifact tools, tell the user it still needs republishing.

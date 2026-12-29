@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-native engineering transformation</title>
+<meta name="claude:search" content="A readable, searchable edition of a playbook for moving software engineering organisations from traditional to agentic working. Read the executive overview, framework, 90-day roadmap, books, templates and sources, search the full text, and copy templates. White and vermilion cover with a five-step maturity staircase. Also: AI transformation handbook, maturity model, agentic SDLC guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#0d0d0d,#f6eeea);--soft:light-dark(#5a5552,#b9aca5);--line:light-dark(#dcd8d5,#3a2f2a);--field:light-dark(#f4f2f0,#1e1613);--red:#ff4a1c;--link:light-dark(#b92e06,#ff8a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+ul,ol{padding-left:1.3em}
+
+body>header{position:sticky;top:0;z-index:3;display:flex;gap:12px;align-items:center;padding:8px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+body>header>a{font-weight:700;line-height:1.25;color:inherit;text-decoration:none;margin-right:auto;padding:2px 0}
+#menu{flex:none;white-space:nowrap;background:none;border:1px solid var(--line);border-radius:4px;padding:0 14px}
+.find{position:relative;width:min(320px,45vw)}
+#search{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--field)}
+#hits{position:absolute;right:0;top:50px;width:min(440px,calc(100vw - 32px));max-height:70vh;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:4px;box-shadow:0 12px 32px #0003}
+#hits a{display:block;padding:10px;color:inherit;text-decoration:none}
+#hits a:hover{background:var(--field)}
+#hits small,#hits p{display:block;margin:0;color:var(--soft);font-size:14px}
+#hits p{padding:10px}
+
+.hero{display:grid;min-height:min(680px,calc(100vh - 62px));overflow:hidden}
+.hero>*{grid-area:1/1}
+.words{padding:clamp(28px,4vw,56px) max(5vw,20px);width:59%;z-index:1}
+.words h1{font-size:clamp(40px,4.6vw,52px);line-height:1;margin:0 0 16px}
+.words p{max-width:46ch;margin:0 0 18px;font-size:17px}
+.words nav{display:flex;flex-wrap:wrap;gap:10px}
+.words nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;border:2px solid var(--ink);color:var(--ink);font-weight:600;text-decoration:none}
+.words nav a:first-child{background:var(--ink);color:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;margin:0;padding:0;list-style:none}
+.steps li{background:var(--red);color:#0d0d0d;padding:14px 16px;line-height:1.25}
+.steps b{display:block;font:800 clamp(30px,4vw,52px)/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
+.steps span{font-weight:600}
+.steps li:nth-child(1){height:17%}.steps li:nth-child(2){height:25%}.steps li:nth-child(3){height:35%}.steps li:nth-child(4){height:72%}.steps li:nth-child(5){height:100%}
+.shelf{padding:clamp(32px,5vw,64px) max(5vw,20px)}
+.shelf h2{font-size:36px;margin:0 0 20px}
+.shelf ol{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.shelf li a{display:grid;grid-template-columns:64px minmax(0,1fr) 170px;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.shelf li a:hover strong{text-decoration:underline}
+.shelf b{font:800 34px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
+.shelf strong{display:block;font-size:19px}
+.shelf span{color:var(--soft)}.shelf strong{color:var(--ink)}
+.shelf em{font-style:normal;font-weight:600;text-align:right}
+.shelf .outline b,.shelf .outline em{color:var(--soft);font-weight:400}
+.shelf .written b,.shelf .draft b{color:var(--link)}
+.note{color:var(--soft);max-width:70ch;margin:24px 0 0}
+
+.reader{display:grid;grid-template-columns:300px minmax(0,1fr)}
+#contents{position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto;padding:8px 20px 40px;background:var(--field);font-size:15px;line-height:1.35}
+#contents h2{font-size:20px;margin:22px 0 6px}
+#contents ul{list-style:none;margin:0;padding:0}
+#contents ul ul{padding-left:14px;display:none}
+#contents li.open>ul{display:block}
+#contents a{display:block;padding:7px 8px;color:inherit;text-decoration:none;border-radius:3px}
+#contents a:hover{text-decoration:underline}
+#contents a[aria-current]{background:var(--red);color:#0d0d0d;font-weight:600}
+article{padding:32px clamp(20px,4vw,64px) 64px;max-width:1080px}
+article>p,article>ul,article>ol,article>blockquote{max-width:70ch}
+article h1{font-size:clamp(34px,4.5vw,50px);margin:0 0 20px}
+article h2{font-size:31px;margin:48px 0 12px}
+article h3{font-size:23px;margin:32px 0 8px}
+blockquote{margin:20px 0;padding:14px 18px;background:var(--field)}
+blockquote>:first-child{margin-top:0}blockquote>:last-child{margin-bottom:0}
+code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--field);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{margin:0;overflow-x:auto}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.code{position:relative;margin:20px 0;background:var(--field);border-radius:4px}
+.code pre{padding:56px 18px 18px}
+.copy{position:absolute;right:6px;top:6px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 14px;font-size:14px}
+.diagram{margin:24px 0;padding:18px;background:#fff;color:#0d0d0d;border:1px solid var(--line);border-radius:4px;overflow-x:auto}
+.diagram svg{display:block;margin:auto;max-width:100%;height:auto}
+.diagram .today{display:none}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+table.wide{min-width:1000px}
+th{text-align:left;vertical-align:bottom;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0}
+td{vertical-align:top;border-bottom:1px solid var(--line);padding:9px 12px 9px 0}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+li:has(>input[type=checkbox]){list-style:none;margin-left:-1.2em}
+article footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:56px;padding-top:18px;border-top:2px solid var(--ink)}
+article footer a{padding:10px 0;font-weight:600}
+
+@media(min-width:961px){body:has(.reader:not([hidden])) #menu{display:none}}
+@media(max-width:960px){
+.hero{min-height:0}.hero>*{grid-area:auto}
+.words{width:auto}
+.steps{grid-template-columns:1fr;justify-items:end}
+.steps li,.steps li:nth-child(n){height:auto;display:flex;gap:14px;align-items:baseline;padding:10px 16px}
+.steps b{font-size:30px}
+.steps li:nth-child(1){width:52%}.steps li:nth-child(2){width:64%}.steps li:nth-child(3){width:76%}.steps li:nth-child(4){width:88%}.steps li:nth-child(5){width:100%}
+.reader{display:block}
+#contents{display:none;position:fixed;inset:61px 0 0;height:auto;z-index:2}
+.menu #contents{display:block}
+}
+@media(max-width:600px){
+body>header{padding:8px 16px;gap:8px}
+body>header>a{font-size:14px;line-height:1.2;padding:4px 0}
+.steps li:nth-child(1){width:74%}.steps li:nth-child(2){width:80%}.steps li:nth-child(3){width:86%}.steps li:nth-child(4){width:93%}
+.find{width:34vw}
+.shelf li a{grid-template-columns:44px minmax(0,1fr)}.shelf em{grid-column:2;text-align:left}
+table.stack{min-width:0;font-size:15px}.stack thead{display:none}
+.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+.stack td{display:block;border:0;padding:3px 0}
+.stack td::before{content:attr(data-l);display:block;color:var(--soft);font-size:13px}
+.stack td:first-child{font-weight:600}.stack td:empty{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+<a href="#home">AI-native engineering transformation</a>
+<button type="button" id="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<div class="find"><input type="search" id="search" placeholder="Search" aria-label="Search the library" autocomplete="off"><ul id="hits" hidden></ul></div>
+</header>
+<main id="home">
+<section class="hero">
+<div class="words">
+<h1>AI-native engineering transformation</h1>
+<p>AI amplifies the engineering system it lands in. This playbook sets out how to redesign that system: a framework, a maturity assessment, agentic engineering practices and working templates.</p>
+<nav aria-label="Start reading"><a href="#executive-overview">Read the overview</a><a href="#transformation-framework">See the framework</a></nav>
+</div>
+<ol class="steps" aria-label="The five maturity levels">{{STEPS}}</ol>
+</section>
+<section class="shelf">
+<h2>The books</h2>
+<ol>
+{{BOOKS}}
+</ol>
+<p class="note">Version {{VERSION}}, updated {{UPDATED}}. By Rana Hammad Hussain, <a href="https://ranahammad.me">ranahammad.me</a>. The pillars, maturity levels and lifecycle are the author's own proposals, not industry standards. All rights reserved. <a href="{{SOURCE}}">Source, scoring tools and CSV files</a>.</p>
+</section>
+</main>
+<div class="reader" hidden>
+<nav id="contents" aria-label="Contents">
+{{NAV}}
+</nav>
+<div id="docs">
+{{ARTICLES}}
+</div>
+</div>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const home = $('#home'), reader = $('.reader'), menu = $('#menu'), search = $('#search'), hits = $('#hits');
+const setMenu = on => { document.body.classList.toggle('menu', on); menu.setAttribute('aria-expanded', on) };
+
+// Diagrams: the library is fetched only when a page that has one is opened.
+let lib;
+const loadMermaid = () => lib ??= new Promise((ok, no) => {
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js';
+  s.onload = () => { mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' }); ok() };
+  s.onerror = no;
+  document.head.append(s);
+});
+const draw = async doc => {
+  const nodes = $$('.mermaid:not([data-asked])', doc);
+  if (!nodes.length) return;
+  nodes.forEach(n => n.dataset.asked = 1);
+  // If the library can't load, the diagram's text source stays readable.
+  try { await loadMermaid(); await mermaid.run({ nodes });
+    // Wide diagrams scroll sideways on a phone instead of shrinking until unreadable.
+    nodes.forEach(n => { const s = $('svg', n); if (s) s.style.minWidth = Math.min(s.viewBox.baseVal.width * .75, 760) + 'px' });
+  } catch (e) { console.warn('Diagram not drawn', e) }
+};
+
+const show = () => {
+  const el = document.getElementById(location.hash.slice(1));
+  const doc = el?.closest('article');
+  home.hidden = !!doc; reader.hidden = !doc;
+  setMenu(false); hits.hidden = true;
+  $$('article').forEach(a => a.hidden = a !== doc);
+  if (!doc) return scrollTo(0, 0);
+  $$('#contents a').forEach(a => {
+    const here = a.hash === '#' + doc.id;
+    here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  });
+  $$('#contents li').forEach(li => li.classList.toggle('open', !!$('[aria-current]', li)));
+  $$('.stack td:not([data-l])', doc).forEach(td => td.dataset.l = td.closest('table').rows[0].cells[td.cellIndex]?.textContent ?? '');
+  const go = () => el === doc ? scrollTo(0, 0) : el.scrollIntoView();
+  go();
+  draw(doc).then(() => { if (el !== doc && document.getElementById(location.hash.slice(1)) === el) go() });
+};
+addEventListener('hashchange', show);
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.hash === location.hash) { e.preventDefault(); show() }
+  if (!e.target.closest('.find')) hits.hidden = true;
+  const b = e.target.closest('.copy');
+  if (b) navigator.clipboard.writeText($('code', b.parentNode).textContent)
+    .then(() => 'Copied', () => 'Select the text to copy')
+    .then(t => { b.textContent = t; setTimeout(() => b.textContent = 'Copy', 1800) });
+});
+menu.addEventListener('click', () => {
+  if (reader.hidden) location.hash = '#about';
+  const on = !document.body.classList.contains('menu');
+  setTimeout(() => setMenu(on));
+});
+
+// Search: one entry per heading, holding the text up to the next heading.
+let index;
+const buildIndex = () => $$('article').flatMap(doc => {
+  const parts = [];
+  for (const n of doc.children) {
+    if (/^H[1-6]$/.test(n.tagName)) parts.push({ id: parts.length ? n.id : doc.id, doc: doc.dataset.title, head: n.textContent, text: '' });
+    else if (parts.length && n.tagName !== 'FOOTER') parts.at(-1).text += ' ' + n.textContent;
+  }
+  return parts.map(p => ({ ...p, low: (p.head + ' ' + p.text).toLowerCase(), headLow: p.head.toLowerCase() }));
+});
+search.addEventListener('input', () => {
+  const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+  hits.replaceChildren();
+  hits.hidden = !words.length;
+  if (!words.length) return;
+  index ??= buildIndex();
+  const score = p => words.filter(w => p.headLow.includes(w)).length;
+  const found = index.filter(p => words.every(w => p.low.includes(w))).sort((a, b) => score(b) - score(a)).slice(0, 20);
+  for (const p of found) {
+    const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('small');
+    a.href = '#' + p.id; a.textContent = p.head;
+    if (p.head !== p.doc) { s.textContent = p.doc; a.append(s) }
+    li.append(a); hits.append(li);
+  }
+  if (!found.length) { const p = document.createElement('p'); p.textContent = 'Nothing matches. Try fewer words.'; hits.append(p) }
+});
+search.addEventListener('focus', () => { if (hits.children.length) hits.hidden = false });
+addEventListener('keydown', e => { if (e.key === 'Escape') { hits.hidden = true; setMenu(false) } });
+show();
+}
+</script>
+</body>
+</html>
