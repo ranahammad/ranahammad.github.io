@@ -74,6 +74,7 @@ npm run dev     # start dev server at http://localhost:3000
 | `npm run typecheck` | Generates Next.js route types, then runs `tsc --noEmit`       |
 | `npm run check`     | Lint + type-check                                             |
 | `npm run build`     | Static export to `out/`, then copies `CNAME` into `out/`      |
+| `npm run playbook:artifact` | Regenerates the shareable edition of the AI-native engineering playbook |
 | `npm run preview`   | Serves `out/` locally (uses `npx serve`, not a project dependency) |
 
 ## Building

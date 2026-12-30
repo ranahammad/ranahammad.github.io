@@ -58,6 +58,26 @@ jobs:
         with:
           path: out
 
+  # Separate from the site build, so a stale artifact never blocks a deployment.
+  playbook-artifact:
+    name: Playbook artifact is current
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compare the artifact with the Markdown
+        run: npm run playbook:artifact:check
+
   deploy:
     name: Deploy
     needs: build

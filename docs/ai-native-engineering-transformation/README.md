@@ -18,6 +18,7 @@ A practical, research-backed operating method for helping software engineering o
 | Running an assessment | [Book 02](books/02-ai-maturity-assessment/README.md) |
 | Checking a claim or source | [Claim register](resources/CLAIM_REGISTER.md) and [Research library](resources/RESEARCH_LIBRARY.md) |
 | Looking up a term | [Glossary](resources/GLOSSARY.md) |
+| Sharing or searching the whole library | [Web edition](https://claude.ai/artifact/XSLVrJ4fGe1msNaregMHrJ) ([how it is built](artifact/README.md)) |
 
 ## Recommended reading order
 
