@@ -2,7 +2,7 @@
 
 Verified sources that the playbook relies on. Each entry records what the source is, why it matters, how the playbook uses it, and when it was last checked.
 
-**Last verification:** 18 December 2026 for R1–R19; 20 December 2026 for R20–R21; 27 December 2026 for R22; 28 December 2026 for R16, R17, R23 and R24; 29 December 2026 for R25–R28.
+**Last verification:** 18 December 2026 for R1–R19; 20 December 2026 for R20–R21; 27 December 2026 for R22; 28 December 2026 for R16, R17, R23 and R24; 29 December 2026 for R25–R28; 30 December 2026 for R1 (announcement), R4, R6, R7 and R21.
 
 **What "verified" means here:** the page was opened, or its content was confirmed through search results, on the date shown. It does **not** mean a full audit of every claim in each source, and **legal interpretations have not been reviewed by counsel.** A formal link-by-link and legal audit is pending; it will be recorded in `reviews/RESEARCH_VALIDATION.md` at the final quality gate. Quantified claims are tracked in the [Claim register](CLAIM_REGISTER.md).
 
@@ -28,10 +28,10 @@ Every claim in the playbook belongs to one of these classes. Documents label the
   - AI acts as an amplifier: it strengthens what already works in an organisation and makes existing dysfunction worse.
   - AI adoption among respondents reached about 90%.
   - AI adoption now correlates with higher delivery throughput, but also with higher delivery instability.
-  - Trust in AI-generated output remains limited.
+  - Trust in AI-generated output remains limited. The announcement (<https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report>, 23 Sep 2025, checked 30 Dec 2026) reports that more than 80% of respondents believe AI has increased their productivity, and 30% report little or no trust in AI-generated code ([C-15](CLAIM_REGISTER.md)).
   - The report introduces the DORA AI Capabilities Model: seven foundational capabilities. They include a clear AI policy or stance, a healthy data ecosystem and a user-centric focus. See the report for the full list and definitions.
 - **Why it matters:** This is the strongest large-sample evidence that tools alone do not produce results. It is the main justification for treating AI adoption as organisational transformation rather than tool rollout.
-- **Used in:** Executive overview, framework principles, Book 02 (assessment), Book 06 (measurement).
+- **Used in:** Executive overview, framework principles, Book 02 (assessment), Book 06 chapters 1 and 2.
 - **Evidence class:** E1 for the metrics; E2 for the AI findings, which are survey-based and correlational.
 - **Last checked:** 18 Dec 2026.
 
@@ -61,9 +61,10 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 - **What it is:** METR's follow-up experiment, started in August 2025 with newer tools.
 - **Key finding:** Results now point towards a speed-up. METR says, however, that selection effects make the estimate unreliable: many developers declined to work without AI. METR considers its estimate likely a lower bound and is redesigning the study.
 - **Why it matters:** It shows how hard task-level productivity is to measure once AI use is the norm. It supports measuring at team and delivery-system level instead.
-- **Used in:** Book 06.
+- **Detail checked 30 Dec 2026:** the late-2025 study covered 57 developers, 143 repositories and more than 800 tasks. METR also reports that some developers withheld tasks they did not want to do without AI, so the study is "systematically missing tasks which have high expected uplift from AI". METR plans fixed-task experiments, observational data and time-use studies instead.
+- **Used in:** Book 06, chapter 1 (sections 2 and 5.2).
 - **Evidence class:** E2.
-- **Last checked:** 18 Dec 2026.
+- **Last checked:** 30 Dec 2026 (stored copy, retrieved by the fetch tool on 29 Dec 2026).
 
 ### R5. Stack Overflow Developer Survey 2025: AI section
 
@@ -79,18 +80,20 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 - **URL:** <https://queue.acm.org/detail.cfm?id=3454124>
 - **What it is:** Forsgren, Storey and colleagues, published in ACM Queue and Communications of the ACM. It sets out five dimensions of developer productivity: Satisfaction and well-being, Performance, Activity, Communication and collaboration, Efficiency and flow.
 - **Why it matters:** It warns against single metrics. That is why this playbook never uses lines of code or raw AI usage as standalone productivity measures.
-- **Used in:** Book 06 KPI framework.
+- **Key content used (checked 30 Dec 2026):** measure several dimensions, "at least three are recommended", with "at least one of the metrics include perceptual measures such as survey data"; activity metrics "should never be used in isolation either to reward or to penalize developers"; "report only anonymized, aggregate results at the team or group level"; five myths about productivity; "metrics shape behavior".
+- **Used in:** Book 06 chapters 1 and 2; [`tools/scorecard_check.py`](../tools/scorecard_check.py).
 - **Evidence class:** E1.
-- **Last checked:** 18 Dec 2026.
+- **Last checked:** 30 Dec 2026 (stored copy, retrieval date not shown).
 
 ### R7. DevEx: What Actually Drives Productivity (2023)
 
 - **URL:** <https://queue.acm.org/detail.cfm?id=3595878>
 - **What it is:** Noda, Storey and Forsgren. It frames developer experience around feedback loops, cognitive load and flow state.
 - **Why it matters:** AI changes all three dimensions. Review load in particular can rise sharply.
-- **Used in:** Book 06, Book 04.
+- **Key content used (checked 30 Dec 2026):** definitions of feedback loops ("the speed and quality of responses to actions performed"), cognitive load ("the amount of mental processing required for a developer to perform a task") and flow state; perceptions and workflows are both needed, since "neither alone can tell the full picture"; surveys are "a crucial tool for measuring DevEx"; follow up on results to avoid survey fatigue.
+- **Used in:** Book 06 chapter 2, Book 04.
 - **Evidence class:** E1.
-- **Last checked:** 18 Dec 2026.
+- **Last checked:** 30 Dec 2026 (stored copy, retrieval date not shown).
 
 ## Governance, risk and regulation
 
@@ -229,9 +232,10 @@ Every claim in the playbook belongs to one of these classes. Documents label the
 - **URL:** <https://dora.dev/guides/dora-metrics/>
 - **What it is:** DORA's current definitions of its software delivery metrics. Throughput: change lead time, deployment frequency, failed deployment recovery time. Instability: change fail rate, deployment rework rate.
 - **Why it matters:** the names have changed over time. The playbook uses the current names.
-- **Used in:** Framework section 10; Book 02 D7.1; Book 06.
+- **Pitfalls (checked 30 Dec 2026):** the guide lists seven: setting metrics as a goal; having one metric to rule them all; using industry as a shield against improving; making disparate comparisons ("These metrics are meant to be applied at the application or service level"); having siloed ownership; competing; focusing on measurement at the expense of improvement.
+- **Used in:** Framework section 10; Book 02 D7.1; Book 06 chapter 1; [`tools/scorecard_check.py`](../tools/scorecard_check.py).
 - **Evidence class:** E1.
-- **Last checked:** 20 Dec 2026.
+- **Last checked:** 30 Dec 2026 (stored copy, retrieved by the fetch tool on 29 Dec 2026).
 
 ## Sources added in Milestone 2 (Book 03)
 

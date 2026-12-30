@@ -2,7 +2,7 @@
 
 **Purpose:** Explain how engineering organisations redesign software development around AI agents and human-agent collaboration.
 
-**Status:** **Draft complete, v0.7** (29 December 2026). All eight chapters are written. PR A (chapters 3, 5 and 6, six templates, the approval check) is merged. PR B1 (chapters 1, 2 and 4) is signed off and awaiting merge approval. PR B2 (chapters 7 and 8, the worked end-to-end example, the evaluation plan template and the evaluation gate) is in review.
+**Status:** **Draft complete, v0.7** (29 December 2026). All eight chapters are written and merged: PR A (chapters 3, 5 and 6, six templates, the approval check), PR B1 (chapters 1, 2 and 4) and PR B2 (chapters 7 and 8, the worked end-to-end example, the evaluation plan template and the evaluation gate). PR B2 was merged on Rana's approval before its independent review; that review is pending.
 
 > **Evidence classes:** workflows, standards and approval rules are **E3, recommended**. The autonomy ladder (chapter 1) is **E5, author-proposed**. Workflow patterns and multi-agent trade-offs (chapter 2) and spec-driven development (chapter 4) are **E2, emerging**, from cited vendor and project sources. Canary releases and blameless postmortems (chapter 7) are **E1, established** (Google SRE). Agent evaluation vocabulary (chapter 8) is **E2**; the evaluation gate is **E3, provisional**. The worked example (chapter 8) is **fictional and illustrative**. Rules and standards are the author's design, grounded in cited sources. The risk classification and approval requirements are **provisional** and should be calibrated in real use.
 

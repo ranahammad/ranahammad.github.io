@@ -33,3 +33,19 @@ python3 docs/ai-native-engineering-transformation/tools/eval_gate.py \
 ```
 
 The six-task suite is deliberately small so that the example is readable. It is not a recommended size (see chapter 8, section 3).
+
+## KPI scorecard examples (fictional)
+
+Scorecards for [`scorecard_check.py`](../scorecard_check.py) ([Book 06, chapter 1, section 6](../../books/06-quality-productivity-and-roi/chapters/01-measurement-model-adoption-and-pitfalls.md#6-the-kpi-scorecard-and-its-check)). The team and every figure are fictional.
+
+| File | Scenario | Expected |
+| --- | --- | --- |
+| `scorecard-pass.json` | One quarter of an agent bug-fix workflow against the previous quarter: lead time and cost per change improve; change fail rate and escaped defects worsen slightly but within tolerance | PASS (exit 0) |
+| `scorecard-fail.json` | The following quarter, reported as a success: adoption listed as an outcome, the lead-time definition changed, change fail rate beyond tolerance, and the experience score resting on too few responses | FAIL (exit 1), five reasons |
+
+```bash
+python3 docs/ai-native-engineering-transformation/tools/scorecard_check.py \
+  docs/ai-native-engineering-transformation/tools/examples/scorecard-pass.json
+```
+
+A scorecard must contain exactly the keys documented at the top of `scorecard_check.py`. An unknown, missing, duplicate or malformed field gives exit 2 (INVALID) and nothing is evaluated.

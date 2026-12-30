@@ -114,7 +114,7 @@ Monitor two things: **the service**, as always, and **the agent workflows** that
 | Instability | Change fail rate, deployment rework rate (DORA, [C-08](../../../resources/CLAIM_REGISTER.md)) | Is it causing more failures? |
 | Per-change health | Canary versus control, error rates, latency, SLOs where they exist | Should this change be promoted or rolled back? |
 
-**Segment by AI involvement.** The disclosure in each PR (section 2.1) lets teams compare change fail rate and deployment rework rate for AI-assisted and other changes, per workflow. Compare like with like (similar risk classes and services), and treat the result as a signal to investigate, not as proof of cause. Book 06 sets out the measurement method and baselines ([Book 06](../../06-quality-productivity-and-roi/README.md)).
+**Segment by AI involvement.** The disclosure in each PR (section 2.1) lets teams compare change fail rate and deployment rework rate for AI-assisted and other changes, per workflow. Compare like with like (similar risk classes and services), and treat the result as a signal to investigate, not as proof of cause. Book 06 sets out the measurement method and baselines ([Book 06, chapter 1, §5](../../06-quality-productivity-and-roi/chapters/01-measurement-model-adoption-and-pitfalls.md#5-baselines-and-comparisons)).
 
 ### 4.2 Agent workflow signals
 
