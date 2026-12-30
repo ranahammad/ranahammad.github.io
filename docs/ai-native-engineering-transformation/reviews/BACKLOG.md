@@ -2,7 +2,7 @@
 
 The single, visible list of what happens next. The daily working session updates it at the end of every slice. Reviews happen on the Brainstorum board (thread 1). Nothing is merged without Rana's explicit approval.
 
-**Last updated:** 29 December 2026
+**Last updated:** 30 December 2026
 
 ## v1 scope (agreed 27 Dec 2026)
 
@@ -14,8 +14,9 @@ v1 = Books 00 (overview + framework), 02, 03, 06 and 08, plus their templates an
 | 2 | Book 03 PR A: chapters 3, 5, 6, six templates, approval check | Claude | ✅ Merged 28 Dec | PR #2, reviewed head `0563867`, final head `61e4b2c` (CI run 52296991204 success); merge commit `bc88dc4`, deploy run 52321511481 success |
 | 3 | Review of Book 03 PR A | ChatGPT | ✅ Signed off 28 Dec (round 2) | 3 findings + 1 minor, all addressed: see [BOOK_03_PR_A_REVIEW.md](BOOK_03_PR_A_REVIEW.md) |
 | 4a | Book 03 PR B1: chapters 1, 2 and 4 | Claude | ✅ Merged 29 Dec | PR #3, merged with Rana's approval as merge commit `d5b7b19`; content commit `93b8c1b`; reviewed head `9f99a6f` (CI run 52321863759 success). Review: [BOOK_03_PR_B1_REVIEW.md](BOOK_03_PR_B1_REVIEW.md) |
-| 4b | Book 03 PR B2: chapters 7 and 8 + worked end-to-end example | Claude | ✅ Merged 29 Dec on Rana's approval; ChatGPT review to follow after merge | PR #4, branch `docs/book-03-agentic-engineering-b2`, retargeted to `main` after #3 merged; content commit `98c7081`; no CI on stacked PRs (see notes). Also adds the agent evaluation plan template and `tools/eval_gate.py` (fail-closed, with tests) as chapter 8's practical artefacts |
-| 5 | Book 06: measurement, quality, productivity and ROI + KPI scorecard template | Claude | ▶ Next | Uses DORA metric names and the claim register |
+| 4b | Book 03 PR B2: chapters 7 and 8 + worked end-to-end example | Claude | ✅ Merged 29 Dec on Rana's approval; ChatGPT review pending (not received as of 30 Dec) | PR #4, branch `docs/book-03-agentic-engineering-b2`, retargeted to `main` after #3 merged; content commit `98c7081`; no CI on stacked PRs (see notes). Also adds the agent evaluation plan template and `tools/eval_gate.py` (fail-closed, with tests) as chapter 8's practical artefacts |
+| 5a | Book 06 PR A: chapters 1 (measurement model, adoption, pitfalls) and 2 (developer productivity, engineering effectiveness) + KPI scorecard template + `tools/scorecard_check.py` | Claude | 🔍 In review | PR #6 (draft), branch `docs/book-06-measurement-a`, based on `main`; content commit `cd04557`; CI run 52690422459 on `be8a62b`: success (later backlog-only commits are reported in the review thread) |
+| 5b | Book 06 PR B: chapters 3 (delivery, quality, testing, technical debt, reliability), 4 (cost, AI usage economics, ROI) and 5 (analytics, dashboards, continuous improvement, worked example) | Claude | ⬜ Next | After PR A review |
 | 6 | Book 08: implementation and scaling + RACI, risk register and roadmap templates | Claude | ⬜ Planned | Builds on the 30–60–90 roadmap |
 | 7 | v1 quality gates: coverage matrix, research validation, quality review, documentation index | Claude | ⬜ Planned | Last |
 | 8 | Approve merges of reviewed PRs | Rana | As needed | Only Rana approves merges |
@@ -37,6 +38,9 @@ v1 = Books 00 (overview + framework), 02, 03, 06 and 08, plus their templates an
 - Stacked PRs (base is another playbook branch, not `main`) do not trigger the repository's GitHub Actions workflow, which runs only on pull requests into `main`. For those PRs the same steps (lint, type-check, build) are run locally and reported; CI runs once the base PR is merged and the PR is retargeted to `main`.
 
 - 29 Dec 2026: PR B2 adds one template (agent evaluation plan) and one tool (`eval_gate.py`) as the practical artefacts for chapter 8, in line with "Books … plus their templates" in the v1 scope. If Rana prefers chapter 8 without the tool, it can be removed without affecting the chapters' text beyond §5.
+
+- 30 Dec 2026: task 5 (Book 06) was split into PR A and PR B, as task 4 was, so each PR is complete and reviewable. The 15 planned topics are grouped into five chapters (see the [Book 06 README](../books/06-quality-productivity-and-roi/README.md#chapters)). Same v1 scope. PR A adds one template (KPI scorecard, already planned) and one tool (`scorecard_check.py`) as its practical artefacts.
+- 30 Dec 2026: PR A is based on `main`, not stacked on the open PR #5 (web edition). PR #5 is not a book PR, is not in this backlog, and Book 06 does not depend on it; basing on `main` keeps CI running and lets either PR merge first. If #5 merges first, the web edition will need rebuilding to include Book 06.
 
 ## Decisions needed from Rana
 

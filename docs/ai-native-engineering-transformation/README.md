@@ -38,21 +38,21 @@ A practical, research-backed operating method for helping software engineering o
 | [Executive overview](EXECUTIVE_OVERVIEW.md) | ✅ Draft v0.1 |
 | [Transformation framework](TRANSFORMATION_FRAMEWORK.md) | ✅ Draft v0.1 |
 | [30–60–90 day roadmap](ROADMAP_30_60_90.md) | ✅ Draft v0.1 |
-| [Research library](resources/RESEARCH_LIBRARY.md) | ✅ 24 sources; verification scope stated; gaps listed |
-| [Claim register](resources/CLAIM_REGISTER.md) | ✅ 12 quantified claims with method, limits and status |
+| [Research library](resources/RESEARCH_LIBRARY.md) | ✅ 28 sources; verification scope stated; gaps listed |
+| [Claim register](resources/CLAIM_REGISTER.md) | ✅ 15 quantified claims with method, limits and status |
 | [Glossary](resources/GLOSSARY.md) | ✅ Core terms |
 | [Book 00: Master strategy](books/00-master-strategy/README.md) | 🟡 Content in the overview and framework; chapter split pending |
 | [Book 01: Strategy and governance](books/01-enterprise-ai-strategy/README.md) | ⬜ Outline |
 | [Book 02: Maturity assessment](books/02-ai-maturity-assessment/README.md) | ✅ Assessment MVP v0.4: model, rubric, method, crosswalk, fictional sample; scoring contract hardened and tested; evidence log with independence rules; Milestone 1 signed off by independent review (uncalibrated); readiness deep-dives pending |
-| [Book 03: Agentic engineering](books/03-agentic-engineering/README.md) | 🟡 Draft complete: all eight chapters, seven templates, the approval check and the evaluation gate written; chapters 3, 5 and 6 merged, the rest in review |
+| [Book 03: Agentic engineering](books/03-agentic-engineering/README.md) | 🟡 Draft complete and merged: all eight chapters, seven templates, the approval check and the evaluation gate; independent review of chapters 7 and 8 pending |
 | [Book 04: People and leadership](books/04-people-and-leadership/README.md) | ⬜ Outline |
 | [Book 05: Technology and architecture](books/05-technology-and-architecture/README.md) | ⬜ Outline |
-| [Book 06: Quality, productivity and ROI](books/06-quality-productivity-and-roi/README.md) | ⬜ Outline |
+| [Book 06: Quality, productivity and ROI](books/06-quality-productivity-and-roi/README.md) | 🟡 In progress: chapters 1–2 (measurement model, adoption and pitfalls; developer productivity and effectiveness), KPI scorecard template and scorecard check in review; chapters 3–5 planned |
 | [Book 07: Commercialisation](books/07-commercialization/README.md) | ⬜ Outline |
 | [Book 08: Implementation and scaling](books/08-implementation-and-scaling/README.md) | ⬜ Outline |
 | `resources/TOOLS_AND_REFERENCES.md` | ⬜ Planned, with Book 05 |
-| [Templates](templates/README.md) | ✅ Assessment set (questionnaire, interview guide, evidence checklist, scoring workbook, findings report, prioritisation matrix, pilot charter, executive readout); RACI, risk register, KPI scorecard, roadmap pending |
-| `tools/` (assessment model, generator, scorer, prioritiser, approval check, tests) | ✅ Python standard library only; 98 tests; not part of the site build |
+| [Templates](templates/README.md) | ✅ Assessment set (questionnaire, interview guide, evidence checklist, scoring workbook, findings report, prioritisation matrix, pilot charter, executive readout); Book 03 set (seven templates); KPI scorecard (Book 06); RACI, risk register, roadmap pending |
+| `tools/` (assessment model, generator, scorer, prioritiser, approval check, evaluation gate, scorecard check, tests) | ✅ Python standard library only; 172 tests; not part of the site build |
 | [Repository assessment (Phase 1)](reviews/REPOSITORY_ASSESSMENT.md) | ✅ Done |
 | [Milestone 1 review](reviews/MILESTONE_1_REVIEW.md) | ✅ Three review rounds, signed off 22 Dec 2026; remaining limitations |
 | `reviews/` coverage matrix, research validation, quality review | ⬜ Final quality gate |

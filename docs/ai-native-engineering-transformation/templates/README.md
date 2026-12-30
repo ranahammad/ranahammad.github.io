@@ -21,7 +21,7 @@ Reusable, public-safe working templates. Copy them into a private engagement fol
 | [AGENT_EVALUATION_PLAN.md](AGENT_EVALUATION_PLAN.md) | Evaluation set and gate for one agent workflow (Book 03) | ✅ |
 | `RACI_TEMPLATE.md` | Programme and governance roles | ⬜ Milestone 4 (Books 01/08) |
 | `RISK_REGISTER.md` | Programme risk register | ⬜ Milestone 4 |
-| `KPI_SCORECARD.md` | Outcome measurement | ⬜ Milestone 3 (Book 06) |
+| [KPI_SCORECARD.md](KPI_SCORECARD.md) | Outcomes, guardrails and leading indicators for one scope, checked with `tools/scorecard_check.py` (Book 06) | ✅ |
 | `TRANSFORMATION_ROADMAP.md` | 6- and 12-month roadmap | ⬜ Milestone 4 (Book 08) |
 
 All assessment templates share the IDs defined in [`tools/assessment_model.py`](../tools/assessment_model.py).

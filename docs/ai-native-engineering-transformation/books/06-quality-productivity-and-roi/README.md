@@ -1,12 +1,49 @@
 # Book 06: Engineering Quality, Productivity and ROI
 
-**Purpose:** Ensure AI adoption produces measurable engineering and business improvements.
+**Purpose:** Ensure AI adoption produces measurable engineering and business improvements, and show honestly when it does not.
 
-**Status:** Planned (Phase 3). The measurement model summary is in the [framework](../../TRANSFORMATION_FRAMEWORK.md#10-measurement-model-summary).
+**Status:** **In progress, v0.1** (30 December 2026). Chapters 1 and 2, the KPI scorecard template and the scorecard check are in PR A. Chapters 3–5 are planned for PR B.
 
-**Depends on:** Book 02, Book 03
+> **Evidence classes:** DORA's delivery metrics and their pitfalls, SPACE and DevEx are **E1, established**. Evidence on AI's effect on productivity is mixed and is labelled per claim: one randomised trial in a narrow setting, a follow-up its authors call unreliable, and survey self-report ([claim register](../../resources/CLAIM_REGISTER.md)). The six measurement layers and three metric roles are **E5, author-proposed**. Scorecard rules and the check are **E3, recommended** and **provisional**. The starter survey items are **E5 and not a validated instrument**. All example figures are **fictional**, and every threshold is an **assumption, not a benchmark**.
 
-## Planned chapters
+**Depends on:** [Book 02](../02-ai-maturity-assessment/README.md) (the assessment baseline, D4.5 and D7), [Book 03](../03-agentic-engineering/README.md) (agent workflows, PR disclosure, delivery signals).
+
+## Executive summary
+
+Measuring AI adoption is easy; measuring its effect is not. Book 06 gives a team a measurement model it can defend:
+- **six layers** (tool adoption, workflow adoption, delivery, quality, experience, value) and **three roles** (leading, outcome, guardrail), so adoption is never reported as value and speed is never reported without stability;
+- baselines taken before the change, versioned definitions and a stated comparison method;
+- productivity measured for teams across several SPACE dimensions, with perception and system data side by side;
+- **a KPI scorecard, checked by a fail-closed tool before it supports any decision.**
+
+## Chapters
+
+The 15 planned topics are grouped into five chapters.
+
+| # | Chapter | Planned topics covered | Status |
+| --- | --- | --- | --- |
+| 1 | [Measurement model, adoption and pitfalls](chapters/01-measurement-model-adoption-and-pitfalls.md) | 1, 12 | ✅ PR A |
+| 2 | [Developer productivity and engineering effectiveness](chapters/02-developer-productivity-and-engineering-effectiveness.md) | 2, 3 | ✅ PR A |
+| 3 | Delivery, quality, testing, technical debt and reliability | 4–8 | ⬜ PR B |
+| 4 | Cost, AI usage economics and ROI | 9, 10, 13 | ⬜ PR B |
+| 5 | Engineering analytics, executive dashboards and continuous improvement, with a worked example | 11, 14, 15 | ⬜ PR B |
+
+## Templates and tools
+
+| Artefact | Purpose |
+| --- | --- |
+| [KPI scorecard](../../templates/KPI_SCORECARD.md) | Outcomes, guardrails and leading indicators for one scope, with baseline and decision |
+| [`tools/scorecard_check.py`](../../tools/scorecard_check.py) + [examples](../../tools/examples/README.md#kpi-scorecard-examples-fictional) | Fail-closed check that a scorecard is complete, comparable and within its guardrails (exit 0 pass, 1 fail, 2 invalid) |
+| [Pilot charter](../../templates/PILOT_CHARTER.md) (Book 02) | The hypothesis and comparison method a scorecard tests |
+
+## Boundaries
+
+- Vendor-neutral: no analytics product is recommended. Tools are described by what they must do.
+- Delivery mechanics (CI gates, canaries, incident handling) stay in [Book 03, chapter 7](../03-agentic-engineering/chapters/07-cicd-deployment-monitoring-and-failure-handling.md); this book measures them.
+- Pricing and commercial models stay in Book 07. Book 06 measures cost; it does not quote prices.
+- Team-level only. Nothing in this book supports scoring individual developers.
+
+## Original planned topic list (for traceability)
 
 1. Measuring AI adoption
 2. Developer productivity
@@ -31,5 +68,6 @@ Each book will also include: executive summary, objectives, detailed chapters, p
 ## Related
 
 - [Master README](../../README.md)
-- [Transformation framework](../../TRANSFORMATION_FRAMEWORK.md)
-- [Research library](../../resources/RESEARCH_LIBRARY.md)
+- [Transformation framework, §10](../../TRANSFORMATION_FRAMEWORK.md#10-measurement-model-summary)
+- [30–60–90 roadmap](../../ROADMAP_30_60_90.md)
+- [Research library](../../resources/RESEARCH_LIBRARY.md) and [claim register](../../resources/CLAIM_REGISTER.md)
