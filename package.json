@@ -13,6 +13,8 @@
     "check": "npm run lint && npm run typecheck",
     "preview": "npx --yes serve@latest out",
     "profile": "node --no-warnings scripts/generate-profile.mjs",
+    "playbook:artifact": "node docs/ai-native-engineering-transformation/artifact/build.mjs",
+    "playbook:artifact:check": "node docs/ai-native-engineering-transformation/artifact/build.mjs --check",
     "chatbot:knowledge": "node --no-warnings scripts/generate-profile.mjs && node --no-warnings scripts/generate-chatbot-knowledge.mjs"
   },
   "dependencies": {
