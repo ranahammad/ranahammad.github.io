@@ -109,6 +109,14 @@ class InvalidTest(unittest.TestCase):
                            "end is before start")
         self.assertInvalid(card(current_period={"start": "2027-01-01"}), "missing keys")
 
+    def test_noncanonical_iso_dates_are_invalid(self):
+        # date.fromisoformat() accepts these ISO 8601 forms; the schema does not.
+        for value in ("20270101", "2027-W01-1", "2027-W011", "2027-1-01", "2027-01-01\n",
+                      " 2027-01-01", "\u0662\u0660\u0662\u0667-01-01", 20270101):
+            with self.subTest(value=value):
+                self.assertInvalid(card(current_period={"start": value, "end": "2027-03-31"}),
+                                   "current_period.start: must be a date in YYYY-MM-DD form")
+
     def test_bad_min_observations(self):
         for bad in (0, -1, 1.5, True, "15"):
             self.assertInvalid(card(min_observations=bad), "min_observations")

@@ -21,7 +21,7 @@ One scorecard per scope (a team, service, workflow or programme) and per compari
 
 ## 2. Metrics
 
-Every scorecard needs at least one **outcome**, one **guardrail** in the delivery or quality layer, one **experience** metric and one **value** metric. Adoption metrics are always **leading**. Lines of code, prompt counts and suggestion acceptance rates are never outcomes or guardrails.
+Every scorecard needs at least one **outcome**, one **guardrail** in the delivery or quality layer, one **experience** metric and one **value** metric (in an early pilot, a value proxy labelled as such; with none, the scorecard is not decision-ready). Adoption metrics are always **leading**. Lines of code, prompt counts and suggestion acceptance rates are never outcomes or guardrails.
 
 | ID | Metric | Layer (tool adoption · workflow adoption · delivery · quality · experience · value) | Role (leading · outcome · guardrail) | Better when (higher · lower) | Unit | Definition (and version) | Source | Baseline (value, n) | Current (value, n) | Guardrail tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

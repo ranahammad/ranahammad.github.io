@@ -157,6 +157,13 @@ class FailsClosed(unittest.TestCase):
     def test_bad_date(self):
         self.assertInvalid(rec(run_date="03/02/2027"), "run_date")
         self.assertInvalid(rec(run_date=None), "run_date")
+        self.assertInvalid(rec(run_date="2027-02-30"), "real calendar date")
+
+    def test_noncanonical_iso_date_is_invalid(self):
+        # date.fromisoformat() accepts these ISO 8601 forms; the schema does not.
+        for value in ("20270302", "2027-W09-2", "2027-03-02\n"):
+            with self.subTest(value=value):
+                self.assertInvalid(rec(run_date=value), "run_date: must be a date in YYYY-MM-DD form")
 
     def test_bad_gate_values(self):
         self.assertInvalid(rec(gate=gate(k=0)), "gate.k")

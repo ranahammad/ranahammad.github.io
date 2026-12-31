@@ -53,6 +53,7 @@ import argparse
 import datetime
 import json
 import math
+import re
 import sys
 
 TOP_KEYS = {"eval_id", "workflow", "agent_config", "run_date", "gate", "tasks"}
@@ -60,6 +61,8 @@ GATE_KEYS = {"k", "metric", "threshold", "min_regression_tasks"}
 TASK_KEYS = {"task_id", "suite", "trials", "successes", "transcripts_reviewed"}
 METRICS = {"pass_at_k", "pass_pow_k"}
 SUITES = {"regression", "capability"}
+# ASCII digits only ([0-9], not \d) and matched with fullmatch, so no trailing newline.
+DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 EXIT_PASS, EXIT_FAIL, EXIT_INVALID = 0, 1, 2
 
@@ -98,10 +101,15 @@ def validate(data):
     for key in ("eval_id", "workflow", "agent_config"):
         if not _nonempty_str(data[key]):
             raise Invalid(f"{key}: must be a non-empty string")
+    # date.fromisoformat() also accepts other ISO 8601 forms (20270101, 2027-W01-1),
+    # so the exact lexical form is checked first.
+    run_date = data["run_date"]
+    if not isinstance(run_date, str) or not DATE_RE.fullmatch(run_date):
+        raise Invalid("run_date: must be a date in YYYY-MM-DD form")
     try:
-        datetime.date.fromisoformat(data["run_date"])
-    except (TypeError, ValueError):
-        raise Invalid("run_date: must be a date in YYYY-MM-DD form") from None
+        datetime.date.fromisoformat(run_date)
+    except ValueError:
+        raise Invalid("run_date: must be a real calendar date in YYYY-MM-DD form") from None
 
     gate = data["gate"]
     _exact_keys(gate, GATE_KEYS, "gate")

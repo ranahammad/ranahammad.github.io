@@ -136,7 +136,7 @@ A scorecard for one scope (team, service, workflow or programme) contains at lea
 - one **outcome**;
 - one **guardrail** in the delivery or quality layer, such as change fail rate or escaped defects;
 - one **experience** metric, because SPACE asks for at least one perceptual measure ([R6](../../../resources/RESEARCH_LIBRARY.md#r6-the-space-of-developer-productivity-2021));
-- one **value** metric, such as cost per successful outcome;
+- one **value** metric, such as cost per successful outcome. In an early pilot with no cost data, a non-financial value proxy is acceptable if its name says it is a proxy (for example, "lead time for client-requested changes (value proxy)"). With no defensible value measure at all, the scorecard is not decision-ready: record the gap and keep the pilot exploratory rather than waiving the requirement;
 - leading indicators from the adoption layers, to explain the results.
 
 Use the [KPI scorecard template](../../../templates/KPI_SCORECARD.md) to agree the scorecard with the team and its sponsor, then record it as JSON for the check.

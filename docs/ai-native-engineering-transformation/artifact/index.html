@@ -2939,6 +2939,7 @@ Interfaces that must now stay stable. Risk-class implications.&gt;</code></pre><
 <tr><td>2</td><td>INVALID</td><td>The file is malformed or incomplete; nothing was evaluated</td></tr>
 </tbody></table></div>
 <p>The results format and fictional examples are in <a href="https://github.com/ranahammad/ranahammad.github.io/blob/main/docs/ai-native-engineering-transformation/tools/examples/README.md#evaluation-gate-examples-fictional"><code>tools/examples/</code></a>.</p>
+<p><strong>Rule 4 is a floor.</strong> One reviewed transcript per failing regression task is the least the gate accepts, not a sufficient review practice. For High-risk, Restricted or security-sensitive workflows, read every failed trial; for lower-risk workflows, use a documented, risk-based sample. Record the policy in the <a href="#template-agent-evaluation-plan--transcript-review-policy">evaluation plan</a>.</p>
 <p><strong>What the gate cannot check.</strong> It checks the arithmetic and the recorded review counts. It cannot tell whether the tasks are representative, whether the graders are right, or whether a transcript was really read. A named owner signs off every result. A PASS is necessary for a change to the agent setup, not sufficient.</p>
 <h2 id="book-03-chapter-08--6-the-teams-engineering-playbook">6. The team&#39;s engineering playbook</h2>
 <p>A team&#39;s engineering playbook is the small set of living documents and checks that say how <em>this</em> team works with agents. It is assembled from this book, not written from scratch. The author&#39;s practitioner protocol (<a href="#research-library--r18-ai-engineering-playbook-practitioner-protocol">R18</a>) covers an individual engineer&#39;s session with an agent; the team playbook is the layer above it.</p>
@@ -3340,7 +3341,7 @@ FAIL:
 <li>one <strong>outcome</strong>;</li>
 <li>one <strong>guardrail</strong> in the delivery or quality layer, such as change fail rate or escaped defects;</li>
 <li>one <strong>experience</strong> metric, because SPACE asks for at least one perceptual measure (<a href="#research-library--r6-the-space-of-developer-productivity-2021">R6</a>);</li>
-<li>one <strong>value</strong> metric, such as cost per successful outcome;</li>
+<li>one <strong>value</strong> metric, such as cost per successful outcome. In an early pilot with no cost data, a non-financial value proxy is acceptable if its name says it is a proxy (for example, &quot;lead time for client-requested changes (value proxy)&quot;). With no defensible value measure at all, the scorecard is not decision-ready: record the gap and keep the pilot exploratory rather than waiving the requirement;</li>
 <li>leading indicators from the adoption layers, to explain the results.</li>
 </ul>
 <p>Use the <a href="#template-kpi-scorecard">KPI scorecard template</a> to agree the scorecard with the team and its sponsor, then record it as JSON for the check.</p>
@@ -3489,7 +3490,7 @@ FAIL:
 <h2 id="book-06-chapter-02--5-the-developer-experience-survey">5. The developer experience survey</h2>
 <h3 id="book-06-chapter-02--51-design-rules">5.1 Design rules</h3>
 <ul>
-<li><strong>Anonymous, and reported for teams only.</strong> SPACE recommends reporting &quot;only anonymized, aggregate results at the team or group level&quot; (<a href="#research-library--r6-the-space-of-developer-productivity-2021">R6</a>). Do not report a group with fewer than five responses; this threshold is an <strong>assumption, not a benchmark</strong>, and some organisations will need a higher one.</li>
+<li><strong>Anonymous, and reported for teams only.</strong> SPACE recommends reporting &quot;only anonymized, aggregate results at the team or group level&quot; (<a href="#research-library--r6-the-space-of-developer-productivity-2021">R6</a>). Do not report a group with fewer than five responses. This minimum is this playbook&#39;s default, not a SPACE requirement, and it does not guarantee anonymity: it is an <strong>assumption, not a benchmark</strong>. Raise it where team context, free-text answers or breakdowns (by role, location or tenure) could identify individuals.</li>
 <li><strong>Short and stable.</strong> Ten questions or fewer. Keep the wording identical between runs; a reworded question is a new definition and needs a new baseline (<a href="#book-06-chapter-01--51-capturing-a-baseline">chapter 1, §5.1</a>).</li>
 <li><strong>Regular.</strong> Run it before the change (the baseline) and then quarterly, or at the end of a pilot.</li>
 <li><strong>Paired with system data</strong>, so that perception and behaviour can be compared (<a href="#research-library--r7-devex-what-actually-drives-productivity-2023">R7</a>).</li>
@@ -3682,13 +3683,27 @@ FAIL:
 <tr><td>Threshold (0–1)</td><td></td><td></td></tr>
 <tr><td>Minimum regression tasks</td><td></td><td></td></tr>
 </tbody></table></div>
+<h3 id="template-agent-evaluation-plan--transcript-review-policy">Transcript review policy</h3>
+<p>The gate&#39;s transcript rule (at least one reviewed transcript for every regression task with a failed trial) is a <strong>floor, not a sufficient practice</strong>. Anthropic&#39;s guidance is to read &quot;the transcripts and grades from many trials&quot; (<a href="#research-library--r27-demystifying-evals-for-ai-agents-anthropic-2026">R27</a>). Choose the policy that fits the workflow&#39;s highest risk class (<a href="#book-03-chapter-06--3-human-approval-gates">Book 03, chapter 6, §3</a>) and record it here. The tiers below are this playbook&#39;s recommendation (<strong>E3, provisional</strong>).</p>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Workflow&#39;s highest risk class, or security-sensitive tasks</th><th scope="col">Minimum transcript review</th><th scope="col">Recorded here</th></tr></thead><tbody>
+<tr><td>High or Restricted, or any task touching a security-sensitive path</td><td><strong>Every failed trial</strong> of every task, regression and capability</td><td>Who read them, and on what date</td></tr>
+<tr><td>Medium</td><td>Every failed trial of regression tasks, or a documented risk-based sample of them</td><td>The sampling rule and its rationale (for example, all failures of tasks from incidents, plus 1 in N of the rest)</td></tr>
+<tr><td>Low</td><td>At least the gate&#39;s floor, plus a periodic sample of passing trials to check that graders are not passing wrong work</td><td>The sample size and how often</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class=""><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>Risk tier this plan follows</td><td></td></tr>
+<tr><td>Sampling rule (if any) and rationale</td><td></td></tr>
+<tr><td>Passing trials sampled per run (to check graders)</td><td></td></tr>
+</tbody></table></div>
+<p>The gate checks only that at least one review is recorded for each failing regression task. It cannot check that this policy was followed; the owner&#39;s sign-off confirms it.</p>
 <h2 id="template-agent-evaluation-plan--4-results-log">4. Results log</h2>
 <div class="scroll"><table class=" wide"><thead><tr><th scope="col">Date</th><th scope="col">Agent setup</th><th scope="col">Regression mean</th><th scope="col">Gate (exit code)</th><th scope="col">Transcripts read by</th><th scope="col">Decision</th><th scope="col">Signed off by</th></tr></thead><tbody>
 <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div>
 <h2 id="template-agent-evaluation-plan--5-review">5. Review</h2>
 <ul>
-<li><input disabled="" type="checkbox"> Every regression task with a failed trial has at least one transcript read by a person</li>
+<li><input disabled="" type="checkbox"> Every regression task with a failed trial has at least one transcript read by a person (the gate&#39;s floor)</li>
+<li><input disabled="" type="checkbox"> The transcript review policy above was followed for this run</li>
 <li><input disabled="" type="checkbox"> Graders were spot-checked against human judgement this quarter</li>
 <li><input disabled="" type="checkbox"> The task set still reflects the workflow&#39;s real work (reviewed on: …)</li>
 <li><input disabled="" type="checkbox"> The result is used alongside production metrics, not instead of them (<a href="#book-03-chapter-08--4-what-the-evaluation-set-cannot-tell-you">chapter 8, §4</a>)</li>
@@ -4323,7 +4338,7 @@ Owner: &lt;tech lead name&gt; · Last reviewed: &lt;YYYY-MM-DD&gt;
 <tr><td>Minimum observations for outcomes and guardrails</td><td></td></tr>
 </tbody></table></div>
 <h2 id="template-kpi-scorecard--2-metrics">2. Metrics</h2>
-<p>Every scorecard needs at least one <strong>outcome</strong>, one <strong>guardrail</strong> in the delivery or quality layer, one <strong>experience</strong> metric and one <strong>value</strong> metric. Adoption metrics are always <strong>leading</strong>. Lines of code, prompt counts and suggestion acceptance rates are never outcomes or guardrails.</p>
+<p>Every scorecard needs at least one <strong>outcome</strong>, one <strong>guardrail</strong> in the delivery or quality layer, one <strong>experience</strong> metric and one <strong>value</strong> metric (in an early pilot, a value proxy labelled as such; with none, the scorecard is not decision-ready). Adoption metrics are always <strong>leading</strong>. Lines of code, prompt counts and suggestion acceptance rates are never outcomes or guardrails.</p>
 <div class="scroll"><table class=" wide"><thead><tr><th scope="col">ID</th><th scope="col">Metric</th><th scope="col">Layer (tool adoption · workflow adoption · delivery · quality · experience · value)</th><th scope="col">Role (leading · outcome · guardrail)</th><th scope="col">Better when (higher · lower)</th><th scope="col">Unit</th><th scope="col">Definition (and version)</th><th scope="col">Source</th><th scope="col">Baseline (value, n)</th><th scope="col">Current (value, n)</th><th scope="col">Guardrail tolerance</th></tr></thead><tbody>
 <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div>
