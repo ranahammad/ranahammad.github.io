@@ -169,6 +169,7 @@ table.stack{min-width:0;font-size:15px}.stack thead{display:none}
 <li><a href="#book-06">Introduction</a></li>
 <li><a href="#book-06-chapter-01">1 Measurement Model, Adoption and Pitfalls</a></li>
 <li><a href="#book-06-chapter-02">2 Developer Productivity and Engineering Effectiveness</a></li>
+<li><a href="#book-06-chapter-03">3 Delivery, Quality, Testing, Technical Debt and Reliability</a></li>
 </ul></details></li>
 <li><a href="#book-07">07 Commercialisation and AI Transformation Services<small>Outline</small></a></li>
 <li><a href="#book-08">08 Transformation Implementation and Scaling<small>Outline</small></a></li>
@@ -238,6 +239,7 @@ table.stack{min-width:0;font-size:15px}.stack thead{display:none}
 <li><a href="#book-06">Introduction</a></li>
 <li><a href="#book-06-chapter-01">1 Measurement Model, Adoption and Pitfalls</a></li>
 <li><a href="#book-06-chapter-02">2 Developer Productivity and Engineering Effectiveness</a></li>
+<li><a href="#book-06-chapter-03">3 Delivery, Quality, Testing, Technical Debt and Reliability</a></li>
 </ul></details></li>
 <li><a href="#book-07">07 Commercialisation and AI Transformation Services<small>Outline</small></a></li>
 <li><a href="#book-08">08 Transformation Implementation and Scaling<small>Outline</small></a></li>
@@ -302,8 +304,8 @@ Version: 0.7 (executive draft, Book 02 assessment, Book 03 draft complete) · La
 <tr><td><a href="#executive-overview">Executive overview</a></td><td>✅ Draft v0.1</td></tr>
 <tr><td><a href="#transformation-framework">Transformation framework</a></td><td>✅ Draft v0.1</td></tr>
 <tr><td><a href="#roadmap-30-60-90">30–60–90 day roadmap</a></td><td>✅ Draft v0.1</td></tr>
-<tr><td><a href="#research-library">Research library</a></td><td>✅ 28 sources; verification scope stated; gaps listed</td></tr>
-<tr><td><a href="#claim-register">Claim register</a></td><td>✅ 15 quantified claims with method, limits and status</td></tr>
+<tr><td><a href="#research-library">Research library</a></td><td>✅ 33 sources; verification scope stated; gaps listed</td></tr>
+<tr><td><a href="#claim-register">Claim register</a></td><td>✅ 18 quantified claims with method, limits and status</td></tr>
 <tr><td><a href="#glossary">Glossary</a></td><td>✅ Core terms</td></tr>
 <tr><td><a href="#book-00">Book 00: Master strategy</a></td><td>🟡 Content in the overview and framework; chapter split pending</td></tr>
 <tr><td><a href="#book-01">Book 01: Strategy and governance</a></td><td>⬜ Outline</td></tr>
@@ -311,7 +313,7 @@ Version: 0.7 (executive draft, Book 02 assessment, Book 03 draft complete) · La
 <tr><td><a href="#book-03">Book 03: Agentic engineering</a></td><td>🟡 Draft complete and merged: all eight chapters, seven templates, the approval check and the evaluation gate; independent review of chapters 7 and 8 pending</td></tr>
 <tr><td><a href="#book-04">Book 04: People and leadership</a></td><td>⬜ Outline</td></tr>
 <tr><td><a href="#book-05">Book 05: Technology and architecture</a></td><td>⬜ Outline</td></tr>
-<tr><td><a href="#book-06">Book 06: Quality, productivity and ROI</a></td><td>🟡 In progress: chapters 1–2 (measurement model, adoption and pitfalls; developer productivity and effectiveness), KPI scorecard template and scorecard check in review; chapters 3–5 planned</td></tr>
+<tr><td><a href="#book-06">Book 06: Quality, productivity and ROI</a></td><td>🟡 In progress: chapters 1–2 (measurement model, adoption and pitfalls; developer productivity and effectiveness), KPI scorecard template and scorecard check merged; chapter 3 (delivery, quality, testing, technical debt, reliability) in review; chapters 4–5 planned</td></tr>
 <tr><td><a href="#book-07">Book 07: Commercialisation</a></td><td>⬜ Outline</td></tr>
 <tr><td><a href="#book-08">Book 08: Implementation and scaling</a></td><td>⬜ Outline</td></tr>
 <tr><td><code>resources/TOOLS_AND_REFERENCES.md</code></td><td>⬜ Planned, with Book 05</td></tr>
@@ -2324,7 +2326,7 @@ Interfaces that must now stay stable. Risk-class implications.&gt;</code></pre><
 <tr><td>Snapshot of current behaviour</td><td>Tests assert whatever the code does today, including bugs</td><td>Derive assertions from the acceptance criteria; review them like production code</td></tr>
 <tr><td>Tautological tests</td><td>The test re-implements the logic it checks</td><td>Reviewers check that each test could fail</td></tr>
 <tr><td>Over-mocking</td><td>Everything is mocked; nothing real is exercised</td><td>Agree a mocking policy; prefer real collaborators at module boundaries</td></tr>
-<tr><td>Coverage theatre</td><td>Coverage rises, defects don&#39;t fall</td><td>Track escaped defects and change fail rate, not coverage alone (<a href="#book-06">Book 06</a>)</td></tr>
+<tr><td>Coverage theatre</td><td>Coverage rises, defects don&#39;t fall</td><td>Track escaped defects and change fail rate, not coverage alone; check that tests can fail (<a href="#book-06-chapter-03--5-testing-effectiveness">Book 06, chapter 3, §5</a>)</td></tr>
 <tr><td>Deleted or weakened tests</td><td>The agent &quot;fixes&quot; a failing test by changing the assertion</td><td>CI flags removed or changed assertions for explicit reviewer attention</td></tr>
 </tbody></table></div>
 <h2 id="book-03-chapter-05--5-code-review-at-agent-speed">5. Code review at agent speed</h2>
@@ -3171,9 +3173,9 @@ FAIL:
 <article id="book-06" data-title="Book 06: Engineering Quality, Productivity and ROI" hidden>
 <h1 id="book-06--book-06-engineering-quality-productivity-and-roi">Book 06: Engineering Quality, Productivity and ROI</h1>
 <p><strong>Purpose:</strong> Ensure AI adoption produces measurable engineering and business improvements, and show honestly when it does not.</p>
-<p><strong>Status:</strong> <strong>In progress, v0.1</strong> (30 December 2026). Chapters 1 and 2, the KPI scorecard template and the scorecard check are in PR A. Chapters 3–5 are planned for PR B.</p>
+<p><strong>Status:</strong> <strong>In progress, v0.2</strong> (1 January 2027). Chapters 1 and 2, the KPI scorecard template and the scorecard check are merged (PR A). Chapter 3 is in review (PR B1). Chapters 4 and 5 are planned for PR B2.</p>
 <blockquote>
-<p><strong>Evidence classes:</strong> DORA&#39;s delivery metrics and their pitfalls, SPACE and DevEx are <strong>E1, established</strong>. Evidence on AI&#39;s effect on productivity is mixed and is labelled per claim: one randomised trial in a narrow setting, a follow-up its authors call unreliable, and survey self-report (<a href="#claim-register">claim register</a>). The six measurement layers and three metric roles are <strong>E5, author-proposed</strong>. Scorecard rules and the check are <strong>E3, recommended</strong> and <strong>provisional</strong>. The starter survey items are <strong>E5 and not a validated instrument</strong>. All example figures are <strong>fictional</strong>, and every threshold is an <strong>assumption, not a benchmark</strong>.</p>
+<p><strong>Evidence classes:</strong> DORA&#39;s delivery metrics and their pitfalls, SPACE and DevEx are <strong>E1, established</strong>. SLOs and error budgets are <strong>E1</strong> (Google SRE). Evidence on AI&#39;s effect on productivity is mixed and is labelled per claim: one randomised trial in a narrow setting, a follow-up its authors call unreliable, and survey self-report. Evidence on AI and code quality is thin: one peer-reviewed open-source study (<a href="#claim-register">claim register</a>). The six measurement layers and three metric roles are <strong>E5, author-proposed</strong>. Scorecard rules and the check are <strong>E3, recommended</strong> and <strong>provisional</strong>. The starter survey items are <strong>E5 and not a validated instrument</strong>. All example figures are <strong>fictional</strong>, and every threshold is an <strong>assumption, not a benchmark</strong>.</p>
 </blockquote>
 <p><strong>Depends on:</strong> <a href="#book-02">Book 02</a> (the assessment baseline, D4.5 and D7), <a href="#book-03">Book 03</a> (agent workflows, PR disclosure, delivery signals).</p>
 <h2 id="book-06--executive-summary">Executive summary</h2>
@@ -3182,6 +3184,7 @@ FAIL:
 <li><strong>six layers</strong> (tool adoption, workflow adoption, delivery, quality, experience, value) and <strong>three roles</strong> (leading, outcome, guardrail), so adoption is never reported as value and speed is never reported without stability;</li>
 <li>baselines taken before the change, versioned definitions and a stated comparison method;</li>
 <li>productivity measured for teams across several SPACE dimensions, with perception and system data side by side;</li>
+<li>delivery measured with DORA&#39;s five metrics per service, and every throughput outcome paired with instability, quality, maintainability and (where SLOs exist) reliability guardrails;</li>
 <li><strong>a KPI scorecard, checked by a fail-closed tool before it supports any decision.</strong></li>
 </ul>
 <h2 id="book-06--chapters">Chapters</h2>
@@ -3189,9 +3192,9 @@ FAIL:
 <div class="scroll"><table class="stack"><thead><tr><th scope="col">#</th><th scope="col">Chapter</th><th scope="col">Planned topics covered</th><th scope="col">Status</th></tr></thead><tbody>
 <tr><td>1</td><td><a href="#book-06-chapter-01">Measurement model, adoption and pitfalls</a></td><td>1, 12</td><td>✅ PR A</td></tr>
 <tr><td>2</td><td><a href="#book-06-chapter-02">Developer productivity and engineering effectiveness</a></td><td>2, 3</td><td>✅ PR A</td></tr>
-<tr><td>3</td><td>Delivery, quality, testing, technical debt and reliability</td><td>4–8</td><td>⬜ PR B</td></tr>
-<tr><td>4</td><td>Cost, AI usage economics and ROI</td><td>9, 10, 13</td><td>⬜ PR B</td></tr>
-<tr><td>5</td><td>Engineering analytics, executive dashboards and continuous improvement, with a worked example</td><td>11, 14, 15</td><td>⬜ PR B</td></tr>
+<tr><td>3</td><td><a href="#book-06-chapter-03">Delivery, quality, testing, technical debt and reliability</a></td><td>4–8</td><td>🔍 PR B1 (in review)</td></tr>
+<tr><td>4</td><td>Cost, AI usage economics and ROI</td><td>9, 10, 13</td><td>⬜ PR B2</td></tr>
+<tr><td>5</td><td>Engineering analytics, executive dashboards and continuous improvement, with a worked example</td><td>11, 14, 15</td><td>⬜ PR B2</td></tr>
 </tbody></table></div>
 <h2 id="book-06--templates-and-tools">Templates and tools</h2>
 <div class="scroll"><table class=""><thead><tr><th scope="col">Artefact</th><th scope="col">Purpose</th></tr></thead><tbody>
@@ -3576,7 +3579,241 @@ FAIL:
 <li><a href="#research-library--r5-stack-overflow-developer-survey-2025-ai-section">R5</a> Stack Overflow Developer Survey 2025</li>
 <li><a href="#book-03-chapter-05">Book 03, chapter 5</a> Build, test and review with agents</li>
 </ul>
-<footer><a href="#book-06-chapter-01">Previous: Measurement Model, Adoption and Pitfalls</a><a href="#book-07">Next: Commercialisation and AI Transformation Services</a></footer>
+<footer><a href="#book-06-chapter-01">Previous: Measurement Model, Adoption and Pitfalls</a><a href="#book-06-chapter-03">Next: Delivery, Quality, Testing, Technical Debt and Reliability</a></footer>
+</article>
+<article id="book-06-chapter-03" data-title="Chapter 3: Delivery, Quality, Testing, Technical Debt and Reliability" hidden>
+<h1 id="book-06-chapter-03--chapter-3-delivery-quality-testing-technical-debt-and-reliability">Chapter 3: Delivery, Quality, Testing, Technical Debt and Reliability</h1>
+<blockquote>
+<p><strong>Evidence classes:</strong> the five delivery metrics and their definitions are DORA&#39;s (<strong>E1</strong>, <a href="#research-library--r21-dora-software-delivery-metrics-guide">R21</a>, <a href="#claim-register">C-08</a>). Service level indicators, objectives and error budgets follow Google&#39;s SRE practice (<strong>E1</strong>, <a href="#research-library--r29-implementing-slos-google-the-site-reliability-workbook-chapter-2">R29</a>). That coverage is a weak indicator of test effectiveness comes from a peer-reviewed study (<strong>E1 method</strong>, <a href="#claim-register">C-16</a>); the value of mutation testing from one company&#39;s large observational study (<strong>E2</strong>, <a href="#claim-register">C-18</a>). DORA&#39;s maintainability measures are <strong>E1</strong> (<a href="#research-library--r32-dora-capability-code-maintainability">R32</a>). The evidence on AI and code quality is <strong>thin</strong>: one peer-reviewed observational study of open-source projects (<strong>E2</strong>, <a href="#claim-register">C-17</a>) and survey correlation (<strong>E2</strong>, <a href="#claim-register">C-03</a>). The metric catalogue (section 2), the pairing rules and the error-budget link to agent autonomy (section 7.3) are <strong>E3, recommended</strong> and <strong>provisional</strong>. All windows and thresholds are <strong>assumptions to calibrate, not benchmarks</strong>.</p>
+<p>Covers planned topics 4 (delivery performance), 5 (software quality), 6 (testing effectiveness), 7 (technical debt) and 8 (reliability). Uses the measurement model of <a href="#book-06-chapter-01">chapter 1</a>.</p>
+</blockquote>
+<h2 id="book-06-chapter-03--executive-summary">Executive summary</h2>
+<p>Chapter 1 said that every throughput outcome needs a guardrail. This chapter supplies the guardrails: how to measure whether what a team ships is stable, tested, maintainable and reliable, and how to tell early if AI-assisted work is making any of these worse.</p>
+<ol>
+<li><strong>Measure delivery with DORA&#39;s five metrics, per service, and always in pairs.</strong> Report change lead time or deployment frequency only next to change fail rate and deployment rework rate. DORA associates higher AI adoption with higher throughput <em>and</em> higher instability (<a href="#claim-register">C-03</a>).</li>
+<li><strong>Write the definitions down before the baseline.</strong> What counts as a deployment, a failure or an escaped defect is a local decision. DORA&#39;s guide does not settle all of it, and a definition that moves mid-pilot makes the comparison worthless.</li>
+<li><strong>Coverage is not test effectiveness.</strong> Use coverage to find untested code, never as a target (<a href="#claim-register">C-16</a>). Check whether tests can fail, with mutation testing where the tooling allows (<a href="#claim-register">C-18</a>), and watch for generated tests that only restate the code.</li>
+<li><strong>Watch maintainability from the first month.</strong> A peer-reviewed study of AI coding tool adoption in open-source projects reports a short-lived speed-up and lasting increases in static analysis warnings and code complexity (<a href="#claim-register">C-17</a>). It is one open-source study and does not predict your result, but it is a reason to measure.</li>
+<li><strong>Tie reliability to autonomy.</strong> Where a service has an SLO, its error budget is a guardrail. A service that has spent its budget should not have agent workflows moved up the autonomy ladder.</li>
+</ol>
+<h2 id="book-06-chapter-03--1-objectives">1. Objectives</h2>
+<p>After this chapter, a team can:</p>
+<ol>
+<li>define the five DORA delivery metrics for its own services, with the local decisions recorded;</li>
+<li>choose quality, testing, maintainability and reliability guardrails for a KPI scorecard, and pair each throughput outcome with them;</li>
+<li>judge whether its tests would catch a defect, rather than only how much code they run;</li>
+<li>see early signs that AI-assisted change is adding complexity or debt;</li>
+<li>use SLOs and error budgets as a brake on expanding agent autonomy.</li>
+</ol>
+<h2 id="book-06-chapter-03--2-the-metric-catalogue">2. The metric catalogue</h2>
+<p>This catalogue is a <strong>starting set</strong>, not a required list. Pick the few that fit the scope, give each a versioned definition, and record them in the <a href="#template-kpi-scorecard">KPI scorecard</a>. &quot;Usual role&quot; uses the three roles of <a href="#book-06-chapter-01--32-three-roles">chapter 1, §3.2</a>. A metric the scorecard check treats as an outcome or guardrail must rest on enough observations (<a href="#book-06-chapter-01--51-capturing-a-baseline">chapter 1, §5.1</a>).</p>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Metric</th><th scope="col">Layer</th><th scope="col">Usual role</th><th scope="col">Starting definition (v1)</th><th scope="col">Typical source</th><th scope="col">AI-specific caution</th></tr></thead><tbody>
+<tr><td>Change lead time</td><td>Delivery</td><td>Outcome</td><td>Median time from commit to running in production (section 3)</td><td>Version control + deployment log</td><td>Faster authoring can move the wait into review; read with <a href="#book-06-chapter-02--7-engineering-effectiveness-the-flow-of-work">chapter 2, §7</a></td></tr>
+<tr><td>Deployment frequency</td><td>Delivery</td><td>Outcome</td><td>Production deployments per week, per service</td><td>Deployment log</td><td>More, smaller changes are good only if instability holds</td></tr>
+<tr><td>Change fail rate</td><td>Delivery</td><td>Guardrail</td><td>Share of deployments needing immediate intervention</td><td>Deployment log + incident records</td><td>Agents may be given easier work; compare like with like (<a href="#book-06-chapter-01--53-segmenting-by-ai-involvement">chapter 1, §5.3</a>)</td></tr>
+<tr><td>Deployment rework rate</td><td>Delivery</td><td>Guardrail</td><td>Share of deployments that are unplanned and caused by a production incident</td><td>Deployment log + incident records</td><td>As above</td></tr>
+<tr><td>Failed deployment recovery time</td><td>Delivery</td><td>Guardrail (or outcome)</td><td>Median time from a failed deployment to recovery</td><td>Incident records</td><td>Recovery that depends on an agent&#39;s explanation needs a human check</td></tr>
+<tr><td>Escaped defects per 100 changes</td><td>Quality</td><td>Guardrail</td><td>Defects found in production and traced to a change deployed in the period, per 100 deployed changes (section 4)</td><td>Issue tracker</td><td>Trace to the change, not to the author</td></tr>
+<tr><td>Severe security findings on changed code</td><td>Quality</td><td>Guardrail</td><td>New high or critical findings from the agreed scanners, on code changed in the period</td><td>Security scanners</td><td>Fix the scanner ruleset version for the whole comparison</td></tr>
+<tr><td>Reverted within 30 days</td><td>Quality</td><td>Guardrail</td><td>Share of merged changes reverted within 30 days</td><td>Version control</td><td>The window is an assumption; keep it fixed</td></tr>
+<tr><td>Static analysis warnings on changed code</td><td>Quality</td><td>Guardrail or leading</td><td>New warnings per 1,000 changed lines, fixed ruleset</td><td>Static analysis</td><td>A measured effect in <a href="#claim-register">C-17</a>; watch it from the start</td></tr>
+<tr><td>Complexity of changed code</td><td>Quality</td><td>Leading</td><td>Median cyclomatic or cognitive complexity of changed functions</td><td>Static analysis</td><td>Complexity metrics were designed for human-written code (<a href="#claim-register">C-17</a> limitations)</td></tr>
+<tr><td>Mutation score of changed code</td><td>Quality</td><td>Leading</td><td>Share of generated mutants in changed code that tests detect</td><td>Mutation testing tool</td><td>Sample if a full run is too slow (section 5.3)</td></tr>
+<tr><td>Flaky test rate</td><td>Quality</td><td>Guardrail or leading</td><td>Share of test runs that fail and pass on retry without a code change</td><td>CI</td><td>Agents that retry until green hide flakiness</td></tr>
+<tr><td>Bug fixes with a failing test first</td><td>Quality</td><td>Leading</td><td>Share of bug-fix changes that add a test that fails without the fix</td><td>Version control + CI</td><td>The rule is in <a href="#book-03-chapter-05--41-what-good-looks-like">Book 03, chapter 5, §4.1</a></td></tr>
+<tr><td>SLO attainment</td><td>Quality</td><td>Guardrail</td><td>Share of SLO windows in which the SLO was met, per service</td><td>Monitoring</td><td>Only where an SLO exists and is agreed (section 7)</td></tr>
+<tr><td>Error budget consumed by changes</td><td>Quality</td><td>Guardrail</td><td>Share of the period&#39;s error budget spent on incidents caused by deployments</td><td>Monitoring + incident records</td><td>Section 7.3 ties this to autonomy</td></tr>
+</tbody></table></div>
+<p>Coverage of changed code is deliberately missing from the guardrails. It is useful for finding untested code (section 5.1), and the <a href="#transformation-framework--10-measurement-model-summary">framework</a> lists it among quality measures, but on a scorecard treat it as <strong>leading at most</strong>.</p>
+<p><strong>Which layer?</strong> The scorecard has one quality layer. Testing, maintainability and reliability metrics are all recorded as <code>quality</code>. A scorecard needs at least one guardrail in the delivery or quality layer; this chapter recommends more than one (section 8).</p>
+<h2 id="book-06-chapter-03--3-delivery-performance">3. Delivery performance</h2>
+<h3 id="book-06-chapter-03--31-doras-five-metrics">3.1 DORA&#39;s five metrics</h3>
+<p>DORA defines (<a href="#research-library--r21-dora-software-delivery-metrics-guide">R21</a>, <a href="#claim-register">C-08</a>):</p>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Metric</th><th scope="col">DORA&#39;s definition</th><th scope="col">Kind</th></tr></thead><tbody>
+<tr><td><strong>Change lead time</strong></td><td>&quot;The amount of time it takes for a change to go from committed to version control to deployed in production.&quot;</td><td>Throughput</td></tr>
+<tr><td><strong>Deployment frequency</strong></td><td>&quot;The number of deployments over a given period or the time between deployments.&quot;</td><td>Throughput</td></tr>
+<tr><td><strong>Failed deployment recovery time</strong></td><td>&quot;The time it takes to recover from a deployment that fails and requires immediate intervention.&quot;</td><td>Throughput</td></tr>
+<tr><td><strong>Change fail rate</strong></td><td>&quot;The ratio of deployments that require immediate intervention following a deployment.&quot;</td><td>Instability</td></tr>
+<tr><td><strong>Deployment rework rate</strong></td><td>&quot;The ratio of deployments that are unplanned but happen as a result of an incident in production.&quot;</td><td>Instability</td></tr>
+</tbody></table></div>
+<p>The metrics &quot;are meant to be applied at the application or service level&quot; (<a href="#research-library--r21-dora-software-delivery-metrics-guide">R21</a>). Measure each service separately. A team that owns several services can report them side by side, but should not blend them into one number.</p>
+<h3 id="book-06-chapter-03--32-decisions-to-record-before-the-baseline">3.2 Decisions to record before the baseline</h3>
+<p>DORA&#39;s guide gives the definitions but leaves several choices to the team. Record each one in the metric&#39;s definition, give it a version, and do not change it during the comparison (<a href="#book-06-chapter-01--51-capturing-a-baseline">chapter 1, §5.1</a>).</p>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Decision</th><th scope="col">Options</th><th scope="col">Recommendation (E3)</th></tr></thead><tbody>
+<tr><td>What is a deployment?</td><td>Each pipeline run to production; each release; each feature-flag change</td><td>Each change to what runs in production through the pipeline. Record feature-flag changes separately if the team uses them to release</td></tr>
+<tr><td>When does the lead-time clock start?</td><td>First commit; last commit; PR opened; merge</td><td>The commit, as DORA says. If the data only supports merge time, say so in the definition and keep it</td></tr>
+<tr><td>What is &quot;immediate intervention&quot;?</td><td>Rollback; hotfix; forward fix; manual mitigation</td><td>Any unplanned action to restore service or correctness after a deployment, as DORA&#39;s examples of a rollback or &quot;hotfix&quot; suggest</td></tr>
+<tr><td>How is a failure linked to a deployment?</td><td>Incident record names the change; time-window heuristic</td><td>The incident record names the change. Record the share of incidents with no link as a data-quality caveat</td></tr>
+<tr><td>Which statistic?</td><td>Mean; median; percentiles</td><td>Median for times, with the count of observations; report the 90th percentile next to it when the tail matters</td></tr>
+</tbody></table></div>
+<h3 id="book-06-chapter-03--33-ai-and-delivery">3.3 AI and delivery</h3>
+<ul>
+<li><strong>Pair every throughput outcome with the two instability metrics.</strong> This is the scorecard rule from chapter 1 made specific. DORA&#39;s 2025 finding that AI adoption goes with both higher throughput and higher instability (<a href="#claim-register">C-03</a>) is correlational, but it is exactly the pattern a throughput-only scorecard would miss.</li>
+<li><strong>Lead time can hide a queue.</strong> If authoring gets faster and reviews do not, change lead time may barely move while PRs wait longer for review. Break lead time down with the review-flow measures in <a href="#book-06-chapter-02--7-engineering-effectiveness-the-flow-of-work">chapter 2, §7</a>.</li>
+<li><strong>More changes stress the pipeline.</strong> Agent workflows can raise the number of changes faster than CI capacity grows (<a href="#book-03-chapter-07--23-capacity-more-changes-same-pipeline">Book 03, chapter 7, §2.3</a>). Pipeline queue time belongs on the team&#39;s own dashboard.</li>
+<li><strong>Segment by AI involvement, carefully.</strong> Where PRs disclose AI involvement, compare instability for AI-assisted and other changes of similar risk, as <a href="#book-06-chapter-01--53-segmenting-by-ai-involvement">chapter 1, §5.3</a> describes. A difference is a prompt to investigate, not a finding.</li>
+</ul>
+<p>How the pipeline, canaries and rollbacks work is in <a href="#book-03-chapter-07">Book 03, chapter 7</a>. This chapter only measures them.</p>
+<h2 id="book-06-chapter-03--4-software-quality">4. Software quality</h2>
+<h3 id="book-06-chapter-03--41-escaped-defects">4.1 Escaped defects</h3>
+<p>An escaped defect is one found after release rather than before (<a href="#glossary">glossary</a>). To be comparable across periods, the definition needs four parts:</p>
+<ol>
+<li><strong>Where it was found:</strong> production, or reported by a user or client.</li>
+<li><strong>What it is traced to:</strong> a change deployed in the measurement period. Trace to the change and the workflow, <strong>never to the author</strong>.</li>
+<li><strong>Which severities count:</strong> for example, the two highest levels of the team&#39;s existing scale. Keep the scale fixed.</li>
+<li><strong>How long the window stays open:</strong> defects found up to a set time after the period ends (for example 30 days) still count for it. Report the scorecard only after the window closes, or mark the value provisional.</li>
+</ol>
+<p>Normalise by volume (per 100 deployed changes) so that a team that ships more is not penalised for it.</p>
+<h3 id="book-06-chapter-03--42-other-quality-signals">4.2 Other quality signals</h3>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Signal</th><th scope="col">Use</th><th scope="col">Caution</th></tr></thead><tbody>
+<tr><td>Severe security findings on changed code</td><td>Guardrail for any scope that handles sensitive data</td><td>A new scanner or ruleset changes the numbers: re-baseline</td></tr>
+<tr><td>Reverted within 30 days</td><td>Guardrail; a cheap proxy for changes that should not have shipped</td><td>The glossary&#39;s <em>rework rate</em> is a broader version of the same idea</td></tr>
+<tr><td>Share of agent PRs merged without major rework</td><td>Leading; first-pass quality of delegated work</td><td>Defined in <a href="#book-03-chapter-07--42-agent-workflow-signals">Book 03, chapter 7, §4.2</a></td></tr>
+<tr><td>Client-reported incidents</td><td>Guardrail at programme level</td><td>Slow and noisy; use over quarters, not weeks</td></tr>
+</tbody></table></div>
+<h3 id="book-06-chapter-03--43-what-the-evidence-says-about-ai-and-code-quality">4.3 What the evidence says about AI and code quality</h3>
+<p>The evidence is thin, and it is worth saying so plainly to sponsors.</p>
+<ul>
+<li>In a peer-reviewed difference-in-differences study of 806 open-source repositories that adopted one AI coding tool, compared with 1,380 matched repositories that did not, the authors found a large but <strong>transient</strong> increase in development velocity and <strong>persistent</strong> increases in static analysis warnings and code complexity. They identify the extra warnings and complexity as major factors in the later slowdown (<a href="#claim-register">C-17</a>).</li>
+<li>The limits matter: open-source projects only, one tool, adoption detected from a committed configuration file, no data on how much the tool was used, and complexity metrics designed for human-written code. It is <strong>not</strong> evidence about enterprise teams with mandatory review, or about current tools.</li>
+<li>DORA&#39;s survey data point the same way at a much coarser level: more AI adoption, more instability (<a href="#claim-register">C-03</a>).</li>
+</ul>
+<p><strong>What to do with this (E3):</strong> put one maintainability signal on every AI pilot&#39;s scorecard from the start (static analysis warnings on changed code is the cheapest), with a fixed ruleset, and read it over months, not weeks. If it worsens, the <a href="#book-03-chapter-07--43-closing-the-loop">closing-the-loop table</a> says where the fix goes: usually the repository instruction file, a CI check, or a lower autonomy rung.</p>
+<h2 id="book-06-chapter-03--5-testing-effectiveness">5. Testing effectiveness</h2>
+<h3 id="book-06-chapter-03--51-coverage-shows-what-is-not-tested-it-does-not-show-what-is">5.1 Coverage shows what is not tested; it does not show what is</h3>
+<p>In a study of five large Java programs with 31,000 generated test suites, coverage was only low to moderately correlated with how many faults (injected as mutants) the suites detected, once the number of tests was controlled for. Stronger kinds of coverage did no better. The authors conclude that coverage &quot;should not be used as a quality target&quot; (<a href="#claim-register">C-16</a>).</p>
+<p>This matters more with AI. Generating tests that raise coverage is easy. <a href="#book-03-chapter-05--42-pitfalls-of-generated-tests">Book 03, chapter 5, §4.2</a> lists the pitfalls: tests that snapshot current behaviour, tautological tests, over-mocking, coverage theatre, and weakened assertions. Each of them can raise coverage without raising the chance of catching a defect.</p>
+<p><strong>Use coverage to find gaps</strong> (changed code with no tests at all), not to judge the suite.</p>
+<h3 id="book-06-chapter-03--52-measures-that-test-whether-tests-can-fail">5.2 Measures that test whether tests can fail</h3>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Measure</th><th scope="col">What it shows</th><th scope="col">Cost</th></tr></thead><tbody>
+<tr><td><strong>Mutation score</strong> on changed code</td><td>Whether tests detect small, deliberate faults. At Google, where surviving mutants in changed code are shown during code review, developers who used mutation testing wrote more tests and improved their suites, and the study found mutants coupled with real faults (<a href="#claim-register">C-18</a>)</td><td>Compute-heavy; run on changed code only, or sample</td></tr>
+<tr><td><strong>Bug fixes with a failing test first</strong></td><td>Whether fixes come with a test that would have caught the bug</td><td>Cheap: check that the new test fails on the parent commit</td></tr>
+<tr><td><strong>Removed or weakened assertions</strong></td><td>Whether tests were changed to pass rather than code fixed</td><td>Cheap: CI flags them (<a href="#book-03-chapter-05--42-pitfalls-of-generated-tests">Book 03, chapter 5, §4.2</a>)</td></tr>
+<tr><td><strong>Escaped defects with no covering test</strong></td><td>Which defects the suite missed, and why</td><td>Part of the defect review</td></tr>
+<tr><td><strong>Flaky test rate</strong></td><td>Whether a red build can be trusted</td><td>Needs retry data from CI</td></tr>
+<tr><td><strong>Test suite duration</strong></td><td>The feedback loop for people and agents (<a href="#research-library--r7-devex-what-actually-drives-productivity-2023">R7</a>)</td><td>Already in CI</td></tr>
+</tbody></table></div>
+<h3 id="book-06-chapter-03--53-introducing-mutation-testing">5.3 Introducing mutation testing</h3>
+<p>Mutation testing is established in research but less common in day-to-day practice, and a full run over a large codebase can be slow. A practical start (E3):</p>
+<ol>
+<li>Run it on the code <strong>changed in each PR</strong>, not the whole repository, as Google&#39;s system does (<a href="#research-library--r31-does-mutation-testing-improve-testing-practices-google-icse-2021">R31</a>).</li>
+<li>Show surviving mutants to the reviewer as <strong>information</strong>, not as a blocking gate, at first.</li>
+<li>Track the mutation score of changed code as a leading indicator for a few months before deciding whether a threshold is useful.</li>
+<li>Pay special attention to tests an agent wrote for code the same agent wrote: that is where a suite is most likely to restate the implementation.</li>
+</ol>
+<h3 id="book-06-chapter-03--54-flaky-tests-and-agents">5.4 Flaky tests and agents</h3>
+<p>An agent that is told to &quot;make the build pass&quot; may retry a flaky test until it is green, or quietly change it. Both hide a real signal. Record retries in CI, count tests that fail and pass without a code change, and require a human decision before any test is quarantined (<a href="#book-03-chapter-07--22-rules-for-agents-in-the-pipeline">Book 03, chapter 7, §2.2</a>).</p>
+<h2 id="book-06-chapter-03--6-technical-debt-and-maintainability">6. Technical debt and maintainability</h2>
+<h3 id="book-06-chapter-03--61-what-to-measure">6.1 What to measure</h3>
+<p>DORA describes code maintainability as the ability to find, reuse and change code and to manage dependencies, and notes that &quot;as codebases grow, technical debt is a major concern&quot; (<a href="#research-library--r32-dora-capability-code-maintainability">R32</a>). Its suggested measures include the share of duplicate and unused code, the share of applications not on the latest stable library versions, and how long library upgrades take. For an AI programme, add the two signals the open-source study found moving (<a href="#claim-register">C-17</a>):</p>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Measure</th><th scope="col">Usual role</th><th scope="col">Note</th></tr></thead><tbody>
+<tr><td>Static analysis warnings on changed code</td><td>Guardrail or leading</td><td>Fixed ruleset and version</td></tr>
+<tr><td>Complexity of changed functions</td><td>Leading</td><td>Use one metric and one tool throughout</td></tr>
+<tr><td>Duplicate code share</td><td>Leading</td><td>Generated code can repeat patterns instead of reusing them</td></tr>
+<tr><td>Dependencies more than one major version behind</td><td>Leading</td><td>DORA suggests library age and version spread</td></tr>
+<tr><td>Time to make a routine change in a hot spot</td><td>Leading</td><td>An engineer&#39;s estimate or a tracked task; a direct sign of debt</td></tr>
+</tbody></table></div>
+<p>None of these is a good outcome on its own, and none should become a target (<a href="#book-06-chapter-01--7-measurement-pitfalls">chapter 1, §7</a>). Their value is as trends next to delivery outcomes: a throughput gain that comes with rising complexity and warnings may not last.</p>
+<h3 id="book-06-chapter-03--62-ai-can-pay-debt-down-too">6.2 AI can pay debt down too</h3>
+<p>Agents are also used to reduce debt: refactoring, dependency upgrades, removing dead code (<a href="#book-03-chapter-05--63-refactoring">Book 03, chapter 5, §6.3</a>). When that is the pilot&#39;s purpose, the same measures become its <strong>outcomes</strong>, and delivery instability becomes the guardrail. Record which purpose the pilot has, so that a debt-reduction pilot is not judged on lead time.</p>
+<h3 id="book-06-chapter-03--63-making-debt-visible">6.3 Making debt visible</h3>
+<ul>
+<li>Keep debt items in the normal backlog with a label, not in a separate list nobody reads.</li>
+<li>When an agent-produced change is merged with a known shortcut, record it in the PR disclosure (<a href="#template-ai-pr-checklist">AI PR checklist</a>) and open a backlog item.</li>
+<li>Review the maintainability trend at the same cadence as the scorecard, with the tech lead.</li>
+</ul>
+<h2 id="book-06-chapter-03--7-reliability">7. Reliability</h2>
+<h3 id="book-06-chapter-03--71-slis-slos-and-error-budgets">7.1 SLIs, SLOs and error budgets</h3>
+<p>Google&#39;s SRE practice (<a href="#research-library--r29-implementing-slos-google-the-site-reliability-workbook-chapter-2">R29</a>) gives the vocabulary:</p>
+<ul>
+<li>a <strong>service level indicator (SLI)</strong> is &quot;an indicator of the level of service that you are providing&quot;, best expressed as good events divided by valid events (for example, successful requests divided by all requests);</li>
+<li>a <strong>service level objective (SLO)</strong> is a target for an SLI over a window;</li>
+<li>the <strong>error budget</strong> is &quot;100% minus the SLO&quot;: the amount of unreliability the service may spend;</li>
+<li>an <strong>error budget policy</strong>, agreed in advance by product, development and operations, says what happens when the budget runs out. The workbook&#39;s examples include prioritising reliability work and halting some changes until the service is back within its SLO.</li>
+</ul>
+<p>This book does not teach SLO design; the SRE workbook does. It uses SLOs where they exist.</p>
+<h3 id="book-06-chapter-03--72-reliability-on-the-scorecard">7.2 Reliability on the scorecard</h3>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Metric</th><th scope="col">Role</th><th scope="col">Note</th></tr></thead><tbody>
+<tr><td>SLO attainment (share of windows met)</td><td>Guardrail</td><td>Only for services with an agreed SLO</td></tr>
+<tr><td>Error budget consumed by deployment-caused incidents</td><td>Guardrail</td><td>Links reliability to change, and so to delivery</td></tr>
+<tr><td>Failed deployment recovery time</td><td>Guardrail or outcome</td><td>DORA&#39;s throughput metric; also a reliability signal</td></tr>
+</tbody></table></div>
+<p>If a service has no SLO, do not invent one for the scorecard. Use change fail rate and failed deployment recovery time, and record &quot;no SLO&quot; as a data-quality caveat.</p>
+<h3 id="book-06-chapter-03--73-error-budgets-as-a-brake-on-autonomy-e3">7.3 Error budgets as a brake on autonomy (E3)</h3>
+<p>This playbook links the error budget to the <a href="#book-03-chapter-01--5-the-autonomy-ladder-per-workflow">autonomy ladder</a>:</p>
+<ol>
+<li><strong>While a service is within its error budget</strong>, the normal rules for moving a workflow up a rung apply.</li>
+<li><strong>When the budget is exhausted</strong>, no agent workflow that changes that service moves up a rung, and A3 and A4 workflows on that service are reviewed by the workflow owner. Whether they drop a rung is the owner&#39;s decision, recorded with the reason.</li>
+<li><strong>When an incident spending the budget was caused by an agent-produced change</strong>, the blameless review (<a href="#book-03-chapter-07--6-incident-investigation-workflow">Book 03, chapter 7, §6</a>) adds a regression task to the workflow&#39;s evaluation set, as the closing-the-loop table requires.</li>
+</ol>
+<p>Write this into the service&#39;s error budget policy, so that it is agreed before it is needed rather than argued about during an incident. The rule is provisional: it is this playbook&#39;s design, not a published SRE practice.</p>
+<h2 id="book-06-chapter-03--8-putting-it-together-on-the-scorecard">8. Putting it together on the scorecard</h2>
+<p>For an AI pilot, a defensible set of guardrails looks like this (E3):</p>
+<div class="scroll"><table class=""><thead><tr><th scope="col">If the outcome is…</th><th scope="col">Pair it with at least…</th></tr></thead><tbody>
+<tr><td>Change lead time or deployment frequency</td><td>Change fail rate <strong>and</strong> deployment rework rate</td></tr>
+<tr><td>Cost per successful outcome (value)</td><td>Escaped defects per 100 changes, so that cheaper is not worse</td></tr>
+<tr><td>Share of eligible work through an agent workflow (this is leading, not an outcome)</td><td>Nothing: it explains results and is never one (<a href="#book-06-chapter-01--32-three-roles">chapter 1, §3.2</a>)</td></tr>
+<tr><td>Any outcome, for a service with an SLO</td><td>SLO attainment</td></tr>
+<tr><td>Any outcome, over more than one quarter</td><td>A maintainability signal (static analysis warnings on changed code)</td></tr>
+</tbody></table></div>
+<p>The KPI scorecard&#39;s <a href="#template-kpi-scorecard--2-metrics">suggested starting set</a> already contains the delivery and quality guardrails; this chapter explains how to define them. <a href="https://github.com/ranahammad/ranahammad.github.io/blob/main/docs/ai-native-engineering-transformation/tools/scorecard_check.py"><code>scorecard_check.py</code></a> checks that a scorecard has at least one delivery or quality guardrail and that no guardrail has worsened beyond its tolerance. It cannot check that the guardrails are the <em>right</em> ones for the outcome; the pairing table above is for the people who agree the scorecard.</p>
+<h2 id="book-06-chapter-03--9-who-does-what">9. Who does what</h2>
+<div class="scroll"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Responsibility</th></tr></thead><tbody>
+<tr><td>Tech lead</td><td>Agrees the local definitions in section 3.2; owns the testing and maintainability signals for the team</td></tr>
+<tr><td>Engineering manager</td><td>Reviews the quality and maintainability trend with the team; never attributes defects to individuals</td></tr>
+<tr><td>DevOps / platform</td><td>Provides deployment, incident-link and CI retry data; keeps scanner and analyser versions stable</td></tr>
+<tr><td>QA or test lead (where the role exists)</td><td>Introduces mutation testing on changed code; reviews escaped defects for missing tests</td></tr>
+<tr><td>SRE or service owner</td><td>Owns SLOs and the error budget policy, including the autonomy rule in section 7.3</td></tr>
+<tr><td>Security lead</td><td>Sets which findings count as severe and the tolerance for that guardrail</td></tr>
+<tr><td>Transformation lead</td><td>Makes sure every throughput outcome on a scorecard is paired as in section 8</td></tr>
+</tbody></table></div>
+<h2 id="book-06-chapter-03--10-risks-and-mitigations">10. Risks and mitigations</h2>
+<div class="scroll"><table class=""><thead><tr><th scope="col">Risk</th><th scope="col">Mitigation</th></tr></thead><tbody>
+<tr><td>Coverage becomes the quality target and generated tests inflate it</td><td>Coverage is leading at most; test effectiveness is checked with mutation score and failing-test-first (section 5)</td></tr>
+<tr><td>Definitions of deployment, failure or defect shift during the pilot</td><td>Recorded and versioned before the baseline (section 3.2); the scorecard check fails a changed definition version</td></tr>
+<tr><td>Incidents are not linked to changes, so instability looks better than it is</td><td>Share of unlinked incidents recorded as a caveat; improve linking before the baseline if it is high</td></tr>
+<tr><td>A quick throughput gain hides growing complexity</td><td>A maintainability signal on every pilot, read over months (section 4.3)</td></tr>
+<tr><td>Defect data is used to blame developers or &quot;the AI&quot;</td><td>Trace to change and workflow only; blameless review (<a href="#book-03-chapter-07--63-blameless-review">Book 03, chapter 7, §6.3</a>)</td></tr>
+<tr><td>Agents retry or weaken flaky tests until the build is green</td><td>Retries recorded; quarantine needs a human decision (section 5.4)</td></tr>
+<tr><td>Autonomy expands on a service that is already unreliable</td><td>Error budget rule (section 7.3)</td></tr>
+<tr><td>The one study on AI and code quality is over-generalised</td><td>Quote it with its population and limits (<a href="#claim-register--rules">claim register, rule 1</a>)</td></tr>
+</tbody></table></div>
+<h2 id="book-06-chapter-03--11-kpis">11. KPIs</h2>
+<p>Per service or team, against its baseline:</p>
+<ul>
+<li>change fail rate and deployment rework rate next to every throughput outcome;</li>
+<li>escaped defects per 100 changes;</li>
+<li>static analysis warnings on changed code;</li>
+<li>mutation score of changed code (once introduced), and share of bug fixes with a failing test first;</li>
+<li>flaky test rate;</li>
+<li>SLO attainment and error budget consumed by changes, where SLOs exist.</li>
+</ul>
+<p>For the measurement system itself: share of incidents linked to a change, and share of scorecards where every throughput outcome is paired with both instability metrics.</p>
+<h2 id="book-06-chapter-03--12-checklist">12. Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> The five DORA metrics are defined per service, using DORA&#39;s current names</li>
+<li><input disabled="" type="checkbox"> The decisions in section 3.2 are recorded in each definition, with a version, before the baseline</li>
+<li><input disabled="" type="checkbox"> Every throughput outcome is paired with change fail rate and deployment rework rate</li>
+<li><input disabled="" type="checkbox"> Escaped defects have a location, a trace-to-change rule, a severity scale and a closing window</li>
+<li><input disabled="" type="checkbox"> Coverage is not an outcome or guardrail; test effectiveness is checked in another way</li>
+<li><input disabled="" type="checkbox"> Bug fixes come with a test that fails without the fix</li>
+<li><input disabled="" type="checkbox"> At least one maintainability signal is tracked from the start of the pilot, with a fixed ruleset</li>
+<li><input disabled="" type="checkbox"> Services with SLOs use SLO attainment as a guardrail, and the error budget policy includes the autonomy rule</li>
+<li><input disabled="" type="checkbox"> No quality data is attributed to individual developers</li>
+</ul>
+<h2 id="book-06-chapter-03--13-references">13. References</h2>
+<ul>
+<li><a href="#research-library--r21-dora-software-delivery-metrics-guide">R21</a> DORA software delivery metrics guide</li>
+<li><a href="#research-library--r29-implementing-slos-google-the-site-reliability-workbook-chapter-2">R29</a> Implementing SLOs (Google, The Site Reliability Workbook)</li>
+<li><a href="#research-library--r30-coverage-is-not-strongly-correlated-with-test-suite-effectiveness-icse-2014">R30</a> Coverage is not strongly correlated with test suite effectiveness</li>
+<li><a href="#research-library--r31-does-mutation-testing-improve-testing-practices-google-icse-2021">R31</a> Does mutation testing improve testing practices?</li>
+<li><a href="#research-library--r32-dora-capability-code-maintainability">R32</a> DORA capability: code maintainability</li>
+<li><a href="#research-library--r33-speed-at-the-cost-of-quality-msr-2026">R33</a> Speed at the cost of quality (He et al., MSR 2026)</li>
+<li><a href="#research-library--r1-dora-state-of-ai-assisted-software-development-2025">R1</a> DORA, State of AI-assisted Software Development 2025</li>
+<li><a href="#book-03-chapter-05">Book 03, chapter 5</a> (testing and review) and <a href="#book-03-chapter-07">chapter 7</a> (CI/CD, monitoring, incidents)</li>
+<li><a href="#template-kpi-scorecard">KPI scorecard template</a></li>
+</ul>
+<footer><a href="#book-06-chapter-02">Previous: Developer Productivity and Engineering Effectiveness</a><a href="#book-07">Next: Commercialisation and AI Transformation Services</a></footer>
 </article>
 <article id="book-07" data-title="Book 07: Commercialisation and AI Transformation Services" hidden>
 <h1 id="book-07--book-07-commercialisation-and-ai-transformation-services">Book 07: Commercialisation and AI Transformation Services</h1>
@@ -3611,7 +3848,7 @@ FAIL:
 <li><a href="#transformation-framework">Transformation framework</a></li>
 <li><a href="#research-library">Research library</a></li>
 </ul>
-<footer><a href="#book-06-chapter-02">Previous: Developer Productivity and Engineering Effectiveness</a><a href="#book-08">Next: Transformation Implementation and Scaling</a></footer>
+<footer><a href="#book-06-chapter-03">Previous: Delivery, Quality, Testing, Technical Debt and Reliability</a><a href="#book-08">Next: Transformation Implementation and Scaling</a></footer>
 </article>
 <article id="book-08" data-title="Book 08: Transformation Implementation and Scaling" hidden>
 <h1 id="book-08--book-08-transformation-implementation-and-scaling">Book 08: Transformation Implementation and Scaling</h1>
@@ -4649,12 +4886,12 @@ Owner: &lt;tech lead name&gt; · Last reviewed: &lt;YYYY-MM-DD&gt;
 <div class="scroll"><table class="stack wide"><thead><tr><th scope="col">ID</th><th scope="col">Claim (as used in the playbook)</th><th scope="col">Source</th><th scope="col">Population / method</th><th scope="col">Evidence type</th><th scope="col">Limitations</th><th scope="col">Used in</th><th scope="col">Last verified</th><th scope="col">Status</th></tr></thead><tbody>
 <tr><td>C-01</td><td>About 90% of survey respondents reported using AI at work (respondents, not an organisation-level adoption rate)</td><td>DORA, State of AI-assisted Software Development 2025 (<a href="#research-library--r1-dora-state-of-ai-assisted-software-development-2025">R1</a>)</td><td>Nearly 5,000 respondents; survey June–July 2025</td><td>Survey (self-report)</td><td>Self-selected sample; adoption ≠ effective use</td><td>Executive overview §1</td><td>2026-12-18</td><td>Verified</td></tr>
 <tr><td>C-02</td><td>AI acts as an amplifier of existing strengths and weaknesses</td><td>DORA 2025 (<a href="#research-library--r1-dora-state-of-ai-assisted-software-development-2025">R1</a>)</td><td>As C-01</td><td>Survey; correlational analysis</td><td>Correlation, not causation</td><td>Overview, framework §2, readout</td><td>2026-12-18</td><td>Verified</td></tr>
-<tr><td>C-03</td><td>Higher AI adoption is associated with higher throughput and higher instability</td><td>DORA 2025 (<a href="#research-library--r1-dora-state-of-ai-assisted-software-development-2025">R1</a>)</td><td>As C-01</td><td>Survey; correlational</td><td>Correlation; team-level self-report</td><td>Overview §1, §4</td><td>2026-12-18</td><td>Verified</td></tr>
+<tr><td>C-03</td><td>Higher AI adoption is associated with higher throughput and higher instability</td><td>DORA 2025 (<a href="#research-library--r1-dora-state-of-ai-assisted-software-development-2025">R1</a>)</td><td>As C-01</td><td>Survey; correlational</td><td>Correlation; team-level self-report</td><td>Overview §1, §4; Book 06 ch. 1, ch. 3</td><td>2026-12-18</td><td>Verified</td></tr>
 <tr><td>C-04</td><td>Experienced developers took 19% longer with early-2025 AI tools, while believing they were about 20% faster</td><td>METR RCT, July 2025 (<a href="#research-library--r3-metr-randomised-controlled-trial-july-2025">R3</a>)</td><td>16 experienced open-source developers, 246 tasks, mature repos they knew well</td><td>Randomised controlled trial</td><td>Small sample; specific setting; early-2025 tools. <strong>Do not generalise to all developers or to current tools.</strong></td><td>Overview §1, readout, Book 06 ch. 1, ch. 2</td><td>2026-12-30</td><td>Verified</td></tr>
 <tr><td>C-05</td><td>Newer tools likely give a speed-up, but measurement is now unreliable because of selection effects</td><td>METR update, Feb 2026 (<a href="#research-library--r4-metr-uplift-update-february-2026">R4</a>)</td><td>Follow-up experiment from Aug 2025</td><td>RCT, with acknowledged selection bias</td><td>METR itself calls the estimate unreliable. <strong>Not a definitive claim that AI speeds all developers up.</strong></td><td>Overview §1, Book 06 ch. 1</td><td>2026-12-30</td><td>Verified</td></tr>
 <tr><td>C-06</td><td>84% of developers use or plan to use AI tools; 46% distrust AI accuracy (45.7%), while 33% trust it (32.7%)</td><td>Stack Overflow Developer Survey 2025 (<a href="#research-library--r5-stack-overflow-developer-survey-2025-ai-section">R5</a>)</td><td>Survey of developers, 2025</td><td>Survey</td><td>Self-selected; Stack Overflow audience. A perception survey, not a measure of AI error rates.</td><td>Overview §1, executive deck slide 2</td><td>2026-12-20</td><td>Verified</td></tr>
 <tr><td>C-07</td><td>The DORA AI Capabilities Model has seven capabilities: Clear and communicated AI stance; Healthy data ecosystems; AI-accessible internal data; Strong version control practices; Working in small batches; User-centric focus; Quality internal platform</td><td>DORA survey-questions page (<a href="#research-library--r20-dora-ai-capabilities-model-survey-questions">R20</a>)</td><td>Same respondents as C-01</td><td>Survey; statistical model</td><td>Correlational; amplification effects vary by outcome</td><td>Book 02 ch. 1, ch. 4</td><td>2026-12-20</td><td>Verified</td></tr>
-<tr><td>C-08</td><td>DORA delivery metrics: change lead time, deployment frequency, failed deployment recovery time (throughput); change fail rate, deployment rework rate (instability)</td><td>DORA metrics guide (<a href="#research-library--r21-dora-software-delivery-metrics-guide">R21</a>)</td><td>n/a (definitions)</td><td>Definition</td><td>Names have changed over time</td><td>Framework §10, Book 02, Book 06 ch. 1</td><td>2026-12-30</td><td>Verified</td></tr>
+<tr><td>C-08</td><td>DORA delivery metrics: change lead time, deployment frequency, failed deployment recovery time (throughput); change fail rate, deployment rework rate (instability)</td><td>DORA metrics guide (<a href="#research-library--r21-dora-software-delivery-metrics-guide">R21</a>)</td><td>n/a (definitions)</td><td>Definition</td><td>Names have changed over time</td><td>Framework §10, Book 02, Book 06 ch. 1, ch. 3 (definitions quoted)</td><td>2027-01-01</td><td>Verified</td></tr>
 <tr><td>C-09</td><td>EU AI Act high-risk obligations deferred to 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I) by the Digital Omnibus</td><td>European Parliament Legislative Train; law-firm summaries (<a href="#research-library--r10-eu-ai-act-and-the-digital-omnibus-on-ai">R10</a>)</td><td>n/a (legal status)</td><td>Legal / secondary summaries</td><td><strong>Not yet verified against the Official Journal text.</strong> Requires counsel. Dates may change.</td><td>Overview §2</td><td>2026-12-18</td><td><strong>Pending primary-source check</strong></td></tr>
 <tr><td>C-10</td><td>MCP was donated to the Agentic AI Foundation (Linux Foundation) in Dec 2025; the 2026-07-28 specification moved to a stateless architecture with hardened authorisation</td><td>Linux Foundation and AAIF announcements (<a href="#research-library--r13-model-context-protocol-mcp">R13</a>)</td><td>n/a</td><td>Primary announcements</td><td>MCP is an <strong>evolving specification</strong>, not a stable enterprise standard</td><td>Overview §2, framework</td><td>2026-12-18</td><td>Verified</td></tr>
 <tr><td>C-11</td><td>OWASP published a Top 10 for Agentic Applications on 9 Dec 2025</td><td>OWASP GenAI Security Project (<a href="#research-library--r11-owasp-top-10-for-agentic-applications-2026">R11</a>)</td><td>n/a</td><td>Primary</td><td>Peer-reviewed list, not a standard</td><td>Overview §2, Book 03</td><td>2026-12-18</td><td>Verified</td></tr>
@@ -4662,6 +4899,9 @@ Owner: &lt;tech lead name&gt; · Last reviewed: &lt;YYYY-MM-DD&gt;
 <tr><td>C-13</td><td>Of 138 SWE-bench Verified problems that OpenAI&#39;s o3 model did not consistently solve, OpenAI&#39;s audit found material issues in test design or problem description in 59.4%</td><td>OpenAI, 23 Feb 2026 (<a href="#research-library--r28-why-we-no-longer-evaluate-swe-bench-verified-openai-2026">R28</a>)</td><td>OpenAI&#39;s own audit of a selected subset (hard problems), not of the whole benchmark</td><td>Vendor audit</td><td><strong>Applies to the audited subset only; not a defect rate for the whole benchmark.</strong> Not independent. Used only to show that public benchmark scores need caution.</td><td>Book 03 ch. 8</td><td>2026-12-29</td><td>Verified</td></tr>
 <tr><td>C-14</td><td>A good start for an agent evaluation set is 20–50 simple tasks drawn from real failures</td><td>Anthropic, 9 Jan 2026 (<a href="#research-library--r27-demystifying-evals-for-ai-agents-anthropic-2026">R27</a>)</td><td>n/a (practitioner guidance)</td><td>Vendor guidance</td><td>A starting point, not a statistically justified sample size</td><td>Book 03 ch. 8; evaluation plan template</td><td>2026-12-29</td><td>Verified</td></tr>
 <tr><td>C-15</td><td>More than 80% of DORA 2025 survey respondents believe AI has increased their productivity; 30% report little or no trust in AI-generated code</td><td>Google Cloud announcement of the DORA 2025 report, 23 Sep 2025 (<a href="#research-library--r1-dora-state-of-ai-assisted-software-development-2025">R1</a>)</td><td>As C-01: nearly 5,000 respondents, survey June–July 2025</td><td>Survey (self-report)</td><td><strong>Perceptions, not measured productivity or measured error rates.</strong> Self-selected sample. Do not quote as a productivity gain.</td><td>Book 06 ch. 1, ch. 2</td><td>2026-12-30</td><td>Verified</td></tr>
+<tr><td>C-16</td><td>Test coverage has only a low to moderate correlation with test suite effectiveness once suite size is controlled for; the authors advise that coverage &quot;should not be used as a quality target&quot;</td><td>Inozemtseva and Holmes, ICSE 2014 (<a href="#research-library--r30-coverage-is-not-strongly-correlated-with-test-suite-effectiveness-icse-2014">R30</a>)</td><td>Five large Java programs, 31,000 generated test suites; effectiveness measured by mutant detection</td><td>Peer-reviewed empirical study</td><td>Java only; generated (not hand-written) suites; mutant detection as a proxy for real fault detection; 2014</td><td>Book 06 ch. 3</td><td>2027-01-01</td><td>Verified</td></tr>
+<tr><td>C-17</td><td>After adopting one AI coding tool, open-source projects saw a large but transient increase in development velocity and persistent increases in static analysis warnings (+30.3%) and code complexity (+41.6%)</td><td>He et al., MSR 2026 (<a href="#research-library--r33-speed-at-the-cost-of-quality-msr-2026">R33</a>)</td><td>806 adopting GitHub repositories vs 1,380 propensity-matched non-adopters; difference-in-differences</td><td>Peer-reviewed observational study (quasi-experimental)</td><td>One tool; open source only (JS, TS, Python); adoption detected from committed config files; usage intensity and model unknown; complexity metrics designed for human code. The percentages are the paper&#39;s Table 2 estimates; its discussion section gives a different complexity figure (25.1%), so quote the direction, not the number, unless the figure is essential. <strong>Not evidence about enterprise teams or current tools.</strong></td><td>Book 06 ch. 3 (direction only)</td><td>2027-01-01</td><td>Verified</td></tr>
+<tr><td>C-18</td><td>At Google, developers who used mutation testing wrote more tests and improved their suites over time, and mutants were coupled with real faults</td><td>Petrović et al., ICSE 2021 (<a href="#research-library--r31-does-mutation-testing-improve-testing-practices-google-icse-2021">R31</a>)</td><td>Over six years; almost 15 million mutants from about 663,000 code changes; tens of thousands of developers</td><td>Peer-reviewed longitudinal observational study</td><td>One company, its tooling, review culture and languages; observational, not randomised</td><td>Book 06 ch. 3</td><td>2027-01-01</td><td>Verified</td></tr>
 </tbody></table></div>
 <h2 id="claim-register--rules">Rules</h2>
 <ol>
@@ -4702,10 +4942,12 @@ Owner: &lt;tech lead name&gt; · Last reviewed: &lt;YYYY-MM-DD&gt;
 <tr><td><strong>Developer experience (DevEx)</strong></td><td>How developers experience their work, framed around three dimensions: feedback loops, cognitive load and flow state. See <a href="#research-library--r7-devex-what-actually-drives-productivity-2023">R7</a> and <a href="#book-06-chapter-02--31-through-the-devex-lens">Book 06, chapter 2</a>.</td></tr>
 <tr><td><strong>DORA</strong></td><td>DevOps Research and Assessment: Google Cloud&#39;s research programme on software delivery performance.</td></tr>
 <tr><td><strong>Enablement hub</strong> <em>(this library)</em></td><td>The central team that owns AI engineering standards, tools, training and measurement.</td></tr>
+<tr><td><strong>Error budget</strong></td><td>The amount of unreliability a service may spend in a window: 100% minus its SLO. An error budget policy, agreed in advance, says what happens when it runs out. See <a href="#research-library--r29-implementing-slos-google-the-site-reliability-workbook-chapter-2">R29</a> and <a href="#book-06-chapter-03--7-reliability">Book 06, chapter 3, §7</a>.</td></tr>
 <tr><td><strong>Escaped defect</strong></td><td>A defect found after release rather than before.</td></tr>
 <tr><td><strong>Evaluation (evals)</strong></td><td>Systematic tests of model or agent output quality against defined cases and criteria.</td></tr>
 <tr><td><strong>Evaluation gate</strong> <em>(this library)</em></td><td>A fail-closed decision rule on a workflow&#39;s regression suite, run before changing the agent setup or the workflow&#39;s rung. See <a href="#book-03-chapter-08--5-the-evaluation-gate">Book 03, chapter 8</a> and <a href="https://github.com/ranahammad/ranahammad.github.io/blob/main/docs/ai-native-engineering-transformation/tools/eval_gate.py"><code>tools/eval_gate.py</code></a>.</td></tr>
 <tr><td><strong>Failed deployment recovery time</strong></td><td>Time to recover from a deployment that fails and needs immediate intervention. A DORA throughput metric.</td></tr>
+<tr><td><strong>Flaky test</strong></td><td>A test that fails and passes on the same code without any change. Its failures cannot be trusted until it is fixed.</td></tr>
 <tr><td><strong>Guardrail</strong></td><td>A control that limits agent actions or checks agent output.</td></tr>
 <tr><td><strong>Guardrail metric</strong> <em>(this library)</em></td><td>A scorecard metric that must not get worse beyond a stated tolerance while an outcome improves, such as change fail rate next to change lead time. Not to be confused with a guardrail on agent actions. See <a href="#book-06-chapter-01--32-three-roles">Book 06, chapter 1</a>.</td></tr>
 <tr><td><strong>Human-in-the-loop (HITL)</strong></td><td>A step where a named human must approve, edit or reject agent output.</td></tr>
@@ -4715,6 +4957,7 @@ Owner: &lt;tech lead name&gt; · Last reviewed: &lt;YYYY-MM-DD&gt;
 <tr><td><strong>Measurement layer</strong> <em>(this library)</em></td><td>One of the six layers Book 06 measures: tool adoption, workflow adoption, delivery, quality, experience and value. See <a href="#book-06-chapter-01--31-six-layers">Book 06, chapter 1</a>.</td></tr>
 <tr><td><strong>Model gateway</strong></td><td>A central service that routes, logs, rate-limits and controls access to model providers.</td></tr>
 <tr><td><strong>Multi-agent system</strong></td><td>Several LLM agents working on one goal, usually a lead agent delegating to sub-agents. See <a href="#book-03-chapter-02--4-single-agent-or-multiple-agents">Book 03, chapter 2</a>.</td></tr>
+<tr><td><strong>Mutation testing</strong></td><td>Making small deliberate changes (mutants) to code and checking whether the tests detect them. The <em>mutation score</em> is the share of mutants detected. See <a href="#research-library--r31-does-mutation-testing-improve-testing-practices-google-icse-2021">R31</a>.</td></tr>
 <tr><td><strong>pass@k</strong></td><td>The likelihood that at least one of k trials of a task succeeds. See <a href="#research-library--r27-demystifying-evals-for-ai-agents-anthropic-2026">R27</a>.</td></tr>
 <tr><td><strong>pass^k</strong></td><td>The probability that all k trials of a task succeed; the stricter metric, suited to unattended runs. See <a href="#research-library--r27-demystifying-evals-for-ai-agents-anthropic-2026">R27</a>.</td></tr>
 <tr><td><strong>Pilot</strong></td><td>A time-boxed, measured experiment in a small number of teams. It is allowed to fail.</td></tr>
@@ -4722,16 +4965,19 @@ Owner: &lt;tech lead name&gt; · Last reviewed: &lt;YYYY-MM-DD&gt;
 <tr><td><strong>RAG (retrieval-augmented generation)</strong></td><td>Retrieving relevant documents and adding them to an LLM&#39;s context before it generates an answer.</td></tr>
 <tr><td><strong>Regression evaluation</strong></td><td>An evaluation suite asking whether an agent still handles tasks it handled before; expected to stay near 100%. Every agent incident should add a task. See <a href="#research-library--r27-demystifying-evals-for-ai-agents-anthropic-2026">R27</a>.</td></tr>
 <tr><td><strong>Rework rate</strong> <em>(this library)</em></td><td>Distinct from DORA&#39;s deployment rework rate. The share of work that must be redone, such as changes reverted or substantially rewritten soon after merge.</td></tr>
+<tr><td><strong>Service level indicator (SLI)</strong></td><td>A measure of the service provided, best expressed as good events divided by valid events (for example, successful requests divided by all requests). See <a href="#research-library--r29-implementing-slos-google-the-site-reliability-workbook-chapter-2">R29</a>.</td></tr>
+<tr><td><strong>Service level objective (SLO)</strong></td><td>A target for an SLI over a window, such as 99.9% of requests succeeding over 28 days (illustrative). See <a href="#research-library--r29-implementing-slos-google-the-site-reliability-workbook-chapter-2">R29</a>.</td></tr>
 <tr><td><strong>Shadow AI</strong></td><td>Use of AI tools that the organisation has not approved.</td></tr>
 <tr><td><strong>SPACE</strong></td><td>A developer productivity framework covering Satisfaction and well-being, Performance, Activity, Communication and collaboration, Efficiency and flow. See <a href="#research-library--r6-the-space-of-developer-productivity-2021">R6</a>.</td></tr>
 <tr><td><strong>Spec-driven development</strong></td><td>Making specifications the central artefact from which agents plan and implement. See <a href="#research-library--r17-github-spec-kit-spec-driven-development">R17</a>.</td></tr>
+<tr><td><strong>Technical debt</strong></td><td>The future cost of shortcuts or deferred work in code, design or dependencies, paid as slower or riskier change later. See <a href="#research-library--r32-dora-capability-code-maintainability">R32</a>.</td></tr>
 </tbody></table></div>
 <footer><a href="#claim-register">Previous: Claim Register</a><a href="#research-library">Next: Research Library</a></footer>
 </article>
 <article id="research-library" data-title="Research Library" hidden>
 <h1 id="research-library--research-library">Research Library</h1>
 <p>Verified sources that the playbook relies on. Each entry records what the source is, why it matters, how the playbook uses it, and when it was last checked.</p>
-<p><strong>Last verification:</strong> 18 December 2026 for R1–R19; 20 December 2026 for R20–R21; 27 December 2026 for R22; 28 December 2026 for R16, R17, R23 and R24; 29 December 2026 for R25–R28; 30 December 2026 for R1 (announcement), R4, R6, R7 and R21.</p>
+<p><strong>Last verification:</strong> 18 December 2026 for R1–R19; 20 December 2026 for R20–R21; 27 December 2026 for R22; 28 December 2026 for R16, R17, R23 and R24; 29 December 2026 for R25–R28; 30 December 2026 for R1 (announcement), R4, R6, R7 and R21; 1 January 2027 for R21 (definitions) and R29–R33.</p>
 <p><strong>What &quot;verified&quot; means here:</strong> the page was opened, or its content was confirmed through search results, on the date shown. It does <strong>not</strong> mean a full audit of every claim in each source, and <strong>legal interpretations have not been reviewed by counsel.</strong> A formal link-by-link and legal audit is pending; it will be recorded in <code>reviews/RESEARCH_VALIDATION.md</code> at the final quality gate. Quantified claims are tracked in the <a href="#claim-register">Claim register</a>.</p>
 <h2 id="research-library--evidence-classes">Evidence classes</h2>
 <p>Every claim in the playbook belongs to one of these classes. Documents label the class wherever it is not obvious.</p>
@@ -4756,7 +5002,7 @@ Owner: &lt;tech lead name&gt; · Last reviewed: &lt;YYYY-MM-DD&gt;
 </ul>
 </li>
 <li><strong>Why it matters:</strong> This is the strongest large-sample evidence that tools alone do not produce results. It is the main justification for treating AI adoption as organisational transformation rather than tool rollout.</li>
-<li><strong>Used in:</strong> Executive overview, framework principles, Book 02 (assessment), Book 06 chapters 1 and 2.</li>
+<li><strong>Used in:</strong> Executive overview, framework principles, Book 02 (assessment), Book 06 chapters 1–3.</li>
 <li><strong>Evidence class:</strong> E1 for the metrics; E2 for the AI findings, which are survey-based and correlational.</li>
 <li><strong>Last checked:</strong> 18 Dec 2026.</li>
 </ul>
@@ -4789,7 +5035,7 @@ Owner: &lt;tech lead name&gt; · Last reviewed: &lt;YYYY-MM-DD&gt;
 <li><strong>Detail checked 30 Dec 2026:</strong> the late-2025 study covered 57 developers, 143 repositories and more than 800 tasks. METR also reports that some developers withheld tasks they did not want to do without AI, so the study is &quot;systematically missing tasks which have high expected uplift from AI&quot;. METR plans fixed-task experiments, observational data and time-use studies instead.</li>
 <li><strong>Used in:</strong> Book 06, chapter 1 (sections 2 and 5.2).</li>
 <li><strong>Evidence class:</strong> E2.</li>
-<li><strong>Last checked:</strong> 30 Dec 2026 (stored copy, retrieved by the fetch tool on 29 Dec 2026).</li>
+<li><strong>Last checked:</strong> 1 Jan 2027: the five definitions quoted in Book 06, chapter 3 (stored copy, retrieved by the fetch tool on 31 Dec 2026). Pitfalls checked 30 Dec 2026.</li>
 </ul>
 <h3 id="research-library--r5-stack-overflow-developer-survey-2025-ai-section">R5. Stack Overflow Developer Survey 2025: AI section</h3>
 <ul>
@@ -4960,7 +5206,7 @@ Owner: &lt;tech lead name&gt; · Last reviewed: &lt;YYYY-MM-DD&gt;
 <li><strong>What it is:</strong> DORA&#39;s current definitions of its software delivery metrics. Throughput: change lead time, deployment frequency, failed deployment recovery time. Instability: change fail rate, deployment rework rate.</li>
 <li><strong>Why it matters:</strong> the names have changed over time. The playbook uses the current names.</li>
 <li><strong>Pitfalls (checked 30 Dec 2026):</strong> the guide lists seven: setting metrics as a goal; having one metric to rule them all; using industry as a shield against improving; making disparate comparisons (&quot;These metrics are meant to be applied at the application or service level&quot;); having siloed ownership; competing; focusing on measurement at the expense of improvement.</li>
-<li><strong>Used in:</strong> Framework section 10; Book 02 D7.1; Book 06 chapter 1; <a href="https://github.com/ranahammad/ranahammad.github.io/blob/main/docs/ai-native-engineering-transformation/tools/scorecard_check.py"><code>tools/scorecard_check.py</code></a>.</li>
+<li><strong>Used in:</strong> Framework section 10; Book 02 D7.1; Book 06 chapters 1 and 3; <a href="https://github.com/ranahammad/ranahammad.github.io/blob/main/docs/ai-native-engineering-transformation/tools/scorecard_check.py"><code>tools/scorecard_check.py</code></a>.</li>
 <li><strong>Evidence class:</strong> E1.</li>
 <li><strong>Last checked:</strong> 30 Dec 2026 (stored copy, retrieved by the fetch tool on 29 Dec 2026).</li>
 </ul>
@@ -5033,11 +5279,59 @@ Owner: &lt;tech lead name&gt; · Last reviewed: &lt;YYYY-MM-DD&gt;
 <li><strong>Evidence class:</strong> E2 (a benchmark user&#39;s own audit; it is not independent of a vendor).</li>
 <li><strong>Last checked:</strong> 29 Dec 2026 (stored copy, retrieved by the fetch tool on 26 Dec 2026).</li>
 </ul>
+<h2 id="research-library--sources-added-in-milestone-3-pr-b1-book-06-chapter-3">Sources added in Milestone 3, PR B1 (Book 06 chapter 3)</h2>
+<h3 id="research-library--r29-implementing-slos-google-the-site-reliability-workbook-chapter-2">R29. Implementing SLOs (Google, The Site Reliability Workbook, chapter 2)</h3>
+<ul>
+<li><strong>URL:</strong> <a href="https://sre.google/workbook/implementing-slos/">https://sre.google/workbook/implementing-slos/</a></li>
+<li><strong>What it is:</strong> Google SRE guidance on service level indicators, objectives and error budgets.</li>
+<li><strong>Key content used:</strong> an SLI is &quot;an indicator of the level of service that you are providing&quot;, best expressed as the number of good events divided by the total number of (valid) events; an SLO is a target for an SLI; &quot;the error budget is 100% minus the SLO&quot;; an error budget policy is written down and agreed in advance by stakeholders (product, development, SRE), and its examples of what to do when the budget is spent include prioritising reliability work and halting some changes until the service is back within its SLO.</li>
+<li><strong>Used in:</strong> Book 06, chapter 3, section 7.</li>
+<li><strong>Evidence class:</strong> E1 (established practice, documented by its originators).</li>
+<li><strong>Last checked:</strong> 1 Jan 2027 (stored copy, retrieved by the fetch tool on 1 Jan 2027).</li>
+</ul>
+<h3 id="research-library--r30-coverage-is-not-strongly-correlated-with-test-suite-effectiveness-icse-2014">R30. Coverage is not strongly correlated with test suite effectiveness (ICSE 2014)</h3>
+<ul>
+<li><strong>URL:</strong> <a href="https://cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf">https://cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf</a></li>
+<li><strong>What it is:</strong> Laura Inozemtseva and Reid Holmes, ICSE 2014 (ACM SIGSOFT Distinguished Paper). A study of five large Java programs (up to 724,000 lines) with 31,000 generated test suites, measuring statement, decision and modified condition coverage against effectiveness measured by mutation testing.</li>
+<li><strong>Key content used:</strong> once the number of test cases is controlled for, coverage has a low to moderate correlation with effectiveness; stronger forms of coverage give no better insight; coverage is useful for finding under-tested code but &quot;should not be used as a quality target&quot; (<a href="#claim-register">C-16</a>).</li>
+<li><strong>Used in:</strong> Book 06, chapter 3, section 5.</li>
+<li><strong>Evidence class:</strong> E1 for the method (peer-reviewed empirical study); the finding is specific to its programs and generated suites.</li>
+<li><strong>Last checked:</strong> 1 Jan 2027 (stored copy, retrieved by the fetch tool on 1 Jan 2027).</li>
+</ul>
+<h3 id="research-library--r31-does-mutation-testing-improve-testing-practices-google-icse-2021">R31. Does mutation testing improve testing practices? (Google, ICSE 2021)</h3>
+<ul>
+<li><strong>URL:</strong> <a href="https://arxiv.org/abs/2103.07189">https://arxiv.org/abs/2103.07189</a> (ICSE 2021 paper: <a href="https://2021.icse-conferences.org/details/icse-2021-papers/70/Does-mutation-testing-improve-testing-practices-">https://2021.icse-conferences.org/details/icse-2021-papers/70/Does-mutation-testing-improve-testing-practices-</a>)</li>
+<li><strong>What it is:</strong> Goran Petrović, Marko Ivanković, Gordon Fraser and René Just: a longitudinal study of mutation testing at Google, over more than six years and almost 15 million mutants (14,730,562 from 662,584 code changes), involving &quot;tens of thousands of developers&quot;.</li>
+<li><strong>Key content used:</strong> the system mutates only changed code and shows surviving mutants during code review; developers using mutation testing &quot;write more tests, and actively improve their test suites&quot;; mutants are coupled with real faults (<a href="#claim-register">C-18</a>).</li>
+<li><strong>Used in:</strong> Book 06, chapter 3, section 5.</li>
+<li><strong>Evidence class:</strong> E2 for transfer to other organisations (one company, its tooling and culture; observational); the study itself is peer-reviewed.</li>
+<li><strong>Last checked:</strong> 1 Jan 2027 (arXiv page and full text, stored copies).</li>
+</ul>
+<h3 id="research-library--r32-dora-capability-code-maintainability">R32. DORA capability: code maintainability</h3>
+<ul>
+<li><strong>URL:</strong> <a href="https://dora.dev/capabilities/code-maintainability/">https://dora.dev/capabilities/code-maintainability/</a></li>
+<li><strong>What it is:</strong> DORA&#39;s capability guide on code maintainability: the ability to find, reuse and change code across the organisation and to manage dependencies.</li>
+<li><strong>Key content used:</strong> &quot;As codebases grow, technical debt is a major concern&quot;; suggested measures include the percentage of duplicate and unused code, the percentage of applications not on the latest stable library versions, the number and age of library versions in production, and how often and how long library upgrades take.</li>
+<li><strong>Used in:</strong> Book 06, chapter 3, section 6.</li>
+<li><strong>Evidence class:</strong> E1 (part of DORA&#39;s research-based capability set).</li>
+<li><strong>Last checked:</strong> 1 Jan 2027 (stored copy, retrieved by the fetch tool on 31 Dec 2026).</li>
+</ul>
+<h3 id="research-library--r33-speed-at-the-cost-of-quality-msr-2026">R33. Speed at the cost of quality (MSR 2026)</h3>
+<ul>
+<li><strong>URL:</strong> <a href="https://arxiv.org/abs/2511.04427">https://arxiv.org/abs/2511.04427</a> (author copy: <a href="https://cmustrudel.github.io/papers/msr2026he.pdf">https://cmustrudel.github.io/papers/msr2026he.pdf</a>)</li>
+<li><strong>What it is:</strong> Hao He, Courtney Miller, Shyam Agarwal, Christian Kästner and Bogdan Vasilescu, &quot;Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects&quot;, MSR 2026 (23rd International Conference on Mining Software Repositories). A difference-in-differences study of 806 GitHub repositories that adopted one AI coding tool and 1,380 propensity-matched repositories that did not.</li>
+<li><strong>Key content used:</strong> a &quot;statistically significant, large, but transient increase in project-level development velocity&quot;, and substantial, persistent increases in static analysis warnings and code complexity, which the authors identify as &quot;major factors driving long-term velocity slowdown&quot; (<a href="#claim-register">C-17</a>).</li>
+<li><strong>Limitations (stated by the authors):</strong> adoption detected from committed configuration files (intent-to-treat; usage intensity unknown); tool version and model unknown; possible contamination by other AI tools; open-source JavaScript, TypeScript and Python projects only; complexity metrics designed for human-written code.</li>
+<li><strong>Why it matters:</strong> it is the first independent, method-transparent study in this library on AI and maintainability, and it partly fills a research gap. It is one study of one tool in open source.</li>
+<li><strong>Used in:</strong> Book 06, chapter 3, sections 4 and 6.</li>
+<li><strong>Evidence class:</strong> E2 (peer-reviewed observational study; causal design with stated limits; not an RCT).</li>
+<li><strong>Last checked:</strong> 1 Jan 2027 (arXiv page and author PDF, stored copies).</li>
+</ul>
 <h2 id="research-library--research-gaps-to-be-filled-in-later-phases">Research gaps (to be filled in later phases)</h2>
 <div class="scroll"><table class="stack"><thead><tr><th scope="col">Gap</th><th scope="col">Needed for</th><th scope="col">Plan</th></tr></thead><tbody>
 <tr><td>Vendor documentation for each tool in the Book 05 evaluation list</td><td>Book 05 tool profiles</td><td>Verify each official docs page; record date and capability status</td></tr>
 <tr><td>Independent evidence on AI code review effectiveness</td><td>Books 03 and 06</td><td>Search peer-reviewed and large-telemetry studies, 2025–2026</td></tr>
-<tr><td>Evidence on AI and code quality and maintainability, such as churn and duplication</td><td>Book 06</td><td>Look for independent, method-transparent studies; treat vendor telemetry reports with caution</td></tr>
+<tr><td>Evidence on AI and code quality and maintainability, such as churn and duplication</td><td>Book 06</td><td><strong>Partly addressed 1 Jan 2027</strong> via R33 (one open-source study of one tool). Look for further independent studies, especially in enterprise settings; treat vendor telemetry reports with caution</td></tr>
 <tr><td>Market sizing and pricing for AI transformation services</td><td>Book 07</td><td>Not available from reliable public sources yet; treat as hypotheses</td></tr>
 <tr><td>Case studies of AI transformation at IT-services and outsourcing companies</td><td>Books 07 and 08</td><td>Search primary sources only (company engineering blogs, filings)</td></tr>
 <tr><td><del>Full names of the DORA AI Capabilities Model&#39;s seven capabilities</del></td><td>Book 02 cross-map</td><td><strong>Closed 20 Dec 2026</strong> via R20</td></tr>

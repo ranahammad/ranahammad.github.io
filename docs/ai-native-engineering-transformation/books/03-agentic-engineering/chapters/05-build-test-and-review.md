@@ -68,7 +68,7 @@ Tests are the contract that lets people trust agent output. They are also easy t
 | Snapshot of current behaviour | Tests assert whatever the code does today, including bugs | Derive assertions from the acceptance criteria; review them like production code |
 | Tautological tests | The test re-implements the logic it checks | Reviewers check that each test could fail |
 | Over-mocking | Everything is mocked; nothing real is exercised | Agree a mocking policy; prefer real collaborators at module boundaries |
-| Coverage theatre | Coverage rises, defects don't fall | Track escaped defects and change fail rate, not coverage alone ([Book 06](../../06-quality-productivity-and-roi/README.md)) |
+| Coverage theatre | Coverage rises, defects don't fall | Track escaped defects and change fail rate, not coverage alone; check that tests can fail ([Book 06, chapter 3, §5](../../06-quality-productivity-and-roi/chapters/03-delivery-quality-testing-technical-debt-and-reliability.md#5-testing-effectiveness)) |
 | Deleted or weakened tests | The agent "fixes" a failing test by changing the assertion | CI flags removed or changed assertions for explicit reviewer attention |
 
 ## 5. Code review at agent speed
