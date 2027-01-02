@@ -38,8 +38,8 @@ A practical, research-backed operating method for helping software engineering o
 | [Executive overview](EXECUTIVE_OVERVIEW.md) | ✅ Draft v0.1 |
 | [Transformation framework](TRANSFORMATION_FRAMEWORK.md) | ✅ Draft v0.1 |
 | [30–60–90 day roadmap](ROADMAP_30_60_90.md) | ✅ Draft v0.1 |
-| [Research library](resources/RESEARCH_LIBRARY.md) | ✅ 28 sources; verification scope stated; gaps listed |
-| [Claim register](resources/CLAIM_REGISTER.md) | ✅ 15 quantified claims with method, limits and status |
+| [Research library](resources/RESEARCH_LIBRARY.md) | ✅ 33 sources; verification scope stated; gaps listed |
+| [Claim register](resources/CLAIM_REGISTER.md) | ✅ 18 quantified claims with method, limits and status |
 | [Glossary](resources/GLOSSARY.md) | ✅ Core terms |
 | [Book 00: Master strategy](books/00-master-strategy/README.md) | 🟡 Content in the overview and framework; chapter split pending |
 | [Book 01: Strategy and governance](books/01-enterprise-ai-strategy/README.md) | ⬜ Outline |
@@ -47,7 +47,7 @@ A practical, research-backed operating method for helping software engineering o
 | [Book 03: Agentic engineering](books/03-agentic-engineering/README.md) | 🟡 Draft complete and merged: all eight chapters, seven templates, the approval check and the evaluation gate; independent review of chapters 7 and 8 pending |
 | [Book 04: People and leadership](books/04-people-and-leadership/README.md) | ⬜ Outline |
 | [Book 05: Technology and architecture](books/05-technology-and-architecture/README.md) | ⬜ Outline |
-| [Book 06: Quality, productivity and ROI](books/06-quality-productivity-and-roi/README.md) | 🟡 In progress: chapters 1–2 (measurement model, adoption and pitfalls; developer productivity and effectiveness), KPI scorecard template and scorecard check in review; chapters 3–5 planned |
+| [Book 06: Quality, productivity and ROI](books/06-quality-productivity-and-roi/README.md) | 🟡 In progress: chapters 1–2 (measurement model, adoption and pitfalls; developer productivity and effectiveness), KPI scorecard template and scorecard check merged; chapter 3 (delivery, quality, testing, technical debt, reliability) in review; chapters 4–5 planned |
 | [Book 07: Commercialisation](books/07-commercialization/README.md) | ⬜ Outline |
 | [Book 08: Implementation and scaling](books/08-implementation-and-scaling/README.md) | ⬜ Outline |
 | `resources/TOOLS_AND_REFERENCES.md` | ⬜ Planned, with Book 05 |

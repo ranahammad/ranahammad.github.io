@@ -2,9 +2,9 @@
 
 **Purpose:** Ensure AI adoption produces measurable engineering and business improvements, and show honestly when it does not.
 
-**Status:** **In progress, v0.1** (30 December 2026). Chapters 1 and 2, the KPI scorecard template and the scorecard check are in PR A. Chapters 3–5 are planned for PR B.
+**Status:** **In progress, v0.2** (1 January 2027). Chapters 1 and 2, the KPI scorecard template and the scorecard check are merged (PR A). Chapter 3 is in review (PR B1). Chapters 4 and 5 are planned for PR B2.
 
-> **Evidence classes:** DORA's delivery metrics and their pitfalls, SPACE and DevEx are **E1, established**. Evidence on AI's effect on productivity is mixed and is labelled per claim: one randomised trial in a narrow setting, a follow-up its authors call unreliable, and survey self-report ([claim register](../../resources/CLAIM_REGISTER.md)). The six measurement layers and three metric roles are **E5, author-proposed**. Scorecard rules and the check are **E3, recommended** and **provisional**. The starter survey items are **E5 and not a validated instrument**. All example figures are **fictional**, and every threshold is an **assumption, not a benchmark**.
+> **Evidence classes:** DORA's delivery metrics and their pitfalls, SPACE and DevEx are **E1, established**. SLOs and error budgets are **E1** (Google SRE). Evidence on AI's effect on productivity is mixed and is labelled per claim: one randomised trial in a narrow setting, a follow-up its authors call unreliable, and survey self-report. Evidence on AI and code quality is thin: one peer-reviewed open-source study ([claim register](../../resources/CLAIM_REGISTER.md)). The six measurement layers and three metric roles are **E5, author-proposed**. Scorecard rules and the check are **E3, recommended** and **provisional**. The starter survey items are **E5 and not a validated instrument**. All example figures are **fictional**, and every threshold is an **assumption, not a benchmark**.
 
 **Depends on:** [Book 02](../02-ai-maturity-assessment/README.md) (the assessment baseline, D4.5 and D7), [Book 03](../03-agentic-engineering/README.md) (agent workflows, PR disclosure, delivery signals).
 
@@ -14,6 +14,7 @@ Measuring AI adoption is easy; measuring its effect is not. Book 06 gives a team
 - **six layers** (tool adoption, workflow adoption, delivery, quality, experience, value) and **three roles** (leading, outcome, guardrail), so adoption is never reported as value and speed is never reported without stability;
 - baselines taken before the change, versioned definitions and a stated comparison method;
 - productivity measured for teams across several SPACE dimensions, with perception and system data side by side;
+- delivery measured with DORA's five metrics per service, and every throughput outcome paired with instability, quality, maintainability and (where SLOs exist) reliability guardrails;
 - **a KPI scorecard, checked by a fail-closed tool before it supports any decision.**
 
 ## Chapters
@@ -24,9 +25,9 @@ The 15 planned topics are grouped into five chapters.
 | --- | --- | --- | --- |
 | 1 | [Measurement model, adoption and pitfalls](chapters/01-measurement-model-adoption-and-pitfalls.md) | 1, 12 | ✅ PR A |
 | 2 | [Developer productivity and engineering effectiveness](chapters/02-developer-productivity-and-engineering-effectiveness.md) | 2, 3 | ✅ PR A |
-| 3 | Delivery, quality, testing, technical debt and reliability | 4–8 | ⬜ PR B |
-| 4 | Cost, AI usage economics and ROI | 9, 10, 13 | ⬜ PR B |
-| 5 | Engineering analytics, executive dashboards and continuous improvement, with a worked example | 11, 14, 15 | ⬜ PR B |
+| 3 | [Delivery, quality, testing, technical debt and reliability](chapters/03-delivery-quality-testing-technical-debt-and-reliability.md) | 4–8 | 🔍 PR B1 (in review) |
+| 4 | Cost, AI usage economics and ROI | 9, 10, 13 | ⬜ PR B2 |
+| 5 | Engineering analytics, executive dashboards and continuous improvement, with a worked example | 11, 14, 15 | ⬜ PR B2 |
 
 ## Templates and tools
 

@@ -29,10 +29,12 @@ Terms used consistently across the library. Definitions marked *(this library)* 
 | **Developer experience (DevEx)** | How developers experience their work, framed around three dimensions: feedback loops, cognitive load and flow state. See [R7](RESEARCH_LIBRARY.md#r7-devex-what-actually-drives-productivity-2023) and [Book 06, chapter 2](../books/06-quality-productivity-and-roi/chapters/02-developer-productivity-and-engineering-effectiveness.md#31-through-the-devex-lens). |
 | **DORA** | DevOps Research and Assessment: Google Cloud's research programme on software delivery performance. |
 | **Enablement hub** *(this library)* | The central team that owns AI engineering standards, tools, training and measurement. |
+| **Error budget** | The amount of unreliability a service may spend in a window: 100% minus its SLO. An error budget policy, agreed in advance, says what happens when it runs out. See [R29](RESEARCH_LIBRARY.md#r29-implementing-slos-google-the-site-reliability-workbook-chapter-2) and [Book 06, chapter 3, §7](../books/06-quality-productivity-and-roi/chapters/03-delivery-quality-testing-technical-debt-and-reliability.md#7-reliability). |
 | **Escaped defect** | A defect found after release rather than before. |
 | **Evaluation (evals)** | Systematic tests of model or agent output quality against defined cases and criteria. |
 | **Evaluation gate** *(this library)* | A fail-closed decision rule on a workflow's regression suite, run before changing the agent setup or the workflow's rung. See [Book 03, chapter 8](../books/03-agentic-engineering/chapters/08-evaluating-agents-and-worked-example.md#5-the-evaluation-gate) and [`tools/eval_gate.py`](../tools/eval_gate.py). |
 | **Failed deployment recovery time** | Time to recover from a deployment that fails and needs immediate intervention. A DORA throughput metric. |
+| **Flaky test** | A test that fails and passes on the same code without any change. Its failures cannot be trusted until it is fixed. |
 | **Guardrail** | A control that limits agent actions or checks agent output. |
 | **Guardrail metric** *(this library)* | A scorecard metric that must not get worse beyond a stated tolerance while an outcome improves, such as change fail rate next to change lead time. Not to be confused with a guardrail on agent actions. See [Book 06, chapter 1](../books/06-quality-productivity-and-roi/chapters/01-measurement-model-adoption-and-pitfalls.md#32-three-roles). |
 | **Human-in-the-loop (HITL)** | A step where a named human must approve, edit or reject agent output. |
@@ -42,6 +44,7 @@ Terms used consistently across the library. Definitions marked *(this library)* 
 | **Measurement layer** *(this library)* | One of the six layers Book 06 measures: tool adoption, workflow adoption, delivery, quality, experience and value. See [Book 06, chapter 1](../books/06-quality-productivity-and-roi/chapters/01-measurement-model-adoption-and-pitfalls.md#31-six-layers). |
 | **Model gateway** | A central service that routes, logs, rate-limits and controls access to model providers. |
 | **Multi-agent system** | Several LLM agents working on one goal, usually a lead agent delegating to sub-agents. See [Book 03, chapter 2](../books/03-agentic-engineering/chapters/02-agent-architectures-and-orchestration.md#4-single-agent-or-multiple-agents). |
+| **Mutation testing** | Making small deliberate changes (mutants) to code and checking whether the tests detect them. The *mutation score* is the share of mutants detected. See [R31](RESEARCH_LIBRARY.md#r31-does-mutation-testing-improve-testing-practices-google-icse-2021). |
 | **pass@k** | The likelihood that at least one of k trials of a task succeeds. See [R27](RESEARCH_LIBRARY.md#r27-demystifying-evals-for-ai-agents-anthropic-2026). |
 | **pass^k** | The probability that all k trials of a task succeed; the stricter metric, suited to unattended runs. See [R27](RESEARCH_LIBRARY.md#r27-demystifying-evals-for-ai-agents-anthropic-2026). |
 | **Pilot** | A time-boxed, measured experiment in a small number of teams. It is allowed to fail. |
@@ -49,6 +52,9 @@ Terms used consistently across the library. Definitions marked *(this library)* 
 | **RAG (retrieval-augmented generation)** | Retrieving relevant documents and adding them to an LLM's context before it generates an answer. |
 | **Regression evaluation** | An evaluation suite asking whether an agent still handles tasks it handled before; expected to stay near 100%. Every agent incident should add a task. See [R27](RESEARCH_LIBRARY.md#r27-demystifying-evals-for-ai-agents-anthropic-2026). |
 | **Rework rate** *(this library)* | Distinct from DORA's deployment rework rate. The share of work that must be redone, such as changes reverted or substantially rewritten soon after merge. |
+| **Service level indicator (SLI)** | A measure of the service provided, best expressed as good events divided by valid events (for example, successful requests divided by all requests). See [R29](RESEARCH_LIBRARY.md#r29-implementing-slos-google-the-site-reliability-workbook-chapter-2). |
+| **Service level objective (SLO)** | A target for an SLI over a window, such as 99.9% of requests succeeding over 28 days (illustrative). See [R29](RESEARCH_LIBRARY.md#r29-implementing-slos-google-the-site-reliability-workbook-chapter-2). |
 | **Shadow AI** | Use of AI tools that the organisation has not approved. |
 | **SPACE** | A developer productivity framework covering Satisfaction and well-being, Performance, Activity, Communication and collaboration, Efficiency and flow. See [R6](RESEARCH_LIBRARY.md#r6-the-space-of-developer-productivity-2021). |
 | **Spec-driven development** | Making specifications the central artefact from which agents plan and implement. See [R17](RESEARCH_LIBRARY.md#r17-github-spec-kit-spec-driven-development). |
+| **Technical debt** | The future cost of shortcuts or deferred work in code, design or dependencies, paid as slower or riskier change later. See [R32](RESEARCH_LIBRARY.md#r32-dora-capability-code-maintainability). |
