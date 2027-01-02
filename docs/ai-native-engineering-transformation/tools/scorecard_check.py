@@ -77,6 +77,8 @@ import sys
 TOP_KEYS = {"scorecard_id", "scope_name", "scope_level", "baseline_period",
             "current_period", "min_observations", "metrics"}
 PERIOD_KEYS = {"start", "end"}
+# ASCII digits only ([0-9], not \d) and matched with fullmatch, so no trailing newline.
+DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 METRIC_KEYS = {"metric_id", "name", "layer", "role", "direction", "unit_of_measure",
                "definition", "definition_version_baseline", "definition_version_current",
                "source", "baseline", "current", "baseline_n", "current_n", "tolerance"}
@@ -139,14 +141,25 @@ def _no_duplicate_keys(pairs):
     return obj
 
 
+def _strict_date(value, where):
+    """Parse a calendar date written exactly YYYY-MM-DD.
+
+    date.fromisoformat() also accepts other ISO 8601 forms (for example 20270101 or
+    2027-W01-1), so the lexical form is checked first and anything else is INVALID.
+    """
+    if not isinstance(value, str) or not DATE_RE.fullmatch(value):
+        raise Invalid(f"{where}: must be a date in YYYY-MM-DD form")
+    try:
+        return datetime.date.fromisoformat(value)
+    except ValueError:
+        raise Invalid(f"{where}: must be a real calendar date in YYYY-MM-DD form") from None
+
+
 def _period(obj, where):
     _exact_keys(obj, PERIOD_KEYS, where)
     dates = {}
     for key in ("start", "end"):
-        try:
-            dates[key] = datetime.date.fromisoformat(obj[key])
-        except (TypeError, ValueError):
-            raise Invalid(f"{where}.{key}: must be a date in YYYY-MM-DD form") from None
+        dates[key] = _strict_date(obj[key], f"{where}.{key}")
     if dates["end"] < dates["start"]:
         raise Invalid(f"{where}: end is before start")
     return dates["start"], dates["end"]

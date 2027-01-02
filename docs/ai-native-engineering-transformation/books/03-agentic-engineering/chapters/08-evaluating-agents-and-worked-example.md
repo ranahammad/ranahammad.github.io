@@ -135,6 +135,8 @@ python3 docs/ai-native-engineering-transformation/tools/eval_gate.py results.jso
 
 The results format and fictional examples are in [`tools/examples/`](../../../tools/examples/README.md#evaluation-gate-examples-fictional).
 
+**Rule 4 is a floor.** One reviewed transcript per failing regression task is the least the gate accepts, not a sufficient review practice. For High-risk, Restricted or security-sensitive workflows, read every failed trial; for lower-risk workflows, use a documented, risk-based sample. Record the policy in the [evaluation plan](../../../templates/AGENT_EVALUATION_PLAN.md#transcript-review-policy).
+
 **What the gate cannot check.** It checks the arithmetic and the recorded review counts. It cannot tell whether the tasks are representative, whether the graders are right, or whether a transcript was really read. A named owner signs off every result. A PASS is necessary for a change to the agent setup, not sufficient.
 
 ## 6. The team's engineering playbook

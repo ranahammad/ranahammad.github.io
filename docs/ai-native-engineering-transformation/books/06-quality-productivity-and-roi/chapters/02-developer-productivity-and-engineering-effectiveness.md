@@ -78,7 +78,7 @@ Use at least three dimensions, including at least one perceptual measure ([R6](.
 
 ### 5.1 Design rules
 
-- **Anonymous, and reported for teams only.** SPACE recommends reporting "only anonymized, aggregate results at the team or group level" ([R6](../../../resources/RESEARCH_LIBRARY.md#r6-the-space-of-developer-productivity-2021)). Do not report a group with fewer than five responses; this threshold is an **assumption, not a benchmark**, and some organisations will need a higher one.
+- **Anonymous, and reported for teams only.** SPACE recommends reporting "only anonymized, aggregate results at the team or group level" ([R6](../../../resources/RESEARCH_LIBRARY.md#r6-the-space-of-developer-productivity-2021)). Do not report a group with fewer than five responses. This minimum is this playbook's default, not a SPACE requirement, and it does not guarantee anonymity: it is an **assumption, not a benchmark**. Raise it where team context, free-text answers or breakdowns (by role, location or tenure) could identify individuals.
 - **Short and stable.** Ten questions or fewer. Keep the wording identical between runs; a reworded question is a new definition and needs a new baseline ([chapter 1, §5.1](01-measurement-model-adoption-and-pitfalls.md#51-capturing-a-baseline)).
 - **Regular.** Run it before the change (the baseline) and then quarterly, or at the end of a pilot.
 - **Paired with system data**, so that perception and behaviour can be compared ([R7](../../../resources/RESEARCH_LIBRARY.md#r7-devex-what-actually-drives-productivity-2023)).
