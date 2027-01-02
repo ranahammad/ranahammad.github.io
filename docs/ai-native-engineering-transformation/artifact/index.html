@@ -3594,7 +3594,7 @@ FAIL:
 <li><strong>Write the definitions down before the baseline.</strong> What counts as a deployment, a failure or an escaped defect is a local decision. DORA&#39;s guide does not settle all of it, and a definition that moves mid-pilot makes the comparison worthless.</li>
 <li><strong>Coverage is not test effectiveness.</strong> Use coverage to find untested code, never as a target (<a href="#claim-register">C-16</a>). Check whether tests can fail, with mutation testing where the tooling allows (<a href="#claim-register">C-18</a>), and watch for generated tests that only restate the code.</li>
 <li><strong>Watch maintainability from the first month.</strong> A peer-reviewed study of AI coding tool adoption in open-source projects reports a short-lived speed-up and lasting increases in static analysis warnings and code complexity (<a href="#claim-register">C-17</a>). It is one open-source study and does not predict your result, but it is a reason to measure.</li>
-<li><strong>Tie reliability to autonomy.</strong> Where a service has an SLO, its error budget is a guardrail. A service that has spent its budget should not have agent workflows moved up the autonomy ladder.</li>
+<li><strong>Tie reliability to autonomy.</strong> Where a service has an SLO, its error budget is a guardrail. When a service has spent its budget, and the service owner has confirmed that the exhaustion reflects the service&#39;s current reliability and that the workflow can affect the service, that workflow is not moved up the autonomy ladder. This is a brake on promotion, not a suspension of agent use.</li>
 </ol>
 <h2 id="book-06-chapter-03--1-objectives">1. Objectives</h2>
 <p>After this chapter, a team can:</p>
@@ -3678,7 +3678,7 @@ FAIL:
 <li>The limits matter: open-source projects only, one tool, adoption detected from a committed configuration file, no data on how much the tool was used, and complexity metrics designed for human-written code. It is <strong>not</strong> evidence about enterprise teams with mandatory review, or about current tools.</li>
 <li>DORA&#39;s survey data point the same way at a much coarser level: more AI adoption, more instability (<a href="#claim-register">C-03</a>).</li>
 </ul>
-<p><strong>What to do with this (E3):</strong> put one maintainability signal on every AI pilot&#39;s scorecard from the start (static analysis warnings on changed code is the cheapest), with a fixed ruleset, and read it over months, not weeks. If it worsens, the <a href="#book-03-chapter-07--43-closing-the-loop">closing-the-loop table</a> says where the fix goes: usually the repository instruction file, a CI check, or a lower autonomy rung.</p>
+<p><strong>What to do with this (E3):</strong> collect one maintainability signal on every AI pilot from the start, however short the pilot (static analysis warnings on changed code is the cheapest). Fix the ruleset and its version, record a baseline, and normalise by the amount of code changed. Read it over months, not weeks: a short pilot collects the signal, but interpreting it may need a longer window. It is a signal by default; make it a guardrail only when the team has agreed a tolerance (section 8). If it worsens, the <a href="#book-03-chapter-07--43-closing-the-loop">closing-the-loop table</a> says where the fix goes: usually the repository instruction file, a CI check, or a lower autonomy rung.</p>
 <h2 id="book-06-chapter-03--5-testing-effectiveness">5. Testing effectiveness</h2>
 <h3 id="book-06-chapter-03--51-coverage-shows-what-is-not-tested-it-does-not-show-what-is">5.1 Coverage shows what is not tested; it does not show what is</h3>
 <p>In a study of five large Java programs with 31,000 generated test suites, coverage was only low to moderately correlated with how many faults (injected as mutants) the suites detected, once the number of tests was controlled for. Stronger kinds of coverage did no better. The authors conclude that coverage &quot;should not be used as a quality target&quot; (<a href="#claim-register">C-16</a>).</p>
@@ -3707,7 +3707,7 @@ FAIL:
 <h3 id="book-06-chapter-03--61-what-to-measure">6.1 What to measure</h3>
 <p>DORA describes code maintainability as the ability to find, reuse and change code and to manage dependencies, and notes that &quot;as codebases grow, technical debt is a major concern&quot; (<a href="#research-library--r32-dora-capability-code-maintainability">R32</a>). Its suggested measures include the share of duplicate and unused code, the share of applications not on the latest stable library versions, and how long library upgrades take. For an AI programme, add the two signals the open-source study found moving (<a href="#claim-register">C-17</a>):</p>
 <div class="scroll"><table class="stack"><thead><tr><th scope="col">Measure</th><th scope="col">Usual role</th><th scope="col">Note</th></tr></thead><tbody>
-<tr><td>Static analysis warnings on changed code</td><td>Guardrail or leading</td><td>Fixed ruleset and version</td></tr>
+<tr><td>Static analysis warnings on changed code</td><td>Leading; a guardrail only once a tolerance is agreed</td><td>Fixed ruleset and version, a recorded baseline, and counts normalised by changed code</td></tr>
 <tr><td>Complexity of changed functions</td><td>Leading</td><td>Use one metric and one tool throughout</td></tr>
 <tr><td>Duplicate code share</td><td>Leading</td><td>Generated code can repeat patterns instead of reusing them</td></tr>
 <tr><td>Dependencies more than one major version behind</td><td>Leading</td><td>DORA suggests library age and version spread</td></tr>
@@ -3743,10 +3743,12 @@ FAIL:
 <p>This playbook links the error budget to the <a href="#book-03-chapter-01--5-the-autonomy-ladder-per-workflow">autonomy ladder</a>:</p>
 <ol>
 <li><strong>While a service is within its error budget</strong>, the normal rules for moving a workflow up a rung apply.</li>
-<li><strong>When the budget is exhausted</strong>, no agent workflow that changes that service moves up a rung, and A3 and A4 workflows on that service are reviewed by the workflow owner. Whether they drop a rung is the owner&#39;s decision, recorded with the reason.</li>
+<li><strong>When the budget is exhausted, the service owner first checks relevance.</strong> Two questions, with the answers recorded: does the exhaustion reflect the service&#39;s current reliability (rather than, for example, an upstream outage or a mis-measured SLI that the error budget policy excludes)? And can the workflow actually affect the service (does it change the service&#39;s code, configuration or deployment)? If either answer is no, the brake does not apply to that workflow.</li>
+<li><strong>If both answers are yes</strong>, no agent workflow that changes that service moves up a rung, and A3 and A4 workflows on that service are reviewed by the workflow owner. Whether they drop a rung is the owner&#39;s decision, recorded with the reason.</li>
 <li><strong>When an incident spending the budget was caused by an agent-produced change</strong>, the blameless review (<a href="#book-03-chapter-07--6-incident-investigation-workflow">Book 03, chapter 7, §6</a>) adds a regression task to the workflow&#39;s evaluation set, as the closing-the-loop table requires.</li>
 </ol>
-<p>Write this into the service&#39;s error budget policy, so that it is agreed before it is needed rather than argued about during an incident. The rule is provisional: it is this playbook&#39;s design, not a published SRE practice.</p>
+<p>This is a brake on promotion, not a suspension of agent use: workflows below A3 carry on, and existing A3 and A4 workflows keep their rung unless the owner decides otherwise.</p>
+<p>Write this into the service&#39;s error budget policy, so that it is agreed before it is needed rather than argued about during an incident. The policy defines the trigger (what counts as exhausted, over which window, and which incidents are excluded) and how often the owner reviews the affected workflows while the brake is on. The rule is provisional: it is this playbook&#39;s design, not a published SRE practice.</p>
 <h2 id="book-06-chapter-03--8-putting-it-together-on-the-scorecard">8. Putting it together on the scorecard</h2>
 <p>For an AI pilot, a defensible set of guardrails looks like this (E3):</p>
 <div class="scroll"><table class=""><thead><tr><th scope="col">If the outcome is…</th><th scope="col">Pair it with at least…</th></tr></thead><tbody>
@@ -3754,7 +3756,7 @@ FAIL:
 <tr><td>Cost per successful outcome (value)</td><td>Escaped defects per 100 changes, so that cheaper is not worse</td></tr>
 <tr><td>Share of eligible work through an agent workflow (this is leading, not an outcome)</td><td>Nothing: it explains results and is never one (<a href="#book-06-chapter-01--32-three-roles">chapter 1, §3.2</a>)</td></tr>
 <tr><td>Any outcome, for a service with an SLO</td><td>SLO attainment</td></tr>
-<tr><td>Any outcome, over more than one quarter</td><td>A maintainability signal (static analysis warnings on changed code)</td></tr>
+<tr><td>Any outcome, from the start of the pilot</td><td>A maintainability signal (static analysis warnings on changed code), collected from day one and interpreted over more than one quarter; a guardrail only once the team has agreed a tolerance (section 4.3)</td></tr>
 </tbody></table></div>
 <p>The KPI scorecard&#39;s <a href="#template-kpi-scorecard--2-metrics">suggested starting set</a> already contains the delivery and quality guardrails; this chapter explains how to define them. <a href="https://github.com/ranahammad/ranahammad.github.io/blob/main/docs/ai-native-engineering-transformation/tools/scorecard_check.py"><code>scorecard_check.py</code></a> checks that a scorecard has at least one delivery or quality guardrail and that no guardrail has worsened beyond its tolerance. It cannot check that the guardrails are the <em>right</em> ones for the outcome; the pairing table above is for the people who agree the scorecard.</p>
 <h2 id="book-06-chapter-03--9-who-does-what">9. Who does what</h2>
@@ -3797,8 +3799,8 @@ FAIL:
 <li><input disabled="" type="checkbox"> Escaped defects have a location, a trace-to-change rule, a severity scale and a closing window</li>
 <li><input disabled="" type="checkbox"> Coverage is not an outcome or guardrail; test effectiveness is checked in another way</li>
 <li><input disabled="" type="checkbox"> Bug fixes come with a test that fails without the fix</li>
-<li><input disabled="" type="checkbox"> At least one maintainability signal is tracked from the start of the pilot, with a fixed ruleset</li>
-<li><input disabled="" type="checkbox"> Services with SLOs use SLO attainment as a guardrail, and the error budget policy includes the autonomy rule</li>
+<li><input disabled="" type="checkbox"> At least one maintainability signal is tracked from the start of the pilot, with a fixed ruleset, a recorded baseline and counts normalised by changed code</li>
+<li><input disabled="" type="checkbox"> Services with SLOs use SLO attainment as a guardrail, and the error budget policy includes the autonomy rule, its relevance check, trigger and review cadence</li>
 <li><input disabled="" type="checkbox"> No quality data is attributed to individual developers</li>
 </ul>
 <h2 id="book-06-chapter-03--13-references">13. References</h2>
